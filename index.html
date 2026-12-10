@@ -5,7 +5,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig erklärend wie ein gutes Schulbuch, mit Staunen. IDEA: Stil von „Paradoxia“ (Designsammlung): Tiefsee-Effekte – Lichtstrahlen, Meeresschnee, Quallen, Biolumineszenz.
+/* VOICE: ruhig erklärend wie ein gutes Schulbuch, mit Staunen. IDEA: Stil von „Paradoxia“ (Designsammlung): Tiefsee-Effekte – Lichtstrahlen, Meeresschnee, Biolumineszenz.
    PICTURE: das Periodensystem als 3D-Relief, die Höhe zeigt eine Eigenschaft; Trends werden zur Landschaft. COLOUR/TYPE: Sonnenaufgang → Türkis → Tiefsee,
    neonfarbene Elementfamilien; Fraunces + Inter + JetBrains Mono. LAYOUT: Titel, Relief mit Steuerung und Elementkarte, dann Stolpersteine, Vorhersage, Unterricht, Quellen. */
 @property --h{syntax:'<length>';inherits:true;initial-value:3px}
@@ -442,17 +442,14 @@ document.getElementById('vorh').onsubmit=ev=>{ev.preventDefault();const z=x=>{co
  const m=z(document.getElementById('vm').value),d=z(document.getElementById('vd').value),mm=(28.09+118.71+69.72+74.92)/4,md=(2.33+7.29+5.91+5.73)/4;
  const row=(n,a,b)=>`<tr><td>${n}</td><td>${a==null?'–':de(a)}</td><td>${b==null?'–':de(b)}</td></tr>`;
  document.getElementById('vaus').innerHTML=`<table class="vgl"><thead><tr><th></th><th>Masse (u)</th><th>Dichte (g/cm³)</th></tr></thead><tbody>${row('Deine Schätzung',m,d)}${row('Mittel der vier Nachbarn',mm,md)}${row('Mendelejew 1871',72,5.5)}${row('Germanium, gemessen 1886',72.63,5.32)}</tbody></table><p style="font-size:14.5px;color:#cfe3ea">Clemens Winkler fand das Element 1886 und nannte es Germanium. Dass die Vorhersage so genau traf, machte das Periodensystem berühmt.</p>`};
-/* Tiefsee: Meeresschnee, Biolumineszenz, Quallen; Lichtstrahlen verblassen mit der Tiefe */
+/* Tiefsee: Meeresschnee, Biolumineszenz; Lichtstrahlen verblassen mit der Tiefe */
 const sn=document.getElementById('snow'),sc=sn.getContext('2d'),rays=document.getElementById('rays');
 const flocken=Array.from({length:120},(_,i)=>({x:hs(i),y:hs(i+300),r:.6+hs(i+600)*1.8,v:.004+hs(i+900)*.012,b:i%9===0}));
-const QF=['#ff6fd8','#6fe8ff','#b48cff','#7dffb5'];const quallen=Array.from({length:4},(_,i)=>({x:.12+i*.26+hs(i)*.08,y:hs(i+50),s:.7+hs(i+70)*.6,c:QF[i]}));
+
 function meer(n){if(dlg.open)return;const d=Math.min(1.5,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(sn.width!==Math.round(W*d)||sn.height!==Math.round(H*d)){sn.width=Math.round(W*d);sn.height=Math.round(H*d)}
  sc.setTransform(d,0,0,d,0,0);sc.clearRect(0,0,W,H);const t=(n||0)/1000,tief=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-H));rays.style.opacity=Math.max(0,1-tief*2.2);
  sc.globalCompositeOperation='lighter';
  for(const f of flocken){const y=((f.y+t*f.v*(still?0:1))%1)*H,x=f.x*W+Math.sin(t*.3+f.y*20)*14;if(f.b){const a=(.25+.75*Math.max(0,Math.sin(t*.9+f.x*40)))*(.2+tief);glow(sc,x,y,12,'#6fe8ff',a*.8)}else{sc.fillStyle=`rgba(225,240,255,${.12+.4*tief})`;sc.beginPath();sc.arc(x,y,f.r,0,7);sc.fill()}}
- const qa=Math.max(0,Math.min(1,(tief-.18)*2.4));if(qa>0)for(const q of quallen){const y=H*1.15-((q.y+t*.012*q.s*(still?0:1))%1)*H*1.4,x=q.x*W+Math.sin(t*.4+q.y*9)*30,R=34*q.s,p=1+.12*Math.sin(t*1.6+q.x*9);
-  glow(sc,x,y,R*3,q.c,.22*qa);const g=sc.createRadialGradient(x,y-R*.2,1,x,y,R*1.1);g.addColorStop(0,`rgba(255,255,255,${.5*qa})`);g.addColorStop(1,rgba(q.c,.05*qa));sc.fillStyle=g;sc.beginPath();sc.ellipse(x,y,R*p,R*.75/p,0,Math.PI,0);sc.fill();
-  sc.strokeStyle=rgba(q.c,.45*qa);sc.lineWidth=1.3;for(let k=0;k<6;k++){const x0=x-R*.8+k*R*.32;sc.beginPath();sc.moveTo(x0,y);for(let m=1;m<=14;m++)sc.lineTo(x0+Math.sin(t*1.8+m*.5+k)*5*(m/14),y+m*R*.18);sc.stroke()}}
  sc.globalCompositeOperation='source-over';if(!still)requestAnimationFrame(meer)}
 male();lage();requestAnimationFrame(meer);addEventListener('scroll',()=>{if(still)meer(0)},{passive:true});
 }
