@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Periodensystem in 3D</title>
-<meta name="claude:search" content="Interaktives, dreidimensionales Periodensystem für den Chemieunterricht. Die Höhe der Elementfelder zeigt Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken, eine Mendelejew-Vorhersage und Unterrichtsansätze. Heller Verlauf, leuchtende Farben und weiche Animationen.">
+<meta name="claude:search" content="Interaktives 3D-Periodensystem für den Chemieunterricht: Jedes Element ist ein beleuchteter Block, dessen Höhe Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse zeigt. Das Modell lässt sich frei drehen, zoomen, per Tastatur durchwandern und im Vollbild zeigen, mit Draufsicht, Schrägansicht und Profil; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken und eine Mendelejew-Vorhersage. Heller Verlauf, leuchtende Farben und weiche Animationen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
@@ -39,9 +39,8 @@ h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .pfeil svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
 .scrollbox.mehr>.pfeil{display:grid}
 @keyframes stups{50%{transform:translate(4px,-50%)}}
-.dreh{position:absolute;left:14px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;color:#f1f6f9;pointer-events:none}
-.ansicht{position:absolute;right:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,24,36,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
-.ansicht button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:38px;font-size:13.5px;font-weight:500;color:#e8f1f5;cursor:pointer}.ansicht button[aria-pressed=true]{background:#fff;color:var(--ink)}
+.ansicht{position:absolute;right:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,24,36,.5);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ansicht button{border:0;background:none;border-radius:999px;padding:0 14px;min-height:40px;font-size:14px;font-weight:500;color:#e8f1f5;cursor:pointer}.ansicht button[aria-pressed=true]{background:#fff;color:var(--ink)}
 @media(max-width:700px){.suche input{width:0;padding:0}.leiste.offen .seg{display:none}.leiste.offen .suche{flex:1;margin-left:0}.leiste.offen .suche input{width:100%;padding:0 8px 0 0}}
 .pill{border:1px solid rgba(11,42,53,.3);background:rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14.5px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
@@ -68,32 +67,34 @@ dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur
 .bszene figcaption{padding:11px 14px;font:500 16px/1.4 var(--serif);background:rgba(3,12,22,.75)}
 @media (max-aspect-ratio:1/1),(max-width:820px){.bk{overflow:auto;display:block}.bmitte{grid-template-columns:1fr}.batom{height:min(48dvh,520px)}.brechts{overflow:visible;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:start}.bszene{grid-row:span 2}}
 @media (max-width:600px){.brechts{grid-template-columns:1fr}.bszene{grid-row:auto}}
-.stage{position:relative;height:clamp(380px,52vw,600px);perspective:1700px;perspective-origin:50% 20%;touch-action:pan-y;cursor:grab;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(8,40,52,.15),rgba(5,20,35,.55));border:1px solid rgba(255,255,255,.18);overflow:hidden}
-.stage.ziehen{cursor:grabbing}
-.plane{position:absolute;left:50%;top:50%;width:1004px;height:520px;display:grid;grid-template-columns:repeat(18,52px);grid-template-rows:repeat(7,52px) 16px repeat(2,52px);gap:4px;transform-style:preserve-3d;transform:translate(-50%,-50%) scale(var(--k,1)) rotateX(var(--tilt,50deg)) rotateZ(var(--rot,-18deg));transition:transform .5s cubic-bezier(.22,.8,.24,1)}
-.stage.ziehen .plane{transition:none}
-.el{position:relative;transform-style:preserve-3d;border:0;padding:0;background:none;cursor:pointer;--c:#8fb4c4;transition:--h .7s cubic-bezier(.22,.8,.24,1),opacity .3s}
-.el>i{position:absolute;display:block;pointer-events:none}
-.el .t{inset:0;transform:translateZ(var(--h));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));border-radius:4px;color:#0b1f2a;display:grid;place-content:center;text-align:center;font-style:normal;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
-.el .t b{font:650 19px/1 var(--sans);letter-spacing:-.02em}.el .t small{position:absolute;left:4px;top:3px;font:500 9.5px/1 var(--mono);opacity:.75}
-.el .f{left:0;right:0;top:100%;height:var(--h);transform-origin:top;transform:rotateX(90deg);background:color-mix(in srgb,var(--c) 62%,#06121c)}
-.el .r{top:0;bottom:0;left:100%;width:var(--h);transform-origin:left;transform:rotateY(-90deg);background:color-mix(in srgb,var(--c) 45%,#06121c)}
-.el .t::after{content:'';position:absolute;inset:-2px;border-radius:6px;box-shadow:0 0 16px 3px var(--c),inset 0 0 12px rgba(255,255,255,.5);opacity:0;animation:bio 6s ease-in-out infinite;animation-delay:calc(var(--z) * -.53s)}
-@keyframes bio{50%{opacity:.6}}
-.el.leer .t{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 5px,rgba(255,255,255,.05) 5px 10px);color:#dfeaf0}
-.el.dim{opacity:.18}
-.el.sel .t{box-shadow:0 0 0 3px #fff,0 0 30px 4px rgba(255,255,255,.55)}
-.el.mark .t{box-shadow:0 0 0 3px var(--sun),0 0 26px 6px rgba(255,196,107,.8)}
-.platz{grid-column:3;border:1px dashed rgba(255,255,255,.35);border-radius:4px;display:grid;place-content:center;font:500 10px var(--mono);color:#dfeaf0}
-.hilfe{position:absolute;left:16px;bottom:12px;right:16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:500 12.5px var(--sans);color:#e3f1f4;pointer-events:none}
-.hilfe input{pointer-events:auto;accent-color:var(--sun);width:120px}
-.hilfe label{display:flex;gap:8px;align-items:center;pointer-events:auto}
+dialog#buehne[open]{animation:auf .3s cubic-bezier(.2,.8,.25,1)}
+dialog#buehne[open]::backdrop{animation:blende .3s ease-out}
+@keyframes auf{from{opacity:0;transform:scale(.95)}}
+@keyframes blende{from{opacity:0}}
+/* 3D-Modell: eigener, fensterhoher Bereich */
+.stage{position:relative;display:flex;flex-direction:column;height:calc(100svh - 40px);min-height:460px;max-width:1600px;margin:0 auto;border-radius:28px;overflow:hidden;border:1px solid rgba(255,255,255,.5);background:radial-gradient(90% 50% at 50% 0,rgba(255,255,255,.8),rgba(255,255,255,0) 70%),linear-gradient(180deg,#eef1fc 0,#c4d3ec 26%,#7d95c0 58%,#3a4e78 84%,#212f50 100%);box-shadow:0 30px 80px -40px rgba(11,20,40,.65)}
+.stage .leiste{margin:0;padding:12px 12px 0;position:relative;z-index:2}
+.stage .unten{padding:0 12px 12px;position:relative;z-index:2}
+.welt{position:relative;flex:1;min-height:0}
+#flaeche{position:absolute;inset:0;outline:none;border-radius:18px}
+#flaeche:focus-visible{box-shadow:inset 0 0 0 3px #ffd27a}
+#gl{position:absolute;inset:0;width:100%;height:100%;display:block;touch-action:none;cursor:grab;-webkit-tap-highlight-color:transparent}
+#gl.hand{cursor:pointer}#gl:active{cursor:grabbing}
+.ecke{position:absolute;top:10px;right:12px;display:flex;gap:8px}
+.ibtn{display:flex;align-items:center;justify-content:center;gap:8px;min-height:44px;min-width:44px;padding:0 15px;border-radius:999px;border:1px solid rgba(11,42,53,.16);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);color:var(--ink);font-size:14px;font-weight:500;cursor:pointer;white-space:nowrap}
+.ibtn svg{flex:none;width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.lade{position:absolute;inset:0;display:grid;place-items:center;padding:24px;text-align:center;color:var(--ink);font:500 15px var(--sans);pointer-events:none}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.stage:fullscreen{max-width:none;width:100%;height:100%;border-radius:0;border:0}
+.stage:-webkit-full-screen{max-width:none;width:100%;height:100%;border-radius:0;border:0}
+.stage.voll{position:fixed;inset:0;z-index:30;max-width:none;width:auto;height:auto;min-height:0;margin:0;border-radius:0;border:0}
+html.voll-an{overflow:hidden}
 /* Legende */
 .leg{display:flex;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.leg::-webkit-scrollbar{display:none}
 .leg button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:500;border:1px solid rgba(11,42,53,.16);background:rgba(255,255,255,.72);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
-.leg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.stage+.scrollbox{margin-top:12px}
+.leg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .leg i{width:12px;height:12px;border-radius:3px;background:var(--c)}
-.skala{display:flex;align-items:center;gap:10px;font:600 12.5px var(--mono);margin-top:12px;color:var(--ink);background:rgba(255,255,255,.72);border-radius:999px;padding:6px 14px;width:100%;max-width:440px}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
+.skala{position:absolute;left:12px;top:10px;display:flex;align-items:center;gap:10px;font:600 12.5px var(--mono);color:var(--ink);background:rgba(255,255,255,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-radius:999px;padding:0 14px;min-height:44px;width:min(420px,calc(100% - 290px));white-space:nowrap}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
 /* Trend */
 .trend{margin-top:18px;padding:20px 24px;border-radius:22px;background:#16223a;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(11,20,40,.6)}
 .trend p{margin:0 0 10px;max-width:62em}.trend .pfeile{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 14px var(--mono);color:var(--sun);margin:0 0 10px}
@@ -153,33 +154,36 @@ table.vgl thead th{font:600 11px var(--mono);letter-spacing:.06em;text-transform
 .quellen{font-size:13.5px;color:#a8c0cc}.quellen li{margin-bottom:4px}
 footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}.vor{grid-template-columns:1fr}}
-@media(max-width:600px){.stage{height:300px;border-radius:20px}.hilfe{font-size:11.5px}.karte .sym{font-size:44px}}
-@media(prefers-reduced-motion:reduce){.el .t::after{animation:none}.bohr .e{animation:none}.plane,.el{transition:none}}
+@media(max-width:700px){.ibtn .lang{display:none}.ibtn{padding:0}.skala{width:calc(100% - 140px)}.ansicht{right:auto;left:50%;transform:translateX(-50%)}}
+@media(max-width:600px){.stage{border-radius:20px;height:calc(100svh - 24px)}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.bohr .e{animation:none}dialog#buehne[open]{animation:blende .3s ease-out}}
 </style></head><body>
 
 <header class="band"><div class="wrap">
  <p class="kick">Chemie · Atombau und Periodensystem</p>
  <h1>Das Periodensystem als <em>Landschaft</em></h1>
  <p class="lead">Jede Periode ist eine Schale tiefer. Wähle eine Eigenschaft, und die Karte hebt sich: Aus Tabellenwerten werden Berge, Täler und Kanten. Tippe ein Element an: Es öffnet sich sein Atom in 3D und eine Szene, die zeigt, wofür es steht.</p>
- <div class="leiste" id="leiste">
-  <div class="scrollbox"><div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true">Familien</button><button data-p="r" aria-pressed="false">Atomradius</button><button data-p="en" aria-pressed="false">Elektronegativität</button><button data-p="ie" aria-pressed="false">Ionisierungsenergie</button><button data-p="m" aria-pressed="false">Atommasse</button></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="suche"><button id="lupe" aria-label="Element suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="such" type="search" placeholder="Na, Eisen, 26 …" aria-label="Element suchen" enterkeyhint="search"></div>
- </div>
 </div></header>
 
 <main>
-<section class="band" style="padding-top:8px"><div class="wrap main">
- <div>
-  <div class="stage" id="stage" aria-label="3D-Periodensystem. Seitlich ziehen dreht die Karte.">
-   <div class="plane" id="plane"></div>
-   <span class="dreh">↔ Ziehen dreht die Karte</span>
-   <div class="ansicht" role="group" aria-label="Ansicht"><button data-a="0" aria-pressed="false">Draufsicht</button><button data-a="50" aria-pressed="true">3D</button><button data-a="66" aria-pressed="false">Steil</button></div>
+<section class="band modell" style="padding-top:8px">
+ <div class="stage" id="stage" role="region" aria-label="3D-Modell des Periodensystems">
+  <div class="leiste" id="leiste">
+   <div class="scrollbox"><div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true">Familien</button><button data-p="r" aria-pressed="false">Atomradius</button><button data-p="en" aria-pressed="false">Elektronegativität</button><button data-p="ie" aria-pressed="false">Ionisierungsenergie</button><button data-p="m" aria-pressed="false">Atommasse</button></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="suche"><button id="lupe" aria-label="Element suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="such" type="search" placeholder="Na, Eisen, 26 …" aria-label="Element suchen" enterkeyhint="search"></div>
   </div>
-  <div class="scrollbox"><div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
-  <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
-  <div class="trend" id="trend"></div>
+  <div class="welt" id="welt">
+   <div id="flaeche" tabindex="0" role="application" aria-roledescription="3D-Modell" aria-label="Periodensystem in 3D. Pfeiltasten wählen ein Element, Eingabetaste öffnet es, Plus und Minus zoomen."><canvas id="gl"></canvas></div>
+   <p class="lade" id="lade">Das 3D-Modell wird geladen …</p>
+   <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
+   <div class="ecke"><button class="ibtn" id="zurueck" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span class="lang" aria-hidden="true">Ansicht zurücksetzen</span></button><button class="ibtn" id="voll" title="Vollbild" aria-label="Vollbild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+   <div class="ansicht" role="group" aria-label="Ansicht"><button data-a="draufsicht" aria-pressed="false">Draufsicht</button><button data-a="schraeg" aria-pressed="true">Schräg</button><button data-a="profil" aria-pressed="false">Profil</button></div>
+   <p class="vh" id="ansage" aria-live="polite"></p>
+  </div>
+  <div class="unten"><div class="scrollbox"><div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </div>
-</div></section>
+ <div class="wrap"><div class="trend" id="trend"></div></div>
+</section>
 
 <section class="band"><div class="wrap">
  <h2>Stolpersteine: Stimmt das?</h2>
@@ -216,6 +220,7 @@ footer{font-size:13px;color:#8aa5b3}
 </div></dialog>
 <footer class="band"><div class="wrap">Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
 
+<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="buehne.js"></script><script src="szenen.js"></script>
 <script>
 {
@@ -370,20 +375,14 @@ const PROP={
  m:{n:'Atommasse',u:'u',v:e=>e.mv,kurz:'Masse',pf:['steigt fast immer mit der Ordnungszahl'],mark:[18,19,27,28,52,53,90,91],
   t:'Mendelejew ordnete nach der Atommasse, heute ordnet man nach der <b>Ordnungszahl</b> (Zahl der Protonen). Meist ergibt beides dieselbe Reihenfolge.',
   a:'Vier Paare stehen „verkehrt“: Argon ist schwerer als Kalium, Cobalt schwerer als Nickel, Tellur schwerer als Iod, Thorium schwerer als Protactinium. Mendelejew vertauschte Tellur und Iod bewusst, weil ihre Eigenschaften es verlangten.'}};
-const plane=document.getElementById('plane'),stage=document.getElementById('stage');
-plane.innerHTML=E.map(e=>`<button class="el" data-z="${e.z}" style="grid-row:${e.row};grid-column:${e.col};--c:${FAM[e.fam][1]};--z:${e.z}" aria-label="${e.n}, Ordnungszahl ${e.z}"><i class="f"></i><i class="r"></i><i class="t"><small>${e.z}</small><b>${e.s}</b></i></button>`).join('')+'<div class="platz" style="grid-row:6">57–71</div><div class="platz" style="grid-row:7">89–103</div>';
-const tiles=[...plane.children].filter(x=>x.dataset.z);
-let prop='',sel=11,fil='',marks=false,rot=-18,tilt=50;
+let prop='',sel=11,fil='',marks=false;
 document.getElementById('leg').innerHTML=Object.entries(FAM).map(([k,[n,c]])=>`<button data-f="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n}</button>`).join('');
 const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const farbe=t=>t<.5?mix('#5ad1c9','#ffc46b',t*2):mix('#ffc46b','#ff6f61',(t-.5)*2);
 const de=(x,d=2)=>x==null?'–':x.toLocaleString('de-DE',{maximumFractionDigits:d});
 function male(){const P=PROP[prop],vs=P?E.map(P.v).filter(v=>v!=null):[],lo=Math.min(...vs),hi=Math.max(...vs);
- tiles.forEach((t,i)=>{const e=E[i],v=P?P.v(e):null,k=v==null?0:(v-lo)/(hi-lo);
-  t.style.setProperty('--h',P?(v==null?2:6+k*110)+'px':'3px');
-  t.style.setProperty('--c',P&&v!=null?farbe(k):FAM[e.fam][1]);
-  t.classList.toggle('leer',!!P&&v==null);t.classList.toggle('dim',!!fil&&e.fam!==fil);
-  t.classList.toggle('mark',marks&&!!P&&P.mark.includes(e.z));t.classList.toggle('sel',e.z===sel)});
+ const Z=E.map(e=>{const v=P?P.v(e):null,k=v==null?0:(v-lo)/(hi-lo);return{h:P?(v==null?.14:.24+k*2.4):.22,c:P?(v==null?'#8a99b0':farbe(k)):FAM[e.fam][1],dim:!!fil&&e.fam!==fil,mark:marks&&!!P&&P.mark.includes(e.z)}});
+ if(G)G.ziele(Z);
  const sk=document.getElementById('skala');sk.hidden=!P;if(P){document.getElementById('smin').textContent=de(lo)+' '+P.u;document.getElementById('smax').textContent=de(hi)+' '+P.u}
  const T=document.getElementById('trend');
  T.innerHTML=P?`<h3>${P.n}</h3><div class="pfeile">${P.pf.map(x=>`<span>${x}</span>`).join('')}</div><p>${P.t}</p><p><b>Ausnahmen:</b> ${P.a}</p><button class="knopf" id="mk" aria-pressed="${marks}">${marks?'Markierung ausblenden':'Ausnahmen auf der Karte zeigen'}</button>`
@@ -399,26 +398,168 @@ function fuelle(){const e=E[sel-1],s=schalen(e.z),haupt=!(e.g>=3&&e.g<=12),au=s.
  dlg.style.setProperty('--c',col);$('b-sym').textContent=e.s;$('b-name').textContent=e.n+' · '+e.z;$('b-fam').textContent=FAM[e.fam][0];
  $('b-sch').innerHTML='Schalen: '+s.map((k,i)=>i===s.length-1?`<b>${k}</b>`:k).join(' · ');$('b-cap').textContent=SZTEXT(e.s);$('b-satz').innerHTML=satz;
  $('b-werte').innerHTML=`<dt>Atommasse</dt><dd>${e.m.startsWith('[')?e.m:de(e.mv,3)} u</dd><dt>Gruppe (IUPAC)</dt><dd>${e.g}${haupt&&HG[e.g]?' · Hauptgruppe '+HG[e.g]:''}</dd><dt>Elektronegativität</dt><dd>${de(e.en)}</dd><dt>1. Ionisierungsenergie</dt><dd>${e.ie==null?'–':de(e.ie,0)+' kJ/mol'}</dd><dt>Atomradius (kovalent)</dt><dd>${e.r==null?'–':e.r+' pm'}</dd><dt>Bei 20 °C</dt><dd>${zustand(e.z)}</dd>`}
-function oeffne(z){sel=(z+117)%118+1;tiles.forEach(t=>t.classList.toggle('sel',+t.dataset.z===sel));fuelle();if(!dlg.open)dlg.showModal();t0=performance.now();cancelAnimationFrame(lauf);
+function oeffne(z){sel=(z+117)%118+1;G&&G.waehle(sel);fuelle();if(!dlg.open)dlg.showModal();t0=performance.now();cancelAnimationFrame(lauf);
  const tick=n=>{const e=E[sel-1],t=still?2.5:(n-t0)/1000,col=FAM[e.fam][1];atom(cvA,e,t,col,schalen(e.z));szene(cvS,e,t,col);if(!still&&dlg.open)lauf=requestAnimationFrame(tick)};lauf=requestAnimationFrame(tick)}
 $('b-vor').onclick=()=>oeffne(sel-1);$('b-nach').onclick=()=>oeffne(sel+1);$('b-zu').onclick=()=>dlg.close();
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});dlg.addEventListener('close',()=>cancelAnimationFrame(lauf));
 dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')oeffne(sel+1);if(ev.key==='ArrowLeft')oeffne(sel-1)});
 let wx=null;cvA.addEventListener('pointerdown',ev=>wx=ev.clientX);cvA.addEventListener('pointerup',ev=>{if(wx!=null&&Math.abs(ev.clientX-wx)>60)oeffne(sel+(ev.clientX<wx?1:-1));wx=null});
-const lage=()=>{const k=Math.min(1.15,(stage.clientWidth-20)/1060);plane.style.setProperty('--k',k);plane.style.setProperty('--rot',rot+'deg');plane.style.setProperty('--tilt',tilt+'deg')};
-const ro=new ResizeObserver(lage);ro.observe(stage);
-document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(prop&&tilt<30)ansicht(50);male()});
-function ansicht(a){tilt=+a;if(!tilt)rot=0;document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===tilt));lage()}
-document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ansicht(b.dataset.a));
+/* ---------- 3D-Modell (three.js): Blöcke, Licht, Kamera, Steuerung ---------- */
+const stage=$('stage'),fl=$('flaeche'),cv=$('gl'),lade=$('lade'),ansage=$('ansage');
+const wert=(e,P)=>{const v=P.v(e);return v==null?'–':prop==='r'?v+' pm':prop==='ie'?de(v,0)+' kJ/mol':prop==='m'?(e.m.startsWith('[')?e.m:de(v,2))+' u':de(v)};
+const vr=r=>r<=7?r:r-.6;
+function nachbar(z,dx,dy){const a=E[z-1],pts=E.map(e=>[e.z,e.col,vr(e.row)]);if(a.row<=7)pts.push([57,3,6],[89,3,7]);let best=z,bs=1e9;
+ for(const[q,c,r]of pts){if(q===z)continue;const ex=c-a.col,ey=r-vr(a.row),pr=dx?ex*dx:ey*dy,se=Math.abs(dx?ey:ex);if(pr<=0||(dx&&se>.01)||(dy&&se>3))continue;const s=pr+se*3;if(s<bs){bs=s;best=q}}
+ return best}
+let G=null;
+try{G=bau3D()}catch(err){console.warn(err);G=null}
+if(!G){lade.textContent='Das 3D-Modell braucht WebGL. Dieser Browser oder dieses Gerät stellt es nicht bereit.';document.querySelectorAll('.ecke,.ansicht').forEach(x=>x.hidden=true)}
+function bau3D(){
+ if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js nicht geladen');
+ const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z),lin=h=>new T3.Color(h).convertSRGBToLinear(),rad=T3.MathUtils.degToRad;
+ const R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T3.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
+ const S=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,500);cam.position.set(0,14,18);
+ S.add(new T3.HemisphereLight(0xf3f0ff,0x26365a,.75));
+ const son=new T3.DirectionalLight(0xfff2df,.95);son.position.set(-7,17,11);son.castShadow=true;
+ const sm=matchMedia('(pointer:coarse)').matches?1024:2048;son.shadow.mapSize.set(sm,sm);
+ Object.assign(son.shadow.camera,{left:-14,right:14,top:12,bottom:-12,near:2,far:60});son.shadow.camera.updateProjectionMatrix();son.shadow.bias=-.0005;son.shadow.normalBias=.03;son.shadow.radius=4;S.add(son);
+ const son2=new T3.DirectionalLight(0xc6dcff,.3);son2.position.set(10,7,-8);S.add(son2);
+ const rr=(c,x,y,w,h,r)=>{c.beginPath();c.moveTo(x+r,y);c.arcTo(x+w,y,x+w,y+h,r);c.arcTo(x+w,y+h,x,y+h,r);c.arcTo(x,y+h,x,y,r);c.arcTo(x,y,x+w,y,r);c.closePath()};
+ /* abgerundeter Quader: Box mit 5 Teilungen, Ecken auf Radius r gezogen; „oben“ merkt sich die Deckel-Hälfte */
+ function rbox(w,h,d,r){const seg=5,g=new T3.BoxGeometry(1,1,1,seg,seg,seg),p=g.attributes.position,n=g.attributes.normal,hs=.5/seg,b=V(w/2-r,h/2-r,d/2-r),v=V(),q=V(),oben=new Uint8Array(p.count);
+  for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);q.set(v.x-Math.sign(v.x)*hs,v.y-Math.sign(v.y)*hs,v.z-Math.sign(v.z)*hs).normalize();oben[i]=v.y>0?1:0;
+   p.setXYZ(i,b.x*Math.sign(v.x)+q.x*r,b.y*Math.sign(v.y)+q.y*r+h/2,b.z*Math.sign(v.z)+q.z*r);n.setXYZ(i,q.x,q.y,q.z)}
+  return{g,oben}}
+ const BW=.9,R0=.07,H0=.14,ZEL=160,SP=12,ATL=2048,PB=18.75,PT=10.15,PH=.32;
+ const px=c=>c-9.5,pz=r=>vr(r)-1-4.2;
+ function klotz(i){const{g,oben}=rbox(BW,H0,BW,R0),p=g.attributes.position,uv=g.attributes.uv,cx=(i%SP)*ZEL,cy=Math.floor(i/SP)*ZEL,F=36,N=150;
+  for(let k=2*F;k<3*F;k++){const u=(p.getX(k)+BW/2)/BW,w=(p.getZ(k)+BW/2)/BW;uv.setXY(k,(cx+u*ZEL)/ATL,1-(cy+w*ZEL)/ATL)}
+  const ix=g.index.array,neu=new ix.constructor(ix.length);let o=0;for(const f of[0,1,3,4,5,2]){neu.set(ix.subarray(f*N,(f+1)*N),o);o+=N}
+  g.setIndex(new T3.BufferAttribute(neu,1));g.clearGroups();g.addGroup(0,5*N,0);g.addGroup(5*N,N,1);
+  return{g,oben,basis:Float32Array.from(p.array)}}
+ /* Beschriftung aller Deckel in einem Atlas: Ordnungszahl, Symbol, Name bzw. Wert */
+ const atl=document.createElement('canvas');atl.width=atl.height=ATL;
+ const tex=new T3.CanvasTexture(atl);tex.encoding=T3.sRGBEncoding;tex.anisotropy=R.capabilities.getMaxAnisotropy();
+ function atlas(){const c=atl.getContext('2d'),P=PROP[prop];c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,ATL,ATL);c.fillStyle='#0b1f2a';
+  E.forEach((e,i)=>{const x=(i%SP)*ZEL,y=Math.floor(i/SP)*ZEL;
+   c.textAlign='left';c.globalAlpha=.72;c.font='600 24px "JetBrains Mono",ui-monospace,monospace';c.fillText(e.z,x+20,y+40);
+   c.textAlign='center';c.globalAlpha=1;c.font='600 60px Inter,system-ui,sans-serif';c.fillText(e.s,x+80,y+101);
+   const t=P?wert(e,P):e.n;let f=19;c.font=`500 ${f}px Inter,system-ui,sans-serif`;while(c.measureText(t).width>122&&f>12){f--;c.font=`500 ${f}px Inter,system-ui,sans-serif`}
+   c.globalAlpha=.82;c.fillText(t,x+80,y+136)});
+  c.globalAlpha=1;tex.needsUpdate=true;dirty=true}
+ const PL=[['57–71',6],['89–103',7]].map(([t,row])=>{const c=document.createElement('canvas');c.width=c.height=160;const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;
+  const m=new T3.Mesh(new T3.PlaneGeometry(BW,BW).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(px(3),.004,pz(row));S.add(m);return{c,tx,t}});
+ function plaetze(){for(const{c,tx,t}of PL){const x=c.getContext('2d');x.clearRect(0,0,160,160);x.strokeStyle='rgba(223,234,240,.75)';x.lineWidth=3;x.setLineDash([9,7]);rr(x,8,8,144,144,14);x.stroke();
+  x.fillStyle='#e6eef4';x.font='500 25px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText(t,80,89);tx.needsUpdate=true}dirty=true}
+ const rcv=document.createElement('canvas');rcv.width=rcv.height=256;{const c=rcv.getContext('2d');c.strokeStyle='#fff';c.shadowColor='#fff';c.shadowBlur=20;c.lineWidth=8;rr(c,30,30,196,196,34);c.stroke();c.stroke()}
+ const rtex=new T3.CanvasTexture(rcv);rtex.encoding=T3.sRGBEncoding;
+ const ringW=new T3.MeshBasicMaterial({map:rtex,transparent:true,depthWrite:false,toneMapped:false}),ringS=ringW.clone();ringS.color=lin('#ffc46b');
+ const ringGeo=new T3.PlaneGeometry(1.24,1.24).rotateX(-Math.PI/2);
+ {const{g}=rbox(PB,PH,PT,.15),m=new T3.Mesh(g,new T3.MeshStandardMaterial({color:lin('#1d2c4e'),roughness:.38,metalness:.1}));m.position.y=-PH;m.receiveShadow=true;S.add(m)}
+ const faerbe=b=>{for(const m of[b.mS,b.mT]){m.color.copy(b.col);m.emissive.copy(b.col);m.emissiveIntensity=b.em}};
+ function hoehe(b,H){const a=b.g.attributes.position.array,ba=b.basis,o=b.oben,d=H-H0;for(let i=0,j=1;i<o.length;i++,j+=3)a[j]=ba[j]+(o[i]?d:0);b.g.attributes.position.needsUpdate=true;b.g.computeBoundingSphere();b.ring.position.y=H+.012;b.h=H}
+ const BL=E.map((e,i)=>{const k=klotz(i),mS=new T3.MeshStandardMaterial({roughness:.5,metalness:0}),mT=new T3.MeshStandardMaterial({roughness:.42,metalness:0,map:tex,emissiveMap:tex});
+  const m=new T3.Mesh(k.g,[mS,mT]);m.castShadow=m.receiveShadow=true;m.position.set(px(e.col),0,pz(e.row));m.userData.z=e.z;
+  const ring=new T3.Mesh(ringGeo,ringW);ring.visible=false;ring.renderOrder=2;m.add(ring);S.add(m);
+  const col=lin(FAM[e.fam][1]),b={e,m,mS,mT,ring,...k,h:.22,h0:.22,h1:.22,t0:-1,dur:1,col,c0:col.clone(),c1:col.clone(),lift:0,liftZ:0,em:.05,emZ:.05,dim:false,mark:false};
+  hoehe(b,.22);faerbe(b);return b});
+ const MESH=BL.map(b=>b.m);
+ let dirty=true,sicht=true,bereit=false,ans='schraeg',frei=false,flug=null,selSicht=false,hov=0,sprung=0;
+ /* Zustand der Blöcke: gewählt (hebt sich, leuchtet, weißer Rahmen), Sprung beim Öffnen, Hover, Ausnahme-Markierung, gedimmt */
+ function zustand(){const s=selSicht?sel:0;for(const b of BL){const z=b.e.z,w=z===s;b.liftZ=z===sprung?.85:w?.26:0;b.emZ=w?.42:z===hov?.2:b.mark?.28:b.dim?0:.05;b.ring.visible=w||b.mark;b.ring.material=w?ringW:ringS}dirty=true}
+ const DIMC=lin('#26355a');
+ let ZL=null;
+ function ziele(Z){ZL=Z||ZL;if(!ZL)return;const now=performance.now(),pf=ans==='profil';let dh=false;
+  if(prop!==ziele.p){ziele.p=prop;atlas()}
+  ZL.forEach((z0,i)=>{const b=BL[i],f=pf&&b.e.row>7,z=f?{...z0,h:H0}:z0,c=lin(z.c);if(z.dim||f)c.lerp(DIMC,f?.55:.72);const hn=Math.abs(z.h-b.h1)>1e-4;b.dim=z.dim;b.mark=z.mark;
+   if(hn||!c.equals(b.c1)){dh=dh||hn;b.h0=b.h;b.c0.copy(b.col);b.h1=z.h;b.c1.copy(c);b.dur=still?1:hn?800:350;b.t0=now+(still||!hn?0:b.e.col*22+(pz(b.e.row)+4.2)*28+120)}});
+  zustand();if(dh&&bereit&&!frei)ansicht(ans,1100)}
+ /* Kamera: Ansichten, Einpassen, weiche Fahrten */
+ const ctl=new T3.OrbitControls(cam,cv);Object.assign(ctl,{enableDamping:true,dampingFactor:.09,rotateSpeed:.75,zoomSpeed:.9,panSpeed:.9,screenSpacePanning:true,minDistance:3,maxDistance:160,maxPolarAngle:rad(86)});
+ ctl.addEventListener('start',()=>{flug=null;frei=true});
+ const sph=new T3.Spherical();
+ const setze=(phi,theta,r,t)=>{sph.set(r,phi,theta);cam.position.setFromSpherical(sph).add(t);ctl.target.copy(t);cam.lookAt(t)};
+ const ist=()=>{sph.setFromVector3(cam.position.clone().sub(ctl.target));return{phi:sph.phi,theta:sph.theta,r:sph.radius,t:ctl.target.clone()}};
+ const dwink=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
+ const ANS={draufsicht:[.01,0],schraeg:[52,-22],profil:[79,0]};
+ function winkel(n){let[p,t]=ANS[n];if(n==='schraeg'&&fl.clientWidth<fl.clientHeight*.9){p=40;t=-26}return[rad(p),rad(t)]}
+ function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
+  for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
+ /* Abstand und Zielpunkt so wählen, dass alle Blöcke mit Rand ins Bild passen (oben/unten Platz für die Knöpfe) */
+ function passe(phi,theta){const W=fl.clientWidth||800,H=fl.clientHeight||500,PAD=W<600?58:62,tv=Math.tan(rad(cam.fov/2)),ty=tv*Math.max(.35,(H-2*PAD)/H)*.95,tx=tv*(W/H)*Math.max(.5,(W-28)/W)*.95;
+  const ri=V(),up=V(),ba=V();new T3.Matrix4().lookAt(V(0,0,0).setFromSphericalCoords(1,phi,theta),V(0,0,0),V(0,1,0)).extractBasis(ri,up,ba);
+  const P=punkte(),t=V(0,.4,0),d=V();let D=0;
+  const abst=()=>{D=0;for(const p of P){d.subVectors(p,t);const qz=d.dot(ba);D=Math.max(D,qz+Math.abs(d.dot(ri))/tx,qz+Math.abs(d.dot(up))/ty)}};
+  for(let it=0;it<5;it++){abst();let x0=1e9,x1=-1e9,y0=1e9,y1=-1e9;
+   for(const p of P){d.subVectors(p,t);const z=D-d.dot(ba),nx=d.dot(ri)/(z*tx),ny=d.dot(up)/(z*ty);x0=Math.min(x0,nx);x1=Math.max(x1,nx);y0=Math.min(y0,ny);y1=Math.max(y1,ny)}
+   t.addScaledVector(ri,(x0+x1)/2*D*tx).addScaledVector(up,(y0+y1)/2*D*ty)}
+  abst();return{t,r:D}}
+ function ansicht(n,d=1000){const wech=(ans==='profil')!==(n==='profil');ans=n;frei=false;if(wech){frei=true;ziele();frei=false}document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===n));
+  const[p,t]=winkel(n),f=passe(p,t);flug={a:ist(),b:{phi:p,theta:t,r:f.r,t:f.t},t0:performance.now(),d:still?0:d}}
+ function zoom(f){const a=ist();frei=true;flug={a,b:{...a,r:Math.min(160,Math.max(3,a.r*f))},t0:performance.now(),d:still?0:260}}
+ function zeigeEl(z){const b=BL[z-1],p=V(b.m.position.x,b.h,b.m.position.z).project(cam);if(Math.abs(p.x)<.8&&Math.abs(p.y)<.72)return;
+  const a=ist(),t=a.t.clone();t.x+=(b.m.position.x-t.x)*.8;t.z+=(b.m.position.z-t.z)*.8;frei=true;flug={a,b:{...a,t},t0:performance.now(),d:still?0:450}}
+ function groesse(){const w=fl.clientWidth,h=fl.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+  if(!bereit){bereit=true;lade.hidden=true;const[p,t]=winkel('schraeg'),f=passe(p,t);if(still)setze(p,t,f.r,f.t);else{setze(rad(16),rad(-60),f.r*1.25,f.t.clone());ansicht('schraeg',1700)}}
+  else if(!frei){const[p,t]=winkel(ans),f=passe(p,t);if(flug)flug.b={phi:p,theta:t,r:f.r,t:f.t};else setze(p,t,f.r,f.t)}
+  ctl.update();dirty=true}
+ new ResizeObserver(groesse).observe(fl);
+ new IntersectionObserver(es=>{sicht=es[0].isIntersecting;if(sicht)dirty=true}).observe(stage);
+ /* Bildschleife: zeichnet nur, wenn sich etwas bewegt */
+ let last=performance.now();
+ function loop(now){requestAnimationFrame(loop);try{schritt(now)}catch(err){if(!loop.f){loop.f=1;console.warn(err)}}}
+ function schritt(now){const dt=Math.min(.05,Math.max(0,(now-last)/1000)),f=still?1:1-Math.exp(-dt*14);last=now;let n=dirty;dirty=false;
+  if(flug){const k=flug.d&&flug.a.r>.01?Math.min(1,(now-flug.t0)/flug.d):1,e=k<.5?4*k*k*k:1-(-2*k+2)**3/2,a=flug.a,b=flug.b;
+   setze(a.phi+(b.phi-a.phi)*e,a.theta+dwink(a.theta,b.theta)*e,a.r*(b.r/a.r)**e,a.t.clone().lerp(b.t,e));if(k>=1)flug=null;n=true}
+  if(ctl.update())n=true;
+  for(const b of BL){
+   if(b.t0>=0&&now>=b.t0){const k=Math.min(1,(now-b.t0)/b.dur),e=1-(1-k)**3;hoehe(b,b.h0+(b.h1-b.h0)*e);b.col.lerpColors(b.c0,b.c1,e);faerbe(b);if(k>=1)b.t0=-1;n=true}
+   if(b.lift!==b.liftZ){b.lift=Math.abs(b.liftZ-b.lift)<.002?b.liftZ:b.lift+(b.liftZ-b.lift)*f;b.m.position.y=b.lift;n=true}
+   if(b.em!==b.emZ){b.em=Math.abs(b.emZ-b.em)<.003?b.emZ:b.em+(b.emZ-b.em)*f;faerbe(b);n=true}}
+  if(!Number.isFinite(cam.position.x+cam.position.y+cam.position.z+ctl.target.x)){flug=null;const[p,t]=winkel(ans),q=passe(p,t);setze(p,t,q.r,q.t);n=true}
+  if(n&&sicht&&bereit)R.render(S,cam);else if(n)dirty=true}
+ requestAnimationFrame(loop);
+ /* Maus und Touch: Klick von Ziehen trennen, Mausrad erst nach Aktivieren (sonst scrollt die Seite) */
+ const ray=new T3.Raycaster(),ndc=new T3.Vector2();
+ function treffer(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(MESH,false)[0];return h?h.object.userData.z:0}
+ const zg=new Set();let druck=null,aktiv=false;
+ cv.addEventListener('pointerdown',ev=>{zg.add(ev.pointerId);aktiv=true;fl.focus({preventScroll:true});druck=zg.size===1&&ev.button===0?{x:ev.clientX,y:ev.clientY,t:performance.now()}:null});
+ cv.addEventListener('pointerup',ev=>{zg.delete(ev.pointerId);if(druck&&!zg.size&&Math.hypot(ev.clientX-druck.x,ev.clientY-druck.y)<8&&performance.now()-druck.t<700){const z=treffer(ev);if(z){waehle(z);oeffneSanft(z)}}if(!zg.size)druck=null});
+ cv.addEventListener('pointercancel',ev=>{zg.delete(ev.pointerId);druck=null});
+ let hq=0;cv.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse'||ev.buttons||hq)return;hq=requestAnimationFrame(()=>{hq=0;const z=treffer(ev);if(z!==hov){hov=z;cv.classList.toggle('hand',!!z);zustand()}})});
+ cv.addEventListener('pointerleave',()=>{if(hov){hov=0;cv.classList.remove('hand');zustand()}});
+ fl.addEventListener('wheel',ev=>{if(!aktiv&&!voll())ev.stopPropagation()},{capture:true});
+ stage.addEventListener('pointerleave',()=>{aktiv=false});
+ /* Tastatur */
+ function ansagen(){if(document.activeElement!==fl)return;const e=E[sel-1],P=PROP[prop];ansage.textContent=`${e.n}, Ordnungszahl ${e.z}, ${P?P.kurz+' '+wert(e,P):FAM[e.fam][0]}`}
+ function waehle(z){sel=z;selSicht=true;zustand();ansagen()}
+ fl.addEventListener('focus',()=>{aktiv=true;if(fl.matches(':focus-visible')&&!selSicht){selSicht=true;zustand()}ansagen()});
+ fl.addEventListener('keydown',ev=>{const k=ev.key,D={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[k];
+  if(D){ev.preventDefault();waehle(selSicht?nachbar(sel,D[0],D[1]):sel);zeigeEl(sel);return}
+  if(k==='Enter'||k===' '){ev.preventDefault();waehle(sel);oeffneSanft(sel);return}
+  if(k==='+'||k==='='){ev.preventDefault();zoom(.8)}else if(k==='-'||k==='_'){ev.preventDefault();zoom(1.25)}});
+ /* Knöpfe: Ansichten, Zurücksetzen, Vollbild */
+ document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ansicht(b.dataset.a));
+ $('zurueck').onclick=()=>ansicht(ans);
+ const vb=$('voll'),IC={an:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',aus:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
+ function voll(){return!!(document.fullscreenElement||document.webkitFullscreenElement)||stage.classList.contains('voll')}
+ function vbStatus(){const v=voll(),t=v?'Vollbild beenden':'Vollbild';vb.setAttribute('aria-pressed',v);vb.setAttribute('aria-label',t);vb.title=t;vb.querySelector('svg').innerHTML=v?IC.aus:IC.an}
+ function pseudo(an){stage.classList.toggle('voll',an);document.documentElement.classList.toggle('voll-an',an);vbStatus()}
+ vb.onclick=async()=>{if(voll()){if(stage.classList.contains('voll'))pseudo(false);else(document.exitFullscreen||document.webkitExitFullscreen).call(document);return}
+  const rq=stage.requestFullscreen||stage.webkitRequestFullscreen;if(!rq||!(document.fullscreenEnabled||document.webkitFullscreenEnabled)){pseudo(true);return}
+  try{await rq.call(stage)}catch(e){pseudo(true)}};
+ document.addEventListener('fullscreenchange',vbStatus);document.addEventListener('webkitfullscreenchange',vbStatus);
+ document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&stage.classList.contains('voll')&&!dlg.open)pseudo(false)});
+ if(document.fonts)Promise.all(['600 60px Inter','500 19px Inter','600 24px "JetBrains Mono"'].map(x=>document.fonts.load(x))).then(()=>{atlas();plaetze()}).catch(()=>{});
+ plaetze();
+ return{ziele,ansicht,waehle,ans:()=>ans,sprung(z){sprung=z;zustand();setTimeout(()=>{sprung=0;zustand()},240)}}}
+let wartet=false;
+function oeffneSanft(z){if(dlg.open||!G||still){oeffne(z);return}if(wartet)return;wartet=true;G.sprung(z);setTimeout(()=>{wartet=false;oeffne(z)},210)}
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));male();if(prop&&G&&G.ans()==='draufsicht')G.ansicht('schraeg')});
 const leiste=document.getElementById('leiste'),such=document.getElementById('such');document.getElementById('lupe').onclick=()=>{if(innerWidth>700){such.focus();return}const o=leiste.classList.toggle('offen');document.getElementById('lupe').setAttribute('aria-expanded',o);if(o)such.focus()};such.onblur=()=>{if(!such.value)leiste.classList.remove('offen')};
 document.getElementById('leg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;fil=fil===b.dataset.f?'':b.dataset.f;document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fil));male()};
-plane.onclick=ev=>{const t=ev.target.closest('.el');if(t&&!gezogen)oeffne(+t.dataset.z)};
-let start=null,gezogen=false;
-stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.ansicht'))return;start={x:ev.clientX,r:rot};gezogen=false});
-stage.addEventListener('pointermove',ev=>{if(!start)return;const dx=ev.clientX-start.x;if(Math.abs(dx)>6){gezogen=true;stage.classList.add('ziehen');rot=Math.max(-70,Math.min(70,start.r+dx*.25));lage()}});
-const ende=()=>{start=null;stage.classList.remove('ziehen');setTimeout(()=>gezogen=false,0)};
-stage.addEventListener('pointerup',ende);stage.addEventListener('pointercancel',ende);stage.addEventListener('pointerleave',ende);
-document.getElementById('such').onkeydown=ev=>{if(ev.key!=='Enter')return;const q=ev.target.value.trim().toLowerCase();if(!q)return;const e=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(e){if(fil&&e.fam!==fil){fil='';male()}oeffne(e.z)}};
+document.getElementById('such').onkeydown=ev=>{if(ev.key!=='Enter')return;const q=ev.target.value.trim().toLowerCase();if(!q)return;const e=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(e){if(fil&&e.fam!==fil){fil='';document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',false));male()}if(G)G.waehle(e.z);oeffneSanft(e.z)}};
 /* Stolpersteine */
 const ST=[
  ['Eine niedrige Ionisierungsenergie heißt: Das Elektron ist schwer zu entfernen.','<b>Falsch herum.</b> Niedrige Ionisierungsenergie bedeutet, dass wenig Energie genügt. Natrium gibt sein Außenelektron deshalb leicht ab.'],
@@ -440,7 +581,7 @@ document.getElementById('vorh').onsubmit=ev=>{ev.preventDefault();const z=x=>{co
  document.getElementById('vaus').innerHTML=`<table class="vgl"><thead><tr><th></th><th>Masse (u)</th><th>Dichte (g/cm³)</th></tr></thead><tbody>${row('Deine Schätzung',m,d)}${row('Mittel der vier Nachbarn',mm,md)}${row('Mendelejew 1871',72,5.5)}${row('Germanium, gemessen 1886',72.63,5.32)}</tbody></table><p style="font-size:14.5px;color:#cfe3ea">Clemens Winkler fand das Element 1886 und nannte es Germanium. Dass die Vorhersage so genau traf, machte das Periodensystem berühmt.</p>`};
 document.querySelectorAll('.scrollbox').forEach(b=>{const sc=b.firstElementChild,pf=b.querySelector('.pfeil'),pr=()=>b.classList.toggle('mehr',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-4);sc.addEventListener('scroll',pr,{passive:true});new ResizeObserver(pr).observe(sc);pf.onclick=()=>sc.scrollBy({left:sc.clientWidth*.6,behavior:'smooth'});pr()});
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})));
-male();lage();
+male();
 }
 </script>
 </body></html>
