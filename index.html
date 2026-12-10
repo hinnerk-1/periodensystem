@@ -1,17 +1,17 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Periodensystem in 3D</title>
-<meta name="claude:search" content="Interaktives, dreidimensionales Periodensystem für den Chemieunterricht. Die Höhe der Elementfelder zeigt Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken, eine Mendelejew-Vorhersage und Unterrichtsansätze. Stil eines Tauchgangs vom Sonnenaufgang in die Tiefsee.">
+<meta name="claude:search" content="Interaktives, dreidimensionales Periodensystem für den Chemieunterricht. Die Höhe der Elementfelder zeigt Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken, eine Mendelejew-Vorhersage und Unterrichtsansätze. Heller Verlauf, leuchtende Farben und weiche Animationen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
 <style>
-/* VOICE: ruhig erklärend wie ein gutes Schulbuch, mit Staunen. IDEA: Stil von „Paradoxia“ (Designsammlung): Tiefsee-Effekte – Lichtstrahlen, Meeresschnee, Biolumineszenz.
+/* VOICE: ruhig erklärend wie ein gutes Schulbuch, mit Staunen. IDEA: Stil von „Paradoxia“ (Designsammlung): Farben, runde Formen, Glasflächen, Leuchten, weiche Animation.
    PICTURE: das Periodensystem als 3D-Relief, die Höhe zeigt eine Eigenschaft; Trends werden zur Landschaft. COLOUR/TYPE: Sonnenaufgang → Türkis → Tiefsee,
    neonfarbene Elementfamilien; Fraunces + Inter + JetBrains Mono. LAYOUT: Titel, Relief mit Steuerung und Elementkarte, dann Stolpersteine, Vorhersage, Unterricht, Quellen. */
 @property --h{syntax:'<length>';inherits:true;initial-value:3px}
 :root{--ink:#0b2a35;--soft:#24505c;--foam:#f4fbfb;--mist:#c9dcef;--sun:#ffc46b;--coral:#ff8f78;--deep:#071423;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;font:16.5px/1.6 var(--sans);color:var(--foam);overflow-x:clip;background:linear-gradient(180deg,#ffe3bf 0,#f1b996 340px,#8fd6cb 640px,#3aa6a6 900px,#0f4c5c 1250px,#0b2a35 1700px,#071423 2400px,#050b18 100%)}
+body{margin:0;font:16.5px/1.6 var(--sans);color:var(--foam);overflow-x:clip;background:linear-gradient(180deg,#fdfaff 0,#f1ebfb 300px,#e2edfb 560px,#b8cde8 780px,#5a7398 1020px,#2b3d63 1280px,#18243f 1700px,#0f1729 100%)}
 a{color:inherit}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:4px}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
@@ -23,12 +23,6 @@ h1 em{font-style:italic;font-weight:420}
 h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
 h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .sub{max-width:46em;color:#cfe3ea;margin:0 0 26px}
-/* Tiefsee-Effekte */
-#rays{position:fixed;inset:0;z-index:-2;pointer-events:none;overflow:hidden;mix-blend-mode:soft-light;transition:opacity .3s}
-#rays i{position:absolute;top:-10%;width:14vw;height:130%;background:linear-gradient(180deg,rgba(255,255,255,.75),rgba(255,255,255,0) 75%);transform-origin:top center;filter:blur(14px);animation:ray 11s ease-in-out infinite alternate}
-#rays i:nth-child(1){left:8%;transform:rotate(16deg);animation-delay:-2s}#rays i:nth-child(2){left:28%;width:7vw;transform:rotate(9deg);animation-delay:-5s}#rays i:nth-child(3){left:46%;width:18vw;transform:rotate(2deg)}#rays i:nth-child(4){left:66%;width:6vw;transform:rotate(-8deg);animation-delay:-7s}#rays i:nth-child(5){left:82%;width:11vw;transform:rotate(-15deg);animation-delay:-3s}
-@keyframes ray{from{opacity:.35}to{opacity:.9;margin-left:2vw}}
-#snow{position:fixed;inset:0;z-index:-1;pointer-events:none;width:100%;height:100%}
 /* Steuerung */
 .bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
 .pill{border:1px solid rgba(11,42,53,.3);background:rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14.5px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
@@ -131,10 +125,9 @@ table.vgl thead th{font:600 11px var(--mono);letter-spacing:.06em;text-transform
 footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}.vor{grid-template-columns:1fr}}
 @media(max-width:600px){.stage{height:360px;border-radius:20px}.hilfe{font-size:11.5px}.karte .sym{font-size:44px}}
-@media(prefers-reduced-motion:reduce){#rays i,.el .t::after{animation:none}.bohr .e{animation:none}.plane,.el{transition:none}}
+@media(prefers-reduced-motion:reduce){.el .t::after{animation:none}.bohr .e{animation:none}.plane,.el{transition:none}}
 </style></head><body>
 
-<div id="rays" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div><canvas id="snow" aria-hidden="true"></canvas>
 <header class="band"><div class="wrap">
  <p class="kick">Chemie · Atombau und Periodensystem</p>
  <h1>Das Periodensystem als <em>Landschaft</em></h1>
@@ -222,7 +215,7 @@ footer{font-size:13px;color:#8aa5b3}
 </div></dialog>
 <footer class="band"><div class="wrap">Gebaut für den Chemieunterricht. Stil nach „Paradoxia“ aus der Designsammlung.</div></footer>
 
-<script src="buehne.js"></script>
+<script src="buehne.js"></script><script src="szenen.js"></script>
 <script>
 {
 const RAW=`H|Wasserstoff|1.008|2.20|1312|31
@@ -408,7 +401,7 @@ function fuelle(){const e=E[sel-1],s=schalen(e.z),haupt=!(e.g>=3&&e.g<=12),au=s.
 function oeffne(z){sel=(z+117)%118+1;tiles.forEach(t=>t.classList.toggle('sel',+t.dataset.z===sel));fuelle();if(!dlg.open)dlg.showModal();t0=performance.now();cancelAnimationFrame(lauf);
  const tick=n=>{const e=E[sel-1],t=still?2.5:(n-t0)/1000,col=FAM[e.fam][1];atom(cvA,e,t,col,schalen(e.z));szene(cvS,e,t,col);if(!still&&dlg.open)lauf=requestAnimationFrame(tick)};lauf=requestAnimationFrame(tick)}
 $('b-vor').onclick=()=>oeffne(sel-1);$('b-nach').onclick=()=>oeffne(sel+1);$('b-zu').onclick=()=>dlg.close();
-dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});dlg.addEventListener('close',()=>{cancelAnimationFrame(lauf);requestAnimationFrame(meer)});
+dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});dlg.addEventListener('close',()=>cancelAnimationFrame(lauf));
 dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')oeffne(sel+1);if(ev.key==='ArrowLeft')oeffne(sel-1)});
 let wx=null;cvA.addEventListener('pointerdown',ev=>wx=ev.clientX);cvA.addEventListener('pointerup',ev=>{if(wx!=null&&Math.abs(ev.clientX-wx)>60)oeffne(sel+(ev.clientX<wx?1:-1));wx=null});
 const lage=()=>{const k=Math.min(1.15,(stage.clientWidth-20)/1060);plane.style.setProperty('--k',k);plane.style.setProperty('--rot',rot+'deg');plane.style.setProperty('--tilt',tilt+'deg')};
@@ -442,16 +435,7 @@ document.getElementById('vorh').onsubmit=ev=>{ev.preventDefault();const z=x=>{co
  const m=z(document.getElementById('vm').value),d=z(document.getElementById('vd').value),mm=(28.09+118.71+69.72+74.92)/4,md=(2.33+7.29+5.91+5.73)/4;
  const row=(n,a,b)=>`<tr><td>${n}</td><td>${a==null?'–':de(a)}</td><td>${b==null?'–':de(b)}</td></tr>`;
  document.getElementById('vaus').innerHTML=`<table class="vgl"><thead><tr><th></th><th>Masse (u)</th><th>Dichte (g/cm³)</th></tr></thead><tbody>${row('Deine Schätzung',m,d)}${row('Mittel der vier Nachbarn',mm,md)}${row('Mendelejew 1871',72,5.5)}${row('Germanium, gemessen 1886',72.63,5.32)}</tbody></table><p style="font-size:14.5px;color:#cfe3ea">Clemens Winkler fand das Element 1886 und nannte es Germanium. Dass die Vorhersage so genau traf, machte das Periodensystem berühmt.</p>`};
-/* Tiefsee: Meeresschnee, Biolumineszenz; Lichtstrahlen verblassen mit der Tiefe */
-const sn=document.getElementById('snow'),sc=sn.getContext('2d'),rays=document.getElementById('rays');
-const flocken=Array.from({length:120},(_,i)=>({x:hs(i),y:hs(i+300),r:.6+hs(i+600)*1.8,v:.004+hs(i+900)*.012,b:i%9===0}));
-
-function meer(n){if(dlg.open)return;const d=Math.min(1.5,devicePixelRatio||1),W=innerWidth,H=innerHeight;if(sn.width!==Math.round(W*d)||sn.height!==Math.round(H*d)){sn.width=Math.round(W*d);sn.height=Math.round(H*d)}
- sc.setTransform(d,0,0,d,0,0);sc.clearRect(0,0,W,H);const t=(n||0)/1000,tief=Math.min(1,scrollY/Math.max(1,document.documentElement.scrollHeight-H));rays.style.opacity=Math.max(0,1-tief*2.2);
- sc.globalCompositeOperation='lighter';
- for(const f of flocken){const y=((f.y+t*f.v*(still?0:1))%1)*H,x=f.x*W+Math.sin(t*.3+f.y*20)*14;if(f.b){const a=(.25+.75*Math.max(0,Math.sin(t*.9+f.x*40)))*(.2+tief);glow(sc,x,y,12,'#6fe8ff',a*.8)}else{sc.fillStyle=`rgba(225,240,255,${.12+.4*tief})`;sc.beginPath();sc.arc(x,y,f.r,0,7);sc.fill()}}
- sc.globalCompositeOperation='source-over';if(!still)requestAnimationFrame(meer)}
-male();lage();requestAnimationFrame(meer);addEventListener('scroll',()=>{if(still)meer(0)},{passive:true});
+male();lage();
 }
 </script>
 </body></html>
