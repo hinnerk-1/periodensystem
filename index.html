@@ -24,7 +24,18 @@ h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margi
 h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .sub{max-width:46em;color:#cfe3ea;margin:0 0 26px}
 /* Steuerung */
-.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:flex-start;margin:18px 0 10px}.bar label{flex-basis:100%;margin:0 0 2px}.bar .such{margin-left:auto}@media(max-width:700px){.bar .such{margin-left:0;width:100%}}
+.leiste{display:flex;gap:10px;align-items:center;margin:20px 0 12px}
+.seg{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(11,42,53,.14);overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.seg::-webkit-scrollbar{display:none}
+.seg span{flex:none;padding:0 6px 0 10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
+.seg button{flex:none;border:0;background:none;border-radius:999px;padding:0 15px;min-height:40px;font-size:14.5px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}
+.seg button[aria-pressed=true]{background:var(--ink);color:#fff}
+.suche{margin-left:auto;flex:none;display:flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(11,42,53,.14);height:50px;padding:0 4px}
+.suche button{width:42px;height:42px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}.suche svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
+.suche input{border:0;background:none;width:150px;font-size:16px;color:var(--ink);outline:none;padding:0 8px 0 0}.suche input::placeholder{color:#5f7480}
+.dreh{position:absolute;left:14px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;color:#f1f6f9;pointer-events:none}
+.ansicht{position:absolute;right:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,24,36,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
+.ansicht button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:38px;font-size:13.5px;font-weight:500;color:#e8f1f5;cursor:pointer}.ansicht button[aria-pressed=true]{background:#fff;color:var(--ink)}
+@media(max-width:700px){.suche input{width:0;padding:0}.leiste.offen .seg{display:none}.leiste.offen .suche{flex:1;margin-left:0}.leiste.offen .suche input{width:100%;padding:0 8px 0 0}}
 .pill{border:1px solid rgba(11,42,53,.3);background:rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14.5px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
 .pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 .bar label{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:4px}
@@ -71,8 +82,8 @@ dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur
 .hilfe input{pointer-events:auto;accent-color:var(--sun);width:120px}
 .hilfe label{display:flex;gap:8px;align-items:center;pointer-events:auto}
 /* Legende */
-.leg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
-.leg button{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.leg{display:flex;gap:6px;margin:12px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.leg::-webkit-scrollbar{display:none}
+.leg button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
 .leg button[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
 .leg i{width:12px;height:12px;border-radius:3px;background:var(--c)}
 .skala{display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);margin-top:12px}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
@@ -124,7 +135,7 @@ table.vgl thead th{font:600 11px var(--mono);letter-spacing:.06em;text-transform
 .quellen{font-size:13.5px;color:#a8c0cc}.quellen li{margin-bottom:4px}
 footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}.vor{grid-template-columns:1fr}}
-@media(max-width:600px){.stage{height:360px;border-radius:20px}.hilfe{font-size:11.5px}.karte .sym{font-size:44px}}
+@media(max-width:600px){.stage{height:300px;border-radius:20px}.hilfe{font-size:11.5px}.karte .sym{font-size:44px}}
 @media(prefers-reduced-motion:reduce){.el .t::after{animation:none}.bohr .e{animation:none}.plane,.el{transition:none}}
 </style></head><body>
 
@@ -132,14 +143,9 @@ footer{font-size:13px;color:#8aa5b3}
  <p class="kick">Chemie · Atombau und Periodensystem</p>
  <h1>Das Periodensystem als <em>Landschaft</em></h1>
  <p class="lead">Jede Periode ist eine Schale tiefer. Wähle eine Eigenschaft, und die Karte hebt sich: Aus Tabellenwerten werden Berge, Täler und Kanten. Tippe ein Element an: Es öffnet sich sein Atom in 3D und eine Szene, die zeigt, wofür es steht.</p>
- <div class="bar" role="group" aria-label="Höhe zeigt">
-  <label>Höhe zeigt</label>
-  <button class="pill" data-p="" aria-pressed="true">nichts</button>
-  <button class="pill" data-p="r" aria-pressed="false">Atomradius</button>
-  <button class="pill" data-p="en" aria-pressed="false">Elektronegativität</button>
-  <button class="pill" data-p="ie" aria-pressed="false">Ionisierungsenergie</button>
-  <button class="pill" data-p="m" aria-pressed="false">Atommasse</button>
-  <input class="such" id="such" type="search" placeholder="Suchen: Na, Eisen, 26" aria-label="Element suchen">
+ <div class="leiste" id="leiste">
+  <div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true">Familien</button><button data-p="r" aria-pressed="false">Atomradius</button><button data-p="en" aria-pressed="false">Elektronegativität</button><button data-p="ie" aria-pressed="false">Ionisierungsenergie</button><button data-p="m" aria-pressed="false">Atommasse</button></div>
+  <div class="suche"><button id="lupe" aria-label="Element suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="such" type="search" placeholder="Na, Eisen, 26 …" aria-label="Element suchen" enterkeyhint="search"></div>
  </div>
 </div></header>
 
@@ -148,7 +154,8 @@ footer{font-size:13px;color:#8aa5b3}
  <div>
   <div class="stage" id="stage" aria-label="3D-Periodensystem. Seitlich ziehen dreht die Karte.">
    <div class="plane" id="plane"></div>
-   <div class="hilfe"><span>Seitlich ziehen: drehen</span><label>Neigung <input type="range" id="tilt" min="0" max="68" value="50"></label><button class="knopf" id="flach" style="pointer-events:auto;min-height:34px;padding:5px 12px;font-size:12.5px">Draufsicht</button></div>
+   <span class="dreh">↔ Ziehen dreht die Karte</span>
+   <div class="ansicht" role="group" aria-label="Ansicht"><button data-a="0" aria-pressed="false">Draufsicht</button><button data-a="50" aria-pressed="true">3D</button><button data-a="66" aria-pressed="false">Steil</button></div>
   </div>
   <div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div>
   <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
@@ -406,13 +413,14 @@ dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')oeffne(sel+1);if(ev
 let wx=null;cvA.addEventListener('pointerdown',ev=>wx=ev.clientX);cvA.addEventListener('pointerup',ev=>{if(wx!=null&&Math.abs(ev.clientX-wx)>60)oeffne(sel+(ev.clientX<wx?1:-1));wx=null});
 const lage=()=>{const k=Math.min(1.15,(stage.clientWidth-20)/1060);plane.style.setProperty('--k',k);plane.style.setProperty('--rot',rot+'deg');plane.style.setProperty('--tilt',tilt+'deg')};
 const ro=new ResizeObserver(lage);ro.observe(stage);
-document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));if(prop&&tilt<30){tilt=50;document.getElementById('tilt').value=50;lage()}male()});
+document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));if(prop&&tilt<30)ansicht(50);male()});
+function ansicht(a){tilt=+a;if(!tilt)rot=0;document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',+x.dataset.a===tilt));lage()}
+document.querySelectorAll('[data-a]').forEach(b=>b.onclick=()=>ansicht(b.dataset.a));
+const leiste=document.getElementById('leiste'),such=document.getElementById('such');document.getElementById('lupe').onclick=()=>{if(innerWidth>700){such.focus();return}const o=leiste.classList.toggle('offen');document.getElementById('lupe').setAttribute('aria-expanded',o);if(o)such.focus()};such.onblur=()=>{if(!such.value)leiste.classList.remove('offen')};
 document.getElementById('leg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;fil=fil===b.dataset.f?'':b.dataset.f;document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fil));male()};
 plane.onclick=ev=>{const t=ev.target.closest('.el');if(t&&!gezogen)oeffne(+t.dataset.z)};
-document.getElementById('tilt').oninput=ev=>{tilt=+ev.target.value;lage()};
-document.getElementById('flach').onclick=()=>{tilt=0;rot=0;document.getElementById('tilt').value=0;lage()};
 let start=null,gezogen=false;
-stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.hilfe input,.hilfe button'))return;start={x:ev.clientX,r:rot};gezogen=false});
+stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.ansicht'))return;start={x:ev.clientX,r:rot};gezogen=false});
 stage.addEventListener('pointermove',ev=>{if(!start)return;const dx=ev.clientX-start.x;if(Math.abs(dx)>6){gezogen=true;stage.classList.add('ziehen');rot=Math.max(-70,Math.min(70,start.r+dx*.25));lage()}});
 const ende=()=>{start=null;stage.classList.remove('ziehen');setTimeout(()=>gezogen=false,0)};
 stage.addEventListener('pointerup',ende);stage.addEventListener('pointercancel',ende);stage.addEventListener('pointerleave',ende);
