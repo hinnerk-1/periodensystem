@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Periodensystem in 3D</title>
+<meta name="claude:search" content="Interaktives, dreidimensionales Periodensystem für den Chemieunterricht. Die Höhe der Elementfelder zeigt Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken, eine Mendelejew-Vorhersage und Unterrichtsansätze. Stil eines Tauchgangs vom Sonnenaufgang in die Tiefsee.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400..700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: ruhig erklärend wie ein gutes Schulbuch, mit Staunen. IDEA: Tauchgang (Designsammlung „Paradoxia“) – jede Periode eine Schale tiefer.
+   PICTURE: das Periodensystem als 3D-Relief, die Höhe zeigt eine Eigenschaft; Trends werden zur Landschaft. COLOUR/TYPE: Sonnenaufgang → Türkis → Tiefsee,
+   neonfarbene Elementfamilien; Fraunces + Inter + JetBrains Mono. LAYOUT: Titel, Relief mit Steuerung und Elementkarte, dann Stolpersteine, Vorhersage, Unterricht, Quellen. */
+@property --h{syntax:'<length>';inherits:true;initial-value:3px}
+:root{--ink:#0b2a35;--soft:#24505c;--foam:#f4fbfb;--mist:#c9dcef;--sun:#ffc46b;--coral:#ff8f78;--deep:#071423;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+body{margin:0;font:16.5px/1.6 var(--sans);color:var(--foam);overflow-x:clip;background:linear-gradient(180deg,#ffe3bf 0,#f1b996 340px,#8fd6cb 640px,#3aa6a6 900px,#0f4c5c 1250px,#0b2a35 1700px,#071423 2400px,#050b18 100%)}
+a{color:inherit}button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:4px}
+.band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+header.band{color:var(--ink);padding-bottom:12px}
+.kick{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a23a1a;margin:0 0 14px}
+h1{font:560 clamp(36px,5.4vw,64px)/1.03 var(--serif);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance;max-width:14em}
+h1 em{font-style:italic;font-weight:420}
+.lead{font:400 clamp(17px,1.6vw,20px)/1.5 var(--serif);max-width:40em;margin:0;color:#1d4652}
+h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
+h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
+.sub{max-width:46em;color:#cfe3ea;margin:0 0 26px}
+/* Steuerung */
+.bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:16px 0 10px}
+.pill{border:1px solid rgba(11,42,53,.3);background:rgba(255,255,255,.35);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;color:var(--ink);font-size:14.5px;font-weight:500;backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px)}
+.pill[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.bar label{font:600 11.5px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--ink);margin-right:4px}
+.such{border:1px solid rgba(11,42,53,.3);background:rgba(255,255,255,.55);border-radius:999px;padding:9px 16px;min-height:44px;width:min(240px,100%);color:var(--ink);font-size:16px}
+.such::placeholder{color:#4b6e78}
+/* Bühne */
+.main{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:22px;align-items:start}
+.stage{position:relative;height:clamp(380px,52vw,600px);perspective:1700px;perspective-origin:50% 20%;touch-action:pan-y;cursor:grab;border-radius:28px;background:radial-gradient(120% 90% at 50% 0,rgba(255,255,255,.18),rgba(255,255,255,0) 60%),linear-gradient(180deg,rgba(8,40,52,.15),rgba(5,20,35,.55));border:1px solid rgba(255,255,255,.18);overflow:hidden}
+.stage.ziehen{cursor:grabbing}
+.plane{position:absolute;left:50%;top:50%;width:1004px;height:520px;display:grid;grid-template-columns:repeat(18,52px);grid-template-rows:repeat(7,52px) 16px repeat(2,52px);gap:4px;transform-style:preserve-3d;transform:translate(-50%,-50%) scale(var(--k,1)) rotateX(var(--tilt,50deg)) rotateZ(var(--rot,-18deg));transition:transform .5s cubic-bezier(.22,.8,.24,1)}
+.stage.ziehen .plane{transition:none}
+.el{position:relative;transform-style:preserve-3d;border:0;padding:0;background:none;cursor:pointer;--c:#8fb4c4;transition:--h .7s cubic-bezier(.22,.8,.24,1),opacity .3s}
+.el>i{position:absolute;display:block;pointer-events:none}
+.el .t{inset:0;transform:translateZ(var(--h));background:linear-gradient(150deg,color-mix(in srgb,var(--c) 85%,#fff),var(--c));border-radius:4px;color:#0b1f2a;display:grid;place-content:center;text-align:center;font-style:normal;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.el .t b{font:650 19px/1 var(--sans);letter-spacing:-.02em}.el .t small{position:absolute;left:4px;top:3px;font:500 9.5px/1 var(--mono);opacity:.75}
+.el .f{left:0;right:0;top:100%;height:var(--h);transform-origin:top;transform:rotateX(90deg);background:color-mix(in srgb,var(--c) 62%,#06121c)}
+.el .r{top:0;bottom:0;left:100%;width:var(--h);transform-origin:left;transform:rotateY(-90deg);background:color-mix(in srgb,var(--c) 45%,#06121c)}
+.el.leer .t{background:repeating-linear-gradient(135deg,rgba(255,255,255,.16) 0 5px,rgba(255,255,255,.05) 5px 10px);color:#dfeaf0}
+.el.dim{opacity:.18}
+.el.sel .t{box-shadow:0 0 0 3px #fff,0 0 30px 4px rgba(255,255,255,.55)}
+.el.mark .t{box-shadow:0 0 0 3px var(--sun),0 0 26px 6px rgba(255,196,107,.8)}
+.platz{grid-column:3;border:1px dashed rgba(255,255,255,.35);border-radius:4px;display:grid;place-content:center;font:500 10px var(--mono);color:#dfeaf0}
+.hilfe{position:absolute;left:16px;bottom:12px;right:16px;display:flex;flex-wrap:wrap;gap:6px 16px;align-items:center;font:500 12.5px var(--sans);color:#e3f1f4;pointer-events:none}
+.hilfe input{pointer-events:auto;accent-color:var(--sun);width:120px}
+.hilfe label{display:flex;gap:8px;align-items:center;pointer-events:auto}
+/* Legende */
+.leg{display:flex;flex-wrap:wrap;gap:6px;margin:12px 0 0}
+.leg button{display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.leg button[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
+.leg i{width:12px;height:12px;border-radius:3px;background:var(--c)}
+.skala{display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);margin-top:12px}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
+/* Trend */
+.trend{margin-top:18px;padding:20px 24px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.trend p{margin:0 0 10px;max-width:62em}.trend .pfeile{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 14px var(--mono);color:var(--sun);margin:0 0 10px}
+.knopf{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-size:14.5px}
+.knopf[aria-pressed=true]{background:var(--sun);color:#1b1206;border-color:var(--sun)}
+/* Elementkarte */
+.karte{position:sticky;top:16px;padding:22px;border-radius:26px;background:rgba(7,25,38,.72);border:1px solid rgba(255,255,255,.16);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.karte .kopf{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.karte .sym{font:600 54px/1 var(--serif);letter-spacing:-.02em}.karte .nm{font:500 20px/1.2 var(--serif);margin-top:4px}
+.karte .fam{display:inline-flex;align-items:center;gap:6px;font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;margin-top:8px;color:var(--c)}
+.karte .fam::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
+.nav{display:flex;gap:6px}.nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);cursor:pointer;font-size:18px}
+.bohr{display:block;width:100%;max-width:260px;margin:10px auto 2px;aspect-ratio:1}
+.bohr .e{transform-box:view-box;transform-origin:130px 130px;animation:kreis var(--d) linear infinite}
+@keyframes kreis{to{transform:rotate(360deg)}}
+.besetzt{text-align:center;font:500 13px var(--mono);color:#cfe3ea;margin:0 0 12px}
+.besetzt b{color:var(--coral)}
+.satz{font-size:14.5px;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-left:2px solid var(--coral);background:rgba(255,143,120,.08)}
+dl.werte{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
+dl.werte dt{color:#9fbccb}dl.werte dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+/* Stolpersteine */
+.steine{display:grid;grid-template-columns:repeat(auto-fill,minmax(270px,1fr));gap:14px}
+.stein{border-radius:22px;padding:20px 22px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);display:flex;flex-direction:column;gap:10px}
+.stein q{font:500 18px/1.4 var(--serif);quotes:"„" "“"}
+.stein .auf{align-self:flex-start}
+.stein .loes{font-size:14.5px;color:#d8e8ee;border-top:1px solid rgba(255,255,255,.14);padding-top:10px}
+.stein .loes b{color:var(--sun)}
+/* Vorhersage */
+.vor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:22px;align-items:start}
+.gitter{display:grid;grid-template-columns:repeat(3,minmax(0,92px));gap:6px;justify-content:start;margin:6px 0 14px}
+.gitter div{border-radius:10px;padding:8px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.16);font:500 12px/1.35 var(--mono);text-align:center}
+.gitter div b{display:block;font:600 20px/1.2 var(--serif)}
+.gitter .q{border:1px dashed var(--sun);color:var(--sun)}
+.form{display:grid;gap:10px;max-width:420px}
+.form label{display:grid;gap:4px;font-size:14px;color:#cfe3ea}
+.form input{min-height:44px;border-radius:12px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.08);padding:8px 12px;font-size:16px}
+table.vgl{width:100%;border-collapse:collapse;font-size:14.5px;margin-top:6px}
+table.vgl th,table.vgl td{padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.14);text-align:right;font-variant-numeric:tabular-nums}
+table.vgl th:first-child,table.vgl td:first-child{text-align:left}
+table.vgl thead th{font:600 11px var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fbccb}
+/* Unterricht */
+.ansatz{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px 26px;padding:0;margin:0;list-style:none;counter-reset:a}
+.ansatz li{counter-increment:a;display:grid;grid-template-columns:44px 1fr;gap:12px}
+.ansatz li::before{content:counter(a);width:40px;height:40px;border-radius:50%;display:grid;place-items:center;font:600 17px var(--serif);border:1px solid rgba(255,196,107,.6);color:var(--sun);box-shadow:0 0 22px -6px var(--sun)}
+.ansatz p{margin:0;color:#d3e3e9;font-size:15px}
+.quellen{font-size:13.5px;color:#a8c0cc}.quellen li{margin-bottom:4px}
+footer{font-size:13px;color:#8aa5b3}
+@media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}.vor{grid-template-columns:1fr}}
+@media(max-width:600px){.stage{height:360px;border-radius:20px}.hilfe{font-size:11.5px}.karte .sym{font-size:44px}}
+@media(prefers-reduced-motion:reduce){.bohr .e{animation:none}.plane,.el{transition:none}}
+</style></head><body>
+
+<header class="band"><div class="wrap">
+ <p class="kick">Chemie · Atombau und Periodensystem</p>
+ <h1>Das Periodensystem als <em>Landschaft</em></h1>
+ <p class="lead">Jede Periode ist eine Schale tiefer. Wähle eine Eigenschaft, und die Karte hebt sich: Aus Tabellenwerten werden Berge, Täler und Kanten. Tippe ein Element an, um sein Atom im Schalenmodell zu sehen.</p>
+ <div class="bar" role="group" aria-label="Höhe zeigt">
+  <label>Höhe zeigt</label>
+  <button class="pill" data-p="" aria-pressed="true">nichts</button>
+  <button class="pill" data-p="r" aria-pressed="false">Atomradius</button>
+  <button class="pill" data-p="en" aria-pressed="false">Elektronegativität</button>
+  <button class="pill" data-p="ie" aria-pressed="false">Ionisierungsenergie</button>
+  <button class="pill" data-p="m" aria-pressed="false">Atommasse</button>
+  <input class="such" id="such" type="search" placeholder="Element suchen: Na, Eisen, 26 …" aria-label="Element suchen">
+ </div>
+</div></header>
+
+<main>
+<section class="band" style="padding-top:8px"><div class="wrap main">
+ <div>
+  <div class="stage" id="stage" aria-label="3D-Periodensystem. Seitlich ziehen dreht die Karte.">
+   <div class="plane" id="plane"></div>
+   <div class="hilfe"><span>Seitlich ziehen: drehen</span><label>Neigung <input type="range" id="tilt" min="0" max="68" value="50"></label><button class="knopf" id="flach" style="pointer-events:auto;min-height:34px;padding:5px 12px;font-size:12.5px">Draufsicht</button></div>
+  </div>
+  <div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div>
+  <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
+  <div class="trend" id="trend"></div>
+ </div>
+ <aside class="karte" id="karte" aria-live="polite"></aside>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Stolpersteine: Stimmt das?</h2>
+ <p class="sub">Diese Aussagen hört man im Unterricht immer wieder. Die Forschung zu Schülervorstellungen zeigt, dass gerade sie hartnäckig sind. Erst selbst entscheiden, dann aufdecken.</p>
+ <div class="steine" id="steine"></div>
+</div></section>
+
+<section class="band"><div class="wrap vor">
+ <div>
+  <h2>Wie Mendelejew eine Lücke füllte</h2>
+  <p class="sub" style="margin-bottom:12px">1871 ließ Mendelejew unter Silicium ein Feld frei und sagte das fehlende Element voraus: „Eka-Silicium“. Seine Werkzeuge waren nur die Nachbarn. Schätze selbst aus Ga, Si, As und Sn.</p>
+  <div class="gitter">
+   <div style="visibility:hidden"></div><div><b>Si</b>28,09 u<br>2,33 g/cm³</div><div style="visibility:hidden"></div>
+   <div><b>Ga</b>69,72 u<br>5,91 g/cm³</div><div class="q"><b>?</b>Eka-Silicium</div><div><b>As</b>74,92 u<br>5,73 g/cm³</div>
+   <div style="visibility:hidden"></div><div><b>Sn</b>118,71 u<br>7,29 g/cm³</div><div style="visibility:hidden"></div>
+  </div>
+ </div>
+ <div>
+  <form class="form" id="vorh">
+   <label>Deine Atommasse (u)<input id="vm" inputmode="decimal" placeholder="z. B. 70"></label>
+   <label>Deine Dichte (g/cm³)<input id="vd" inputmode="decimal" placeholder="z. B. 5"></label>
+   <button class="knopf" style="justify-self:start">Mit Mendelejew und der Messung vergleichen</button>
+  </form>
+  <div id="vaus"></div>
+ </div>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2>Bewährte Wege im Unterricht</h2>
+ <p class="sub">Was sich in Didaktik und Praxis gegen die Stolpersteine bewährt. Die Karte oben ist für die Punkte 3 bis 5 gebaut.</p>
+ <ol class="ansatz">
+  <li><div><h3>Ordnen statt auswendig lernen</h3><p>Elementkarten mit Eigenschaften sortieren lassen (Mendelejew-Puzzle). Die Lernenden entdecken Gruppen und Perioden selbst und begründen Lücken.</p></div></li>
+  <li><div><h3>Elementfamilien erleben</h3><p>Alkalimetalle in Wasser, Halogene, Edelgase: Erst das ähnliche Verhalten im Versuch, dann die Spalte im System. So bekommt „Gruppe“ eine Bedeutung.</p></div></li>
+  <li><div><h3>Vom Schalenmodell zum Platz</h3><p>Periode = Zahl der besetzten Schalen, Hauptgruppe = Zahl der Außenelektronen. Die Elementkarte rechts zeigt beides für jedes Element.</p></div></li>
+  <li><div><h3>Trends begründen</h3><p>Nicht „nimmt zu“ auswendig lernen, sondern mit Kernladung, Abschirmung und Abstand erklären. Ausnahmen (N/O, Be/B) bewusst zeigen: Sie führen zum Orbitalmodell.</p></div></li>
+  <li><div><h3>Mehrere Darstellungen</h3><p>Langform, Kurzform, Spirale, 3D-Relief: Wer dieselbe Ordnung in mehreren Formen sieht, versteht sie als Ordnung und nicht als Bild zum Abschreiben.</p></div></li>
+  <li><div><h3>Stoff und Teilchen trennen</h3><p>„Neon ist ein Gas“ beschreibt den Stoff, „Neon hat zwei Schalen“ das einzelne Atom. Beide Ebenen ausdrücklich benennen und nicht vermischen.</p></div></li>
+ </ol>
+</div></section>
+
+<section class="band"><div class="wrap">
+ <h2 style="font-size:24px">Quellen und Daten</h2>
+ <ul class="quellen">
+  <li>K. S. Taber u. a. (2011): <a href="https://ssoar.info/ssoar/bitstream/document/25429/1/ssoar-ijse-2011-2-taber_et_al-the_insidious_nature_of_hard.pdf">The insidious nature of ‘hard-core’ alternative conceptions</a> – Ionisierungsenergie bei Lernenden und Lehramtsstudierenden.</li>
+  <li>Royal Society of Chemistry: <a href="https://edu.rsc.org/resources/chemical-misconceptions-ii-revising-the-periodic-table/1090.article">Chemical misconceptions II – revising the periodic table</a>.</li>
+  <li>JPAIR (2018): <a href="https://doaj.org/article/e373c21b542a43688ebffd3d250d1d71">Exploring students’ level of conceptual understanding on periodicity</a> – die meisten Fehlvorstellungen bei Ionisierungsenergie und Atomradius.</li>
+  <li>Universität Wien: <a href="https://uscholar.univie.ac.at/detail/o:996636.pdf">„Neon ist ein Gas und hat zwei Ringe“</a> – Schülervorstellungen zu Atombau und Periodensystem.</li>
+  <li>Bolmgren (1995), zitiert in der JPAIR-Studie: Mehrere abgewandelte Darstellungen des Periodensystems wirken besser als nur die klassische Tabelle.</li>
+  <li>Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, erste Ionisierungsenergie in kJ/mol, gerundet. Für Blei ist der Wert der Oxidationsstufe II angegeben.</li>
+ </ul>
+</div></section>
+</main>
+<footer class="band"><div class="wrap">Gebaut für den Chemieunterricht. Stil nach „Paradoxia“ aus der Designsammlung.</div></footer>
+
+<script>
+{
+const RAW=`H|Wasserstoff|1.008|2.20|1312|31
+He|Helium|4.003||2372|28
+Li|Lithium|6.94|0.98|520|128
+Be|Beryllium|9.012|1.57|900|96
+B|Bor|10.81|2.04|801|84
+C|Kohlenstoff|12.01|2.55|1086|76
+N|Stickstoff|14.01|3.04|1402|71
+O|Sauerstoff|16.00|3.44|1314|66
+F|Fluor|19.00|3.98|1681|57
+Ne|Neon|20.18||2081|58
+Na|Natrium|22.99|0.93|496|166
+Mg|Magnesium|24.31|1.31|738|141
+Al|Aluminium|26.98|1.61|578|121
+Si|Silicium|28.09|1.90|787|111
+P|Phosphor|30.97|2.19|1012|107
+S|Schwefel|32.06|2.58|1000|105
+Cl|Chlor|35.45|3.16|1251|102
+Ar|Argon|39.95||1521|106
+K|Kalium|39.10|0.82|419|203
+Ca|Calcium|40.08|1.00|590|176
+Sc|Scandium|44.96|1.36|633|170
+Ti|Titan|47.87|1.54|659|160
+V|Vanadium|50.94|1.63|651|153
+Cr|Chrom|52.00|1.66|653|139
+Mn|Mangan|54.94|1.55|717|139
+Fe|Eisen|55.85|1.83|763|132
+Co|Cobalt|58.93|1.88|760|126
+Ni|Nickel|58.69|1.91|737|124
+Cu|Kupfer|63.55|1.90|745|132
+Zn|Zink|65.38|1.65|906|122
+Ga|Gallium|69.72|1.81|579|122
+Ge|Germanium|72.63|2.01|762|120
+As|Arsen|74.92|2.18|947|119
+Se|Selen|78.97|2.55|941|120
+Br|Brom|79.90|2.96|1140|120
+Kr|Krypton|83.80|3.00|1351|116
+Rb|Rubidium|85.47|0.82|403|220
+Sr|Strontium|87.62|0.95|550|195
+Y|Yttrium|88.91|1.22|600|190
+Zr|Zirconium|91.22|1.33|640|175
+Nb|Niob|92.91|1.6|652|164
+Mo|Molybdän|95.95|2.16|684|154
+Tc|Technetium|[98]|1.9|702|147
+Ru|Ruthenium|101.07|2.2|710|146
+Rh|Rhodium|102.91|2.28|720|142
+Pd|Palladium|106.42|2.20|804|139
+Ag|Silber|107.87|1.93|731|145
+Cd|Cadmium|112.41|1.69|868|144
+In|Indium|114.82|1.78|558|142
+Sn|Zinn|118.71|1.96|709|139
+Sb|Antimon|121.76|2.05|834|139
+Te|Tellur|127.60|2.1|869|138
+I|Iod|126.90|2.66|1008|139
+Xe|Xenon|131.29|2.6|1170|140
+Cs|Caesium|132.91|0.79|376|244
+Ba|Barium|137.33|0.89|503|215
+La|Lanthan|138.91|1.10|538|207
+Ce|Cer|140.12|1.12|534|204
+Pr|Praseodym|140.91|1.13|527|203
+Nd|Neodym|144.24|1.14|533|201
+Pm|Promethium|[145]||540|199
+Sm|Samarium|150.36|1.17|545|198
+Eu|Europium|151.96||547|198
+Gd|Gadolinium|157.25|1.20|593|196
+Tb|Terbium|158.93||566|194
+Dy|Dysprosium|162.50|1.22|573|192
+Ho|Holmium|164.93|1.23|581|192
+Er|Erbium|167.26|1.24|589|189
+Tm|Thulium|168.93|1.25|597|190
+Yb|Ytterbium|173.05||603|187
+Lu|Lutetium|174.97|1.27|524|187
+Hf|Hafnium|178.49|1.3|659|175
+Ta|Tantal|180.95|1.5|761|170
+W|Wolfram|183.84|2.36|770|162
+Re|Rhenium|186.21|1.9|760|151
+Os|Osmium|190.23|2.2|840|144
+Ir|Iridium|192.22|2.20|880|141
+Pt|Platin|195.08|2.28|870|136
+Au|Gold|196.97|2.54|890|136
+Hg|Quecksilber|200.59|2.00|1007|132
+Tl|Thallium|204.38|1.62|589|145
+Pb|Blei|207.2|1.87|716|146
+Bi|Bismut|208.98|2.02|703|148
+Po|Polonium|[209]|2.0|812|140
+At|Astat|[210]|2.2|899|150
+Rn|Radon|[222]||1037|150
+Fr|Francium|[223]|0.79|393|260
+Ra|Radium|[226]|0.9|509|221
+Ac|Actinium|[227]|1.1|499|215
+Th|Thorium|232.04|1.3|587|206
+Pa|Protactinium|231.04|1.5|568|200
+U|Uran|238.03|1.38|598|196
+Np|Neptunium|[237]|1.36|605|190
+Pu|Plutonium|[244]|1.28|585|187
+Am|Americium|[243]|1.13|578|180
+Cm|Curium|[247]|1.28|581|169
+Bk|Berkelium|[247]|1.3|601|
+Cf|Californium|[251]|1.3|608|
+Es|Einsteinium|[252]|1.3|619|
+Fm|Fermium|[257]|1.3|627|
+Md|Mendelevium|[258]|1.3|635|
+No|Nobelium|[259]|1.3|642|
+Lr|Lawrencium|[266]|1.3|470|
+Rf|Rutherfordium|[267]|||
+Db|Dubnium|[268]|||
+Sg|Seaborgium|[269]|||
+Bh|Bohrium|[270]|||
+Hs|Hassium|[269]|||
+Mt|Meitnerium|[278]|||
+Ds|Darmstadtium|[281]|||
+Rg|Roentgenium|[282]|||
+Cn|Copernicium|[285]|||
+Nh|Nihonium|[286]|||
+Fl|Flerovium|[289]|||
+Mc|Moscovium|[290]|||
+Lv|Livermorium|[293]|||
+Ts|Tenness|[294]|||
+Og|Oganesson|[294]|||`;
+const FAM={alk:['Alkalimetalle','#ff8f78'],erd:['Erdalkalimetalle','#ffc46b'],ueb:['Übergangsmetalle','#9fc3e6'],met:['weitere Metalle','#7fd8c3'],hal:['Halbmetalle','#c6e27a'],nm:['Nichtmetalle','#5ad1c9'],hlg:['Halogene','#ff79b8'],edel:['Edelgase','#b896ff'],lan:['Lanthanoide','#f7d77e'],act:['Actinoide','#ffab8a']};
+const inn=(z,a)=>a.includes(z);
+const fam=z=>inn(z,[3,11,19,37,55,87])?'alk':inn(z,[4,12,20,38,56,88])?'erd':z>=57&&z<=71?'lan':z>=89&&z<=103?'act':inn(z,[2,10,18,36,54,86,118])?'edel':inn(z,[9,17,35,53,85,117])?'hlg':inn(z,[5,14,32,33,51,52])?'hal':inn(z,[1,6,7,8,15,16,34])?'nm':inn(z,[13,31,49,50,81,82,83,84,113,114,115,116])?'met':'ueb';
+const ENDEN=[2,10,18,36,54,86,118];
+function platz(z){let p=ENDEN.findIndex(e=>z<=e)+1,s=p===1?0:ENDEN[p-2],i=z-s,len=ENDEN[p-1]-s;
+ if(p===1)return{p,g:z===1?1:18,row:1,col:z===1?1:18};
+ if(len===8){const g=i<=2?i:i+10;return{p,g,row:p,col:g}}
+ if(len===18)return{p,g:i,row:p,col:i};
+ if(i<=2)return{p,g:i,row:p,col:i};
+ if(i<=17)return{p,g:3,row:p===6?9:10,col:i,f:1};
+ return{p,g:i-14,row:p,col:i-14}}
+/* Schalenbesetzung nach Energieniveau-Reihenfolge, mit den bekannten Ausnahmen */
+const ORD=[[1,0],[2,0],[2,1],[3,0],[3,1],[4,0],[3,2],[4,1],[5,0],[4,2],[5,1],[6,0],[4,3],[5,2],[6,1],[7,0],[5,3],[6,2],[7,1]],CAP=[2,6,10,14];
+const AUS={24:[[4,0,3,2,1]],29:[[4,0,3,2,1]],41:[[5,0,4,2,1]],42:[[5,0,4,2,1]],44:[[5,0,4,2,1]],45:[[5,0,4,2,1]],46:[[5,0,4,2,2]],47:[[5,0,4,2,1]],57:[[4,3,5,2,1]],58:[[4,3,5,2,1]],64:[[4,3,5,2,1]],78:[[6,0,5,2,1]],79:[[6,0,5,2,1]],89:[[5,3,6,2,1]],90:[[5,3,6,2,2]],91:[[5,3,6,2,1]],92:[[5,3,6,2,1]],93:[[5,3,6,2,1]],96:[[5,3,6,2,1]],103:[[6,2,7,1,1]]};
+function schalen(z){const o={};let r=z;for(const[n,l]of ORD){if(!r)break;const k=Math.min(r,CAP[l]);o[n+','+l]=k;r-=k}
+ for(const[a,b,c,d,k]of AUS[z]||[]){o[a+','+b]-=k;o[c+','+d]=(o[c+','+d]||0)+k}
+ const s=[];for(const[key,v]of Object.entries(o)){const n=+key.split(',')[0];s[n-1]=(s[n-1]||0)+v}return Array.from(s,v=>v||0)}
+const E=RAW.split('\n').map((l,i)=>{const[s,n,m,en,ie,r]=l.split('|'),z=i+1,P=platz(z);return{z,s,n,m,mv:parseFloat(m.replace(/[\[\]]/g,'')),en:en?+en:null,ie:ie?+ie:null,r:r?+r:null,fam:fam(z),...P}});
+const GAS=[1,2,7,8,9,10,17,18,36,54,86],FL=[35,80];
+const zustand=z=>z>=104?'unbekannt':GAS.includes(z)?'gasförmig':FL.includes(z)?'flüssig':'fest';
+const PROP={
+ r:{n:'Atomradius',u:'pm',v:e=>e.r,kurz:'Radius',pf:['→ in der Periode kleiner','↓ in der Gruppe größer'],mark:[13,31],
+  t:'Innerhalb einer Periode kommen Protonen im Kern und Elektronen in <b>derselben</b> äußeren Schale dazu. Die stärkere Kernladung zieht die Hülle enger: Das Atom wird kleiner, obwohl es mehr Elektronen hat. Nach unten kommt jeweils eine neue Schale hinzu, das Atom wird größer.',
+  a:'Gallium ist kaum größer als Aluminium: Vor Gallium wurden zehn d-Elektronen eingebaut, die die gewachsene Kernladung schlecht abschirmen.'},
+ en:{n:'Elektronegativität',u:'',v:e=>e.en,kurz:'EN',pf:['→ in der Periode größer','↓ in der Gruppe kleiner'],mark:[9,55],
+  t:'Die Elektronegativität beschreibt, wie stark ein Atom in einer <b>Bindung</b> die gemeinsamen Elektronen zu sich zieht. Kleine Atome mit hoher Kernladung ziehen am stärksten: Fluor ist Spitzenreiter, Caesium und Francium liegen ganz unten.',
+  a:'Für He, Ne und Ar gibt es keinen Wert: Sie gehen praktisch keine Bindungen ein. Nicht verwechseln mit der Ionisierungsenergie, die sich auf ein einzelnes, freies Atom bezieht.'},
+ ie:{n:'1. Ionisierungsenergie',u:'kJ/mol',v:e=>e.ie,kurz:'IE',pf:['→ in der Periode meist größer','↓ in der Gruppe kleiner'],mark:[4,5,7,8,12,13,15,16],
+  t:'So viel Energie ist nötig, um einem freien Atom das am schwächsten gebundene Elektron zu entreißen. <b>Kleiner Wert = Elektron lässt sich leicht abgeben</b>, deshalb reagieren Alkalimetalle so heftig. Edelgase stehen auf den Gipfeln.',
+  a:'Der Anstieg hat Stufen: Bor liegt unter Beryllium, Sauerstoff unter Stickstoff (ebenso Al/Mg und S/P). Das Schalenmodell kann das nicht erklären. Es ist ein guter Anlass, über Unterschalen und Orbitale zu sprechen.'},
+ m:{n:'Atommasse',u:'u',v:e=>e.mv,kurz:'Masse',pf:['steigt fast immer mit der Ordnungszahl'],mark:[18,19,27,28,52,53,90,91],
+  t:'Mendelejew ordnete nach der Atommasse, heute ordnet man nach der <b>Ordnungszahl</b> (Zahl der Protonen). Meist ergibt beides dieselbe Reihenfolge.',
+  a:'Vier Paare stehen „verkehrt“: Argon ist schwerer als Kalium, Cobalt schwerer als Nickel, Tellur schwerer als Iod, Thorium schwerer als Protactinium. Mendelejew vertauschte Tellur und Iod bewusst, weil ihre Eigenschaften es verlangten.'}};
+const plane=document.getElementById('plane'),stage=document.getElementById('stage'),karte=document.getElementById('karte');
+plane.innerHTML=E.map(e=>`<button class="el" data-z="${e.z}" style="grid-row:${e.row};grid-column:${e.col};--c:${FAM[e.fam][1]}" aria-label="${e.n}, Ordnungszahl ${e.z}"><i class="f"></i><i class="r"></i><i class="t"><small>${e.z}</small><b>${e.s}</b></i></button>`).join('')+'<div class="platz" style="grid-row:6">57–71</div><div class="platz" style="grid-row:7">89–103</div>';
+const tiles=[...plane.children].filter(x=>x.dataset.z);
+let prop='',sel=11,fil='',marks=false,rot=-18,tilt=50;
+document.getElementById('leg').innerHTML=Object.entries(FAM).map(([k,[n,c]])=>`<button data-f="${k}" aria-pressed="false" style="--c:${c}"><i></i>${n}</button>`).join('');
+const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
+const farbe=t=>t<.5?mix('#5ad1c9','#ffc46b',t*2):mix('#ffc46b','#ff6f61',(t-.5)*2);
+const de=(x,d=2)=>x==null?'–':x.toLocaleString('de-DE',{maximumFractionDigits:d});
+function male(){const P=PROP[prop],vs=P?E.map(P.v).filter(v=>v!=null):[],lo=Math.min(...vs),hi=Math.max(...vs);
+ tiles.forEach((t,i)=>{const e=E[i],v=P?P.v(e):null,k=v==null?0:(v-lo)/(hi-lo);
+  t.style.setProperty('--h',P?(v==null?2:6+k*110)+'px':'3px');
+  t.style.setProperty('--c',P&&v!=null?farbe(k):FAM[e.fam][1]);
+  t.classList.toggle('leer',!!P&&v==null);t.classList.toggle('dim',!!fil&&e.fam!==fil);
+  t.classList.toggle('mark',marks&&!!P&&P.mark.includes(e.z));t.classList.toggle('sel',e.z===sel)});
+ const sk=document.getElementById('skala');sk.hidden=!P;if(P){document.getElementById('smin').textContent=de(lo)+' '+P.u;document.getElementById('smax').textContent=de(hi)+' '+P.u}
+ const T=document.getElementById('trend');
+ T.innerHTML=P?`<h3>${P.n}</h3><div class="pfeile">${P.pf.map(x=>`<span>${x}</span>`).join('')}</div><p>${P.t}</p><p><b>Ausnahmen:</b> ${P.a}</p><button class="knopf" id="mk" aria-pressed="${marks}">${marks?'Markierung ausblenden':'Ausnahmen auf der Karte zeigen'}</button>`
+ :`<h3>Wie das System aufgebaut ist</h3><div class="pfeile"><span>Zeile = Periode = Zahl der Schalen</span><span>Spalte = Gruppe = ähnliches Verhalten</span></div><p>Die Elemente stehen nach der <b>Ordnungszahl</b>, also der Zahl der Protonen im Kern. Eine neue Zeile beginnt, wenn eine neue Schale besetzt wird. Untereinander stehen Elemente mit gleich vielen Außenelektronen: Sie reagieren ähnlich, deshalb bilden sie Familien. Wähle oben eine Eigenschaft, um zu sehen, wie sie sich über die Karte verändert.</p>`;
+ const mk=document.getElementById('mk');if(mk)mk.onclick=()=>{marks=!marks;male()};
+ zeige()}
+function bohr(e){const s=schalen(e.z),n=s.length,R=118,st=Math.min(22,(R-22)/n);let o=`<svg class="bohr" viewBox="0 0 260 260" role="img" aria-label="Schalenmodell von ${e.n}: ${s.join(', ')} Elektronen"><defs><radialGradient id="kg"><stop offset="0" stop-color="#ffe3bf"/><stop offset="1" stop-color="#ff8f78"/></radialGradient></defs>`;
+ s.forEach((k,i)=>{const r=22+st*(i+1),au=i===n-1;o+=`<circle cx="130" cy="130" r="${r}" fill="none" stroke="rgba(201,220,239,${au?.55:.25})"/>`;
+  let d='';for(let j=0;j<k;j++){const a=j/k*Math.PI*2-Math.PI/2;d+=`<circle cx="${(130+r*Math.cos(a)).toFixed(1)}" cy="${(130+r*Math.sin(a)).toFixed(1)}" r="${k>18?2.2:3.4}" fill="${au?'#ff8f78':'#c9dcef'}"/>`}
+  o+=`<g class="e" style="--d:${16+i*7}s">${d}</g>`});
+ return o+`<circle cx="130" cy="130" r="16" fill="url(#kg)"/><text x="130" y="134.5" text-anchor="middle" font-family="JetBrains Mono" font-size="11" font-weight="600" fill="#3a1408">${e.z}+</text></svg>`}
+function zeige(){const e=E[sel-1],s=schalen(e.z),HG=['','I','II','','','','','','','','','','','III','IV','V','VI','VII','VIII'];
+ const haupt=!(e.g>=3&&e.g<=12),au=s.at(-1);
+ const satz=e.z===2?`Helium: Periode 1, also eine Schale. Sie ist mit 2 Elektronen schon voll – deshalb steht es bei den Edelgasen.`
+  :haupt?`Periode ${e.p} → <b>${e.p} Schalen</b>. Hauptgruppe ${HG[e.g]} → <b>${au} Außenelektron${au>1?'en':''}</b>.${e.z===1?' Wasserstoff steht über den Alkalimetallen, ist aber kein Metall.':''}`
+  :`Periode ${e.p} → <b>${e.p} Schalen</b>. Als ${e.fam==='ueb'?'Übergangsmetall':FAM[e.fam][0].slice(0,-1)} füllt es eine <b>innere</b> Schale auf; außen bleiben meist 2 Elektronen. Deshalb ähneln sich diese Metalle stark.`;
+ karte.style.setProperty('--c',FAM[e.fam][1]);
+ karte.innerHTML=`<div class="kopf"><div><div class="sym">${e.s}</div><div class="nm">${e.n}</div><div class="fam">${FAM[e.fam][0]}</div></div><div class="nav"><button id="zv" aria-label="vorheriges Element">‹</button><button id="zn" aria-label="nächstes Element">›</button></div></div>
+ ${bohr(e)}<p class="besetzt">Schalen: ${s.map((k,i)=>i===s.length-1?`<b>${k}</b>`:k).join(' · ')}</p><p class="satz">${satz}</p>
+ <dl class="werte"><dt>Ordnungszahl</dt><dd>${e.z}</dd><dt>Atommasse</dt><dd>${e.m.startsWith('[')?e.m:de(e.mv,3)} u</dd><dt>Gruppe (IUPAC)</dt><dd>${e.g}${haupt&&HG[e.g]?' · Hauptgruppe '+HG[e.g]:''}</dd>
+ <dt>Elektronegativität</dt><dd>${de(e.en)}</dd><dt>1. Ionisierungsenergie</dt><dd>${e.ie==null?'–':de(e.ie,0)+' kJ/mol'}</dd><dt>Atomradius (kovalent)</dt><dd>${e.r==null?'–':e.r+' pm'}</dd><dt>Bei 20 °C</dt><dd>${zustand(e.z)}</dd></dl>`;
+ document.getElementById('zv').onclick=()=>waehle(sel>1?sel-1:118);document.getElementById('zn').onclick=()=>waehle(sel<118?sel+1:1)}
+function waehle(z){sel=z;tiles.forEach(t=>t.classList.toggle('sel',+t.dataset.z===z));zeige()}
+const lage=()=>{const k=Math.min(1.15,(stage.clientWidth-20)/1060);plane.style.setProperty('--k',k);plane.style.setProperty('--rot',rot+'deg');plane.style.setProperty('--tilt',tilt+'deg')};
+const ro=new ResizeObserver(lage);ro.observe(stage);
+document.querySelectorAll('.pill').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('.pill').forEach(x=>x.setAttribute('aria-pressed',x===b));if(prop&&tilt<30){tilt=50;document.getElementById('tilt').value=50;lage()}male()});
+document.getElementById('leg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;fil=fil===b.dataset.f?'':b.dataset.f;document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fil));male()};
+plane.onclick=ev=>{const t=ev.target.closest('.el');if(t&&!gezogen)waehle(+t.dataset.z)};
+document.getElementById('tilt').oninput=ev=>{tilt=+ev.target.value;lage()};
+document.getElementById('flach').onclick=()=>{tilt=0;rot=0;document.getElementById('tilt').value=0;lage()};
+let start=null,gezogen=false;
+stage.addEventListener('pointerdown',ev=>{if(ev.target.closest('.hilfe input,.hilfe button'))return;start={x:ev.clientX,r:rot};gezogen=false});
+stage.addEventListener('pointermove',ev=>{if(!start)return;const dx=ev.clientX-start.x;if(Math.abs(dx)>6){gezogen=true;stage.classList.add('ziehen');rot=Math.max(-70,Math.min(70,start.r+dx*.25));lage()}});
+const ende=()=>{start=null;stage.classList.remove('ziehen');setTimeout(()=>gezogen=false,0)};
+stage.addEventListener('pointerup',ende);stage.addEventListener('pointercancel',ende);stage.addEventListener('pointerleave',ende);
+document.getElementById('such').oninput=ev=>{const q=ev.target.value.trim().toLowerCase();if(!q)return;const e=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(e){waehle(e.z);if(fil&&e.fam!==fil){fil='';male()}}};
+/* Stolpersteine */
+const ST=[
+ ['Eine niedrige Ionisierungsenergie heißt: Das Elektron ist schwer zu entfernen.','<b>Falsch herum.</b> Niedrige Ionisierungsenergie bedeutet, dass wenig Energie genügt. Natrium gibt sein Außenelektron deshalb leicht ab.'],
+ ['Mit mehr Elektronen wird ein Atom immer größer.','<b>Nur nach unten.</b> In einer Periode schrumpfen die Atome, weil die wachsende Kernladung dieselbe Außenschale stärker anzieht. Wähle „Atomradius“ und dreh die Karte.'],
+ ['Die Trends gehen einfach nach rechts hoch und nach unten runter.','<b>Grob ja, im Detail nein.</b> Bei der Ionisierungsenergie gibt es Stufen (Be/B, N/O). Studien zeigen: Gerade die starre „nimmt zu/nimmt ab“-Regel führt zu Fehlern.'],
+ ['Neon ist ein Gas und hat zwei Schalen.','<b>Zwei Ebenen vermischt.</b> Gasförmig ist der Stoff Neon, also sehr viele Atome. Zwei Schalen hat ein einzelnes Neon-Atom. Ein Atom ist weder gasförmig noch farbig.'],
+ ['Die Elemente sind nach ihrer Masse geordnet.','<b>Nach der Ordnungszahl.</b> Argon ist schwerer als Kalium und steht trotzdem davor. Wähle „Atommasse“ und lass dir die Ausnahmen zeigen.'],
+ ['Atome wollen eine volle Außenschale haben.','<b>Atome wollen nichts.</b> Die Edelgaskonfiguration ist energetisch günstig. Die Achterregel ist eine nützliche Faustregel und kein Ziel der Atome. Diese Sprechweise führt nachweislich zu falschen Erklärungen.'],
+ ['Wasserstoff ist ein Alkalimetall, weil er in Gruppe 1 steht.','<b>Nein.</b> Er hat wie die Alkalimetalle ein Außenelektron und steht deshalb dort. Er ist aber ein gasförmiges Nichtmetall.'],
+ ['Gruppe 3 ist dasselbe wie die III. Hauptgruppe.','<b>Zwei Zählweisen.</b> Die IUPAC zählt 1–18, viele Schulbücher Hauptgruppen I–VIII. Die III. Hauptgruppe (Bor, Aluminium) ist IUPAC-Gruppe 13.'],
+ ['Elektronegativität und Ionisierungsenergie sind dasselbe.','<b>Verwandt, aber verschieden.</b> Die Ionisierungsenergie gilt für ein freies Atom, das ein Elektron abgibt. Die Elektronegativität beschreibt den Zug an Bindungselektronen.']];
+document.getElementById('steine').innerHTML=ST.map(([q,a],i)=>`<div class="stein"><q>${q}</q><button class="knopf auf" aria-expanded="false" aria-controls="l${i}">Aufdecken</button><div class="loes" id="l${i}" hidden>${a}</div></div>`).join('');
+document.getElementById('steine').onclick=ev=>{const b=ev.target.closest('.auf');if(!b)return;const l=document.getElementById(b.getAttribute('aria-controls')),o=l.hidden;l.hidden=!o;b.setAttribute('aria-expanded',o);b.textContent=o?'Zudecken':'Aufdecken'};
+/* Vorhersage */
+document.getElementById('vorh').onsubmit=ev=>{ev.preventDefault();const z=x=>{const v=parseFloat(String(x).replace(',','.'));return isNaN(v)?null:v};
+ const m=z(document.getElementById('vm').value),d=z(document.getElementById('vd').value),mm=(28.09+118.71+69.72+74.92)/4,md=(2.33+7.29+5.91+5.73)/4;
+ const row=(n,a,b)=>`<tr><td>${n}</td><td>${a==null?'–':de(a)}</td><td>${b==null?'–':de(b)}</td></tr>`;
+ document.getElementById('vaus').innerHTML=`<table class="vgl"><thead><tr><th></th><th>Masse (u)</th><th>Dichte (g/cm³)</th></tr></thead><tbody>${row('Deine Schätzung',m,d)}${row('Mittel der vier Nachbarn',mm,md)}${row('Mendelejew 1871',72,5.5)}${row('Germanium, gemessen 1886',72.63,5.32)}</tbody></table><p style="font-size:14.5px;color:#cfe3ea">Clemens Winkler fand das Element 1886 und nannte es Germanium. Dass die Vorhersage so genau traf, machte das Periodensystem berühmt.</p>`};
+male();lage();
+}
+</script>
+</body></html>
