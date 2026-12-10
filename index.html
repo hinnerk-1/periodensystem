@@ -24,7 +24,7 @@ h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margi
 h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .sub{max-width:46em;color:#cfe3ea;margin:0 0 26px}
 /* Steuerung */
-.leiste{display:flex;gap:10px;align-items:center;margin:20px 0 12px}
+.leiste{display:flex;gap:10px;align-items:center;margin:20px 0 12px}.leiste>.scrollbox{flex:0 1 auto}
 .seg{display:flex;align-items:center;gap:2px;padding:4px;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(11,42,53,.14);overflow-x:auto;scrollbar-width:none;min-width:0;-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}.seg::-webkit-scrollbar{display:none}
 .seg span{flex:none;padding:0 6px 0 10px;font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--soft)}
 .seg button{flex:none;border:0;background:none;border-radius:999px;padding:0 15px;min-height:40px;font-size:14.5px;font-weight:500;color:var(--ink);cursor:pointer;white-space:nowrap}
@@ -32,6 +32,12 @@ h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .suche{margin-left:auto;flex:none;display:flex;align-items:center;border-radius:999px;background:rgba(255,255,255,.6);border:1px solid rgba(11,42,53,.14);height:50px;padding:0 4px}
 .suche button{width:42px;height:42px;border:0;background:none;border-radius:50%;cursor:pointer;display:grid;place-items:center}.suche svg{width:20px;height:20px;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}
 .suche input{border:0;background:none;width:150px;font-size:16px;color:var(--ink);outline:none;padding:0 8px 0 0}.suche input::placeholder{color:#5f7480}
+.scrollbox{position:relative;min-width:0;display:flex}
+.scrollbox.mehr>.seg,.scrollbox.mehr>.leg{-webkit-mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent calc(100% - 18px));mask-image:linear-gradient(90deg,#000 calc(100% - 70px),transparent calc(100% - 18px))}
+.pfeil{display:none;position:absolute;right:0;top:50%;transform:translateY(-50%);width:40px;height:40px;border-radius:50%;border:1px solid rgba(11,42,53,.2);background:#fff;box-shadow:0 4px 14px rgba(11,42,53,.18);cursor:pointer;place-items:center;animation:stups 1.6s ease-in-out 2}
+.pfeil svg{width:18px;height:18px;fill:none;stroke:var(--ink);stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.scrollbox.mehr>.pfeil{display:grid}
+@keyframes stups{50%{transform:translate(4px,-50%)}}
 .dreh{position:absolute;left:14px;top:12px;padding:5px 11px;border-radius:999px;background:rgba(255,255,255,.18);font-size:12.5px;color:#f1f6f9;pointer-events:none}
 .ansicht{position:absolute;right:12px;bottom:12px;display:flex;gap:2px;padding:3px;border-radius:999px;background:rgba(10,24,36,.45);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .ansicht button{border:0;background:none;border-radius:999px;padding:0 13px;min-height:38px;font-size:13.5px;font-weight:500;color:#e8f1f5;cursor:pointer}.ansicht button[aria-pressed=true]{background:#fff;color:var(--ink)}
@@ -82,13 +88,13 @@ dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur
 .hilfe input{pointer-events:auto;accent-color:var(--sun);width:120px}
 .hilfe label{display:flex;gap:8px;align-items:center;pointer-events:auto}
 /* Legende */
-.leg{display:flex;gap:6px;margin:12px 0 0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.leg::-webkit-scrollbar{display:none}
-.leg button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.22);background:rgba(255,255,255,.06);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
-.leg button[aria-pressed=true]{background:rgba(255,255,255,.22);border-color:#fff}
+.leg{display:flex;gap:6px;margin:0;overflow-x:auto;scrollbar-width:none;padding-bottom:2px}.leg::-webkit-scrollbar{display:none}
+.leg button{flex:none;white-space:nowrap;display:flex;align-items:center;gap:7px;color:var(--ink);font-weight:500;border:1px solid rgba(11,42,53,.16);background:rgba(255,255,255,.72);border-radius:999px;padding:6px 12px;min-height:36px;font-size:13px;cursor:pointer}
+.leg button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}.stage+.scrollbox{margin-top:12px}
 .leg i{width:12px;height:12px;border-radius:3px;background:var(--c)}
-.skala{display:flex;align-items:center;gap:10px;font:500 12.5px var(--mono);margin-top:12px}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
+.skala{display:flex;align-items:center;gap:10px;font:600 12.5px var(--mono);margin-top:12px;color:var(--ink);background:rgba(255,255,255,.72);border-radius:999px;padding:6px 14px;width:100%;max-width:440px}.skala i{flex:1;max-width:320px;height:10px;border-radius:6px;background:linear-gradient(90deg,#5ad1c9,#ffc46b,#ff6f61)}
 /* Trend */
-.trend{margin-top:18px;padding:20px 24px;border-radius:22px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14)}
+.trend{margin-top:18px;padding:20px 24px;border-radius:22px;background:#16223a;border:1px solid rgba(255,255,255,.14);box-shadow:0 18px 40px -20px rgba(11,20,40,.6)}
 .trend p{margin:0 0 10px;max-width:62em}.trend .pfeile{display:flex;flex-wrap:wrap;gap:8px 24px;font:500 14px var(--mono);color:var(--sun);margin:0 0 10px}
 .knopf{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.07);border-radius:999px;padding:9px 16px;min-height:44px;cursor:pointer;font-size:14.5px}
 .knopf[aria-pressed=true]{background:var(--sun);color:#1b1206;border-color:var(--sun)}
@@ -144,7 +150,7 @@ footer{font-size:13px;color:#8aa5b3}
  <h1>Das Periodensystem als <em>Landschaft</em></h1>
  <p class="lead">Jede Periode ist eine Schale tiefer. Wähle eine Eigenschaft, und die Karte hebt sich: Aus Tabellenwerten werden Berge, Täler und Kanten. Tippe ein Element an: Es öffnet sich sein Atom in 3D und eine Szene, die zeigt, wofür es steht.</p>
  <div class="leiste" id="leiste">
-  <div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true">Familien</button><button data-p="r" aria-pressed="false">Atomradius</button><button data-p="en" aria-pressed="false">Elektronegativität</button><button data-p="ie" aria-pressed="false">Ionisierungsenergie</button><button data-p="m" aria-pressed="false">Atommasse</button></div>
+  <div class="scrollbox"><div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true">Familien</button><button data-p="r" aria-pressed="false">Atomradius</button><button data-p="en" aria-pressed="false">Elektronegativität</button><button data-p="ie" aria-pressed="false">Ionisierungsenergie</button><button data-p="m" aria-pressed="false">Atommasse</button></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="suche"><button id="lupe" aria-label="Element suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="such" type="search" placeholder="Na, Eisen, 26 …" aria-label="Element suchen" enterkeyhint="search"></div>
  </div>
 </div></header>
@@ -157,7 +163,7 @@ footer{font-size:13px;color:#8aa5b3}
    <span class="dreh">↔ Ziehen dreht die Karte</span>
    <div class="ansicht" role="group" aria-label="Ansicht"><button data-a="0" aria-pressed="false">Draufsicht</button><button data-a="50" aria-pressed="true">3D</button><button data-a="66" aria-pressed="false">Steil</button></div>
   </div>
-  <div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div>
+  <div class="scrollbox"><div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
   <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
   <div class="trend" id="trend"></div>
  </div>
@@ -443,6 +449,8 @@ document.getElementById('vorh').onsubmit=ev=>{ev.preventDefault();const z=x=>{co
  const m=z(document.getElementById('vm').value),d=z(document.getElementById('vd').value),mm=(28.09+118.71+69.72+74.92)/4,md=(2.33+7.29+5.91+5.73)/4;
  const row=(n,a,b)=>`<tr><td>${n}</td><td>${a==null?'–':de(a)}</td><td>${b==null?'–':de(b)}</td></tr>`;
  document.getElementById('vaus').innerHTML=`<table class="vgl"><thead><tr><th></th><th>Masse (u)</th><th>Dichte (g/cm³)</th></tr></thead><tbody>${row('Deine Schätzung',m,d)}${row('Mittel der vier Nachbarn',mm,md)}${row('Mendelejew 1871',72,5.5)}${row('Germanium, gemessen 1886',72.63,5.32)}</tbody></table><p style="font-size:14.5px;color:#cfe3ea">Clemens Winkler fand das Element 1886 und nannte es Germanium. Dass die Vorhersage so genau traf, machte das Periodensystem berühmt.</p>`};
+document.querySelectorAll('.scrollbox').forEach(b=>{const sc=b.firstElementChild,pf=b.querySelector('.pfeil'),pr=()=>b.classList.toggle('mehr',sc.scrollLeft+sc.clientWidth<sc.scrollWidth-4);sc.addEventListener('scroll',pr,{passive:true});new ResizeObserver(pr).observe(sc);pf.onclick=()=>sc.scrollBy({left:sc.clientWidth*.6,behavior:'smooth'});pr()});
+document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})));
 male();lage();
 }
 </script>
