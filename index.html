@@ -460,10 +460,12 @@ function bau3D(){
  const tex=new T3.CanvasTexture(atl);tex.encoding=T3.sRGBEncoding;tex.anisotropy=R.capabilities.getMaxAnisotropy();
  function atlas(){const c=atl.getContext('2d'),P=PROP[prop];c.globalAlpha=1;c.fillStyle='#fff';c.fillRect(0,0,ATL,ATL);c.fillStyle='#0b1f2a';
   E.forEach((e,i)=>{const x=(i%SP)*ZEL,y=Math.floor(i/SP)*ZEL;
-   c.textAlign='left';c.globalAlpha=.72;c.font='600 24px "JetBrains Mono",ui-monospace,monospace';c.fillText(e.z,x+20,y+40);
-   c.textAlign='center';c.globalAlpha=1;c.font='600 60px Inter,system-ui,sans-serif';c.fillText(e.s,x+80,y+101);
-   const t=P?wert(e,P):e.n;let f=19;c.font=`500 ${f}px Inter,system-ui,sans-serif`;while(c.measureText(t).width>122&&f>12){f--;c.font=`500 ${f}px Inter,system-ui,sans-serif`}
-   c.globalAlpha=.82;c.fillText(t,x+80,y+136)});
+   /* Kachel-Raster: eine linke Innenkante (24 px), drei feste Grundlinien (40 / 100 / 136 px), einheitliche Größen */
+   const L=x+24,B=120;c.textAlign='left';c.textBaseline='alphabetic';
+   c.globalAlpha=.7;c.font='600 22px "JetBrains Mono",ui-monospace,monospace';c.fillText(e.z,L,y+42);
+   c.globalAlpha=1;c.font='700 54px Inter,system-ui,sans-serif';c.fillText(e.s,L-2,y+100);
+   const t=P?wert(e,P):e.n;c.font='500 17px Inter,system-ui,sans-serif';let u=t;while(c.measureText(u).width>B&&u.length>3)u=u.slice(0,-2)+'…';
+   c.globalAlpha=.8;c.fillText(u,L,y+134)});
   c.globalAlpha=1;tex.needsUpdate=true;dirty=true}
  const PL=[['57–71',6],['89–103',7]].map(([t,row])=>{const c=document.createElement('canvas');c.width=c.height=160;const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;
   const m=new T3.Mesh(new T3.PlaneGeometry(BW,BW).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(px(3),.004,pz(row));S.add(m);return{c,tx,t}});
