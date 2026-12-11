@@ -18,7 +18,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 header.band{color:var(--ink);padding-bottom:12px}
 .kick{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a23a1a;margin:0 0 14px}
-h1{font:560 clamp(36px,5.4vw,64px)/1.03 var(--serif);letter-spacing:-.025em;margin:0 0 14px;text-wrap:balance;max-width:14em}
+h1{font:560 clamp(18px,5.2vw,64px)/1.05 var(--serif);letter-spacing:-.025em;margin:0 0 10px;white-space:nowrap}
 h1 em{font-style:italic;font-weight:420}
 .lead{font:400 clamp(17px,1.6vw,20px)/1.5 var(--serif);max-width:40em;margin:0;color:#1d4652}
 h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
@@ -109,8 +109,6 @@ html.voll-an{overflow:hidden}
 .karte .fam::before{content:"";width:9px;height:9px;border-radius:2px;background:var(--c)}
 .nav{display:flex;gap:6px}.nav button{width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.06);cursor:pointer;font-size:18px}
 .bohr{display:block;width:100%;max-width:260px;margin:10px auto 2px;aspect-ratio:1}
-.bohr .e{transform-box:view-box;transform-origin:130px 130px;animation:kreis var(--d) linear infinite}
-@keyframes kreis{to{transform:rotate(360deg)}}
 .besetzt{text-align:center;font:500 13px var(--mono);color:#cfe3ea;margin:0 0 12px}
 .besetzt b{color:var(--coral)}
 .satz{font-size:14.5px;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-left:2px solid var(--coral);background:rgba(255,143,120,.08)}
@@ -151,13 +149,13 @@ footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}}
 @media(max-width:700px){.ibtn .lang{display:none}.ibtn{padding:0}.skala{width:calc(100% - 140px)}.ansicht{right:auto;left:50%;transform:translateX(-50%)}}
 @media(max-width:600px){.stage{border-radius:20px;height:min(500px,62svh);min-height:420px}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}.stage:has(.pruef:not([hidden])){height:min(660px,82svh)}.pruef{margin:8px 8px 0;padding:10px 12px;gap:8px}.pruef p{font-size:14.5px}.pruef .knopf{min-height:40px;padding:6px 13px;font-size:13.5px}}
-@media(prefers-reduced-motion:reduce){.bohr .e{animation:none}dialog#buehne[open]{animation:blende .3s ease-out}}
+@media(prefers-reduced-motion:reduce){dialog#buehne[open]{animation:blende .3s ease-out}}
 </style></head><body>
 
 <header class="band"><div class="wrap">
  <p class="kick">Chemie · Atombau und Periodensystem</p>
  <h1>Das Periodensystem als <em>Landschaft</em></h1>
- <p class="lead">Mit jeder Periode kommt eine Schale dazu. Wähle eine Eigenschaft, und die Karte hebt sich: Aus Tabellenwerten werden Berge, Täler und Kanten. Tippe ein Element an: Es öffnet sich sein Atom in 3D und eine Szene, die zeigt, wofür es steht.</p>
+ <p class="lead">Mit jeder Periode kommt eine Schale dazu.</p>
 </div></header>
 
 <main>
@@ -192,7 +190,7 @@ footer{font-size:13px;color:#8aa5b3}
 <dialog id="buehne" aria-labelledby="b-name"><div class="bk">
  <div class="bkopf"><div><div class="bsym" id="b-sym"></div><h2 id="b-name"></h2><span class="bfam" id="b-fam"></span></div>
   <div class="bnav"><button id="b-vor" aria-label="vorheriges Element">‹</button><button id="b-nach" aria-label="nächstes Element">›</button><button id="b-zu" aria-label="Schließen">✕</button></div></div>
- <div class="bmitte"><div class="batom"><canvas id="atomcv" aria-label="Atommodell in 3D. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
+ <div class="bmitte"><div class="batom"><canvas id="atomcv" aria-label="Schalenmodell des Atoms. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
   <div class="brechts"><figure class="bszene"><canvas id="szenecv" role="img" aria-labelledby="b-cap"></canvas><figcaption id="b-cap"></figcaption></figure><p class="satz" id="b-satz"></p><dl class="werte" id="b-werte"></dl></div></div>
 </div></dialog>
 <footer class="band"><div class="wrap">Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
