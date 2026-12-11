@@ -153,7 +153,7 @@ dl.werte dt{color:#9fbccb}dl.werte dd{margin:0;text-align:right;font-variant-num
 footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}}
 @media(max-width:700px){.ibtn .lang{display:none}.ibtn{padding:0}.skala{width:calc(100% - 140px)}}
-@media(max-width:600px){.stage{border-radius:20px;height:auto;min-height:0}.welt{flex:none;aspect-ratio:2/1.04}.stage .unten{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stage .unten>.scrollbox{flex:1 1 100%}.stage .unten .ecke{position:static;gap:6px;flex:1 1 100%;order:-1;justify-content:flex-end}.stage .unten .ibtn{min-width:40px;min-height:40px}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}.stage:has(.pruef:not([hidden])){height:auto}.pruef{margin:8px 8px 0;padding:10px 12px;gap:8px}.pruef p{font-size:14.5px}.pruef .knopf{min-height:40px;padding:6px 13px;font-size:13.5px}}
+@media(max-width:600px){.stage{border-radius:20px;height:auto;min-height:0}.welt{flex:none;aspect-ratio:2/1.04}.stage .unten{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stage .unten>.scrollbox{flex:1 1 100%}.stage .unten .ecke{position:static;gap:6px;flex:none;order:-1;justify-content:flex-end;margin-left:auto}.stage .unten .skala{position:static;order:-2;flex:1 1 0;width:auto;min-width:0;min-height:40px}.stage .unten>.scrollbox{order:0}.stage .unten .ibtn{min-width:40px;min-height:40px}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}.stage:has(.pruef:not([hidden])){height:auto}.pruef{margin:8px 8px 0;padding:10px 12px;gap:8px}.pruef p{font-size:14.5px}.pruef .knopf{min-height:40px;padding:6px 13px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){dialog#buehne[open]{animation:blende .3s ease-out}}
 </style></head><body>
 
@@ -609,6 +609,6 @@ document.querySelectorAll('.scrollbox').forEach(b=>{const sc=b.firstElementChild
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})));
 male();
 }
-{const ek=document.querySelector('.ecke'),heim=ek.parentNode,nach=heim.nextSibling,un=document.querySelector('.stage .unten'),mq=matchMedia('(max-width:600px)'),setz=()=>{if(mq.matches){if(ek.parentNode!==un)un.append(ek)}else if(ek.parentNode!==heim)heim.insertBefore(ek,nach)};mq.addEventListener('change',setz);setz()}
+{const un=document.querySelector('.stage .unten'),mq=matchMedia('(max-width:600px)'),T=[document.querySelector('.ecke'),document.getElementById('skala')].map(el=>({el,heim:el.parentNode,nach:el.nextSibling})),setz=()=>T.forEach(o=>{if(mq.matches){if(o.el.parentNode!==un)un.append(o.el)}else if(o.el.parentNode!==o.heim)o.heim.insertBefore(o.el,o.nach)});mq.addEventListener('change',setz);setz()}
 </script>
 </body></html>
