@@ -152,7 +152,7 @@ dl.werte dt{color:#9fbccb}dl.werte dd{margin:0;text-align:right;font-variant-num
 footer{font-size:13px;color:#8aa5b3}
 @media(max-width:960px){.main{grid-template-columns:1fr}.karte{position:static}}
 @media(max-width:700px){.ibtn .lang{display:none}.ibtn{padding:0}.skala{width:calc(100% - 140px)}}
-@media(max-width:600px){.stage{border-radius:20px;height:min(500px,62svh);min-height:420px}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}.stage:has(.pruef:not([hidden])){height:min(660px,82svh)}.pruef{margin:8px 8px 0;padding:10px 12px;gap:8px}.pruef p{font-size:14.5px}.pruef .knopf{min-height:40px;padding:6px 13px;font-size:13.5px}}
+@media(max-width:600px){.stage{border-radius:20px;height:auto;min-height:0}.welt{flex:none;aspect-ratio:2/1.04}.stage .unten{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.stage .unten>.scrollbox{flex:1 1 100%}.stage .unten .ecke{position:static;gap:6px;flex:1 1 100%;order:-1;justify-content:flex-end}.stage .unten .ibtn{min-width:40px;min-height:40px}.band.modell{padding-inline:8px}.skala{font-size:11.5px;gap:6px;padding:0 10px}.karte .sym{font-size:44px}.stage:has(.pruef:not([hidden])){height:auto}.pruef{margin:8px 8px 0;padding:10px 12px;gap:8px}.pruef p{font-size:14.5px}.pruef .knopf{min-height:40px;padding:6px 13px;font-size:13.5px}}
 @media(prefers-reduced-motion:reduce){dialog#buehne[open]{animation:blende .3s ease-out}}
 </style></head><body>
 
@@ -489,11 +489,11 @@ function bau3D(){
  const dwink=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
  /* feste Kamera: leicht angeschrägte Draufsicht (Winkel zur Senkrechten, Drehung) */
  const ANS={fest:[26,0]};
- function winkel(){const[p,t]=ANS.fest;return[rad(p),rad(t)]}
+ function winkel(){const[p,t]=ANS.fest;return fl.clientWidth<600?[rad(.01),0]:[rad(p),rad(t)]}
  function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
   for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
  /* Abstand und Zielpunkt so wählen, dass alle Blöcke mit Rand ins Bild passen (oben/unten Platz für die Knöpfe) */
- function passe(phi,theta){const W=fl.clientWidth||800,H=fl.clientHeight||500,PAD=W<600?58:62,tv=Math.tan(rad(cam.fov/2)),ty=tv*Math.max(.35,(H-2*PAD)/H)*.95,tx=tv*(W/H)*Math.max(.5,(W-28)/W)*.95;
+ function passe(phi,theta){const W=fl.clientWidth||800,H=fl.clientHeight||500,PAD=W<600?6:62,tv=Math.tan(rad(cam.fov/2)),ty=tv*Math.max(.35,(H-2*PAD)/H)*.95,tx=tv*(W/H)*Math.max(.5,(W-(W<600?8:28))/W)*(W<600?.99:.95);
   const ri=V(),up=V(),ba=V();new T3.Matrix4().lookAt(V(0,0,0).setFromSphericalCoords(1,phi,theta),V(0,0,0),V(0,1,0)).extractBasis(ri,up,ba);
   const P=punkte(),t=V(0,.4,0),d=V();let D=0;
   const abst=()=>{D=0;for(const p of P){d.subVectors(p,t);const qz=d.dot(ba);D=Math.max(D,qz+Math.abs(d.dot(ri))/tx,qz+Math.abs(d.dot(up))/ty)}};
@@ -606,5 +606,6 @@ document.querySelectorAll('.scrollbox').forEach(b=>{const sc=b.firstElementChild
 document.querySelectorAll('[data-p]').forEach(b=>b.addEventListener('click',()=>b.scrollIntoView({block:'nearest',inline:'center',behavior:'smooth'})));
 male();
 }
+{const ek=document.querySelector('.ecke'),heim=ek.parentNode,nach=heim.nextSibling,un=document.querySelector('.stage .unten'),mq=matchMedia('(max-width:600px)'),setz=()=>{if(mq.matches){if(ek.parentNode!==un)un.append(ek)}else if(ek.parentNode!==heim)heim.insertBefore(ek,nach)};mq.addEventListener('change',setz);setz()}
 </script>
 </body></html>
