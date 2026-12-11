@@ -50,6 +50,7 @@ h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 /* Bühne */
 .main{display:block}
 dialog#buehne{--c:#ff8f78;width:min(1180px,96vw);height:min(880px,94dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 32% 45%,color-mix(in srgb,var(--c) 20%,transparent),transparent 70%),radial-gradient(120% 100% at 50% 0,#0b2a3a,#030912 70%);overflow:hidden;box-shadow:0 40px 120px -20px #000}
+dialog#buehne{touch-action:pan-y}
 dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .bk{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;padding:22px 26px 24px;gap:8px}
 .bkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -403,9 +404,12 @@ function oeffne(z){sel=(z+117)%118+1;G&&G.waehle(sel);fuelle();if(!dlg.open)dlg.
 $('b-vor').onclick=()=>oeffne(sel-1);$('b-nach').onclick=()=>oeffne(sel+1);$('b-zu').onclick=()=>dlg.close();
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});dlg.addEventListener('close',()=>cancelAnimationFrame(lauf));
 dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')oeffne(sel+1);if(ev.key==='ArrowLeft')oeffne(sel-1)});
+/* iOS: kein Browser-Zoom (Pinch, Doppeltipp) auf der 3D-Fläche und in der Elementkarte */
+const keinZoom=el=>{['gesturestart','gesturechange','gestureend'].forEach(n=>el.addEventListener(n,ev=>ev.preventDefault(),{passive:false}));el.addEventListener('touchmove',ev=>{if(ev.touches.length>1)ev.preventDefault()},{passive:false})};
+keinZoom(dlg);
 let wx=null;cvA.addEventListener('pointerdown',ev=>wx=ev.clientX);cvA.addEventListener('pointerup',ev=>{if(wx!=null&&Math.abs(ev.clientX-wx)>60)oeffne(sel+(ev.clientX<wx?1:-1));wx=null});
 /* ---------- 3D-Modell (three.js): Blöcke, Licht, Kamera, Steuerung ---------- */
-const stage=$('stage'),fl=$('flaeche'),cv=$('gl'),lade=$('lade'),ansage=$('ansage');
+const stage=$('stage'),fl=$('flaeche'),cv=$('gl'),lade=$('lade'),ansage=$('ansage');keinZoom(fl);
 const wert=(e,P)=>{const v=P.v(e);return v==null?'–':prop==='r'?v+' pm':prop==='ie'?de(v,0)+' kJ/mol':prop==='m'?(e.m.startsWith('[')?e.m:de(v,2))+' u':de(v)};
 const vr=r=>r<=7?r:r-.6;
 function nachbar(z,dx,dy){const a=E[z-1],pts=E.map(e=>[e.z,e.col,vr(e.row)]);if(a.row<=7)pts.push([57,3,6],[89,3,7]);let best=z,bs=1e9;
