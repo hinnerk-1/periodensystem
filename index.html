@@ -12,7 +12,7 @@
 :root{--ink:#0b2a35;--soft:#24505c;--foam:#f4fbfb;--mist:#c9dcef;--sun:#ffc46b;--coral:#ff8f78;--deep:#071423;--serif:'Fraunces',Georgia,serif;--sans:'Inter',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace;color-scheme:dark}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
 p,li,.loes,.satz{hyphens:auto;-webkit-hyphens:auto;text-wrap:pretty}h1,h2,h3,q{text-wrap:balance}
-html,body,button,a,input,label,.stage{touch-action:manipulation}
+*,*::before,*::after{touch-action:manipulation}/* kein Doppeltipp-Zoom, auch in rollbaren Bereichen (Element-Fenster) */
 body{margin:0;font:16.5px/1.6 var(--sans);color:var(--foam);overflow-x:clip;background:linear-gradient(180deg,#fdfaff 0,#f1ebfb 300px,#e2edfb 560px,#b8cde8 780px,#5a7398 1020px,#2b3d63 1280px,#18243f 1700px,#0f1729 100%)}
 a{color:inherit}button,input{font:inherit;color:inherit}
 :focus-visible{outline:2px solid #ffd27a;outline-offset:3px;border-radius:4px}
@@ -671,5 +671,7 @@ male();
  new MutationObserver(neu).observe(document.getElementById('leg'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});neu()}
 {const sk=document.getElementById('skala'),setz=()=>{const b=document.querySelector('.seg [data-p][aria-pressed=true]');sk.dataset.name=b&&b.dataset.p?b.getAttribute('aria-label')+' '+({r:'r',en:'χ',ie:'Eᵢ',m:'mₐ'})[b.dataset.p]:''};
  document.querySelectorAll('.seg [data-p]').forEach(b=>new MutationObserver(setz).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));setz()}
+/* iOS: Doppeltipp-Zoom sicher abfangen (auch im Element-Fenster und in Apps); der zweite Tipp wirkt trotzdem */
+{let t0=0;document.addEventListener('touchend',e=>{if(e.touches.length)return;const n=performance.now(),el=e.target;if(n-t0<380&&!el.closest('input,textarea,select,canvas')){e.preventDefault();el.click&&el.click()}t0=n},{passive:false})}
 </script>
 </body></html>
