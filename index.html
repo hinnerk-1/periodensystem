@@ -481,7 +481,9 @@ function bau3D(){
  const ctl=new T3.OrbitControls(cam,cv);Object.assign(ctl,{enableDamping:true,dampingFactor:.09,rotateSpeed:.75,zoomSpeed:.9,panSpeed:.9,screenSpacePanning:true,minDistance:3,maxDistance:160,maxPolarAngle:rad(86),enableRotate:false,enablePan:false});
  ctl.mouseButtons={LEFT:T3.MOUSE.PAN,MIDDLE:T3.MOUSE.DOLLY,RIGHT:T3.MOUSE.PAN};ctl.touches={ONE:T3.TOUCH.PAN,TWO:T3.TOUCH.DOLLY_PAN};
  const passR=()=>{const[p,t]=winkel();return passe(p,t).r};
- ctl.addEventListener('change',()=>{const R0=passR();if(ctl.maxDistance!==R0)ctl.maxDistance=R0;ctl.enablePan=ist().r<R0*.97});
+ ctl.addEventListener('change',()=>{const[p0,t0]=winkel(),F=passe(p0,t0),R0=F.r;if(ctl.maxDistance!==R0)ctl.maxDistance=R0;const r=ist().r;ctl.enablePan=r<R0*.97;
+  /* Verschieben begrenzen: Spielraum wächst mit dem Zoom, ganz herausgezoomt sitzt die Karte mittig */
+  const k=Math.max(0,1-r/R0),c=F.t,T=ctl.target,alt=T.clone();T.x=Math.min(c.x+PB/2*k,Math.max(c.x-PB/2*k,T.x));T.z=Math.min(c.z+PT/2*k,Math.max(c.z-PT/2*k,T.z));T.y=c.y;cam.position.add(T.clone().sub(alt))});
  ctl.addEventListener('start',()=>{flug=null;frei=true});
  const sph=new T3.Spherical();
  const setze=(phi,theta,r,t)=>{sph.set(r,phi,theta);cam.position.setFromSpherical(sph).add(t);ctl.target.copy(t);cam.lookAt(t)};
