@@ -467,7 +467,7 @@ function bau3D(){
  if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js nicht geladen');
  const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z),lin=h=>new T3.Color(h).convertSRGBToLinear(),rad=T3.MathUtils.degToRad;
  const R=new T3.WebGLRenderer({canvas:cv,antialias:true,alpha:true,powerPreference:'high-performance'});
- R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T3.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.type=T3.PCFSoftShadowMap;
+ R.setPixelRatio(Math.min(2,devicePixelRatio||1));R.outputEncoding=T3.sRGBEncoding;R.shadowMap.enabled=true;R.shadowMap.autoUpdate=false;R.shadowMap.needsUpdate=true;R.shadowMap.type=T3.PCFSoftShadowMap;
  const S=new T3.Scene(),cam=new T3.PerspectiveCamera(30,1,.1,500);cam.position.set(0,14,18);
  S.add(new T3.HemisphereLight(0xf3f0ff,0x26365a,.75));
  const son=new T3.DirectionalLight(0xfff2df,.95);son.position.set(-7,17,11);son.castShadow=true;
@@ -559,7 +559,7 @@ function bau3D(){
  document.getElementById('zplus').onclick=()=>zoom(.78);document.getElementById('zminus').onclick=()=>zoom(1.28);
  function zeigeEl(z){const b=BL[z-1],p=V(b.m.position.x,b.h,b.m.position.z).project(cam);if(Math.abs(p.x)<.8&&Math.abs(p.y)<.72)return;
   const a=ist(),t=a.t.clone();t.x+=(b.m.position.x-t.x)*.8;t.z+=(b.m.position.z-t.z)*.8;frei=true;flug={a,b:{...a,t},t0:performance.now(),d:still?0:450}}
- function groesse(){const w=fl.clientWidth,h=fl.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
+ function groesse(){const w=fl.clientWidth,h=fl.clientHeight;if(!w||!h)return;R.setPixelRatio(Math.min(2,devicePixelRatio||1,Math.sqrt(4.5e6/(w*h))));R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
   if(!bereit){bereit=true;lade.hidden=true;const[p,t]=winkel(),f=passe(p,t);setze(p,t,f.r,f.t)}
   else if(!frei){const[p,t]=winkel(ans),f=passe(p,t);if(flug)flug.b={phi:p,theta:t,r:f.r,t:f.t};else setze(p,t,f.r,f.t)}
   ctl.update();dirty=true}
@@ -573,13 +573,13 @@ function bau3D(){
    setze(a.phi+(b.phi-a.phi)*e,a.theta+dwink(a.theta,b.theta)*e,a.r*(b.r/a.r)**e,a.t.clone().lerp(b.t,e));if(k>=1)flug=null;n=true}
   if(ctl.update())n=true;
   for(const b of BL){
-   if(b.t0>=0&&now>=b.t0){const k=Math.min(1,(now-b.t0)/b.dur),e=1-(1-k)**3;hoehe(b,b.h0+(b.h1-b.h0)*e);b.col.lerpColors(b.c0,b.c1,e);faerbe(b);if(k>=1)b.t0=-1;n=true}
-   if(b.lift!==b.liftZ){b.lift=Math.abs(b.liftZ-b.lift)<.002?b.liftZ:b.lift+(b.liftZ-b.lift)*f;b.m.position.y=b.lift;n=true}
+   if(b.t0>=0&&now>=b.t0){const k=Math.min(1,(now-b.t0)/b.dur),e=1-(1-k)**3;hoehe(b,b.h0+(b.h1-b.h0)*e);R.shadowMap.needsUpdate=true;b.col.lerpColors(b.c0,b.c1,e);faerbe(b);if(k>=1)b.t0=-1;n=true}
+   if(b.lift!==b.liftZ){b.lift=Math.abs(b.liftZ-b.lift)<.002?b.liftZ:b.lift+(b.liftZ-b.lift)*f;b.m.position.y=b.lift;R.shadowMap.needsUpdate=true;n=true}
    if(b.em!==b.emZ){b.em=Math.abs(b.emZ-b.em)<.003?b.emZ:b.em+(b.emZ-b.em)*f;faerbe(b);n=true}}
   if(!Number.isFinite(cam.position.x+cam.position.y+cam.position.z+ctl.target.x)){flug=null;const[p,t]=winkel(ans),q=passe(p,t);setze(p,t,q.r,q.t);n=true}
   if(n&&sicht&&bereit)R.render(S,cam);else if(n)dirty=true}
  requestAnimationFrame(loop);
- /* Maus und Touch: Klick von Ziehen trennen, Mausrad erst nach Aktivieren (sonst scrollt die Seite) */
+ /* Maus und Touch: Klick von Ziehen trennen. Das Mausrad scrollt immer die Seite; zoomen mit Strg/⌘ + Mausrad, Trackpad-Spreizen, +/− oder im Vollbild */
  const ray=new T3.Raycaster(),ndc=new T3.Vector2();
  function treffer(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(MESH,false)[0];return h?h.object.userData.z:0}
  const zg=new Set();let druck=null,aktiv=false;
@@ -588,7 +588,7 @@ function bau3D(){
  cv.addEventListener('pointercancel',ev=>{zg.delete(ev.pointerId);druck=null});
  let hq=0;cv.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse'||ev.buttons||hq)return;hq=requestAnimationFrame(()=>{hq=0;const z=treffer(ev);if(z!==hov){hov=z;cv.classList.toggle('hand',!!z);zustand()}})});
  cv.addEventListener('pointerleave',()=>{if(hov){hov=0;cv.classList.remove('hand');zustand()}});
- fl.addEventListener('wheel',ev=>{if(!aktiv&&!voll())ev.stopPropagation()},{capture:true});
+ fl.addEventListener('wheel',ev=>{if(!voll()&&!ev.ctrlKey&&!ev.metaKey)ev.stopPropagation()},{capture:true,passive:true});
  stage.addEventListener('pointerleave',()=>{aktiv=false});
  /* Tastatur */
  function ansagen(){if(document.activeElement!==fl)return;const e=E[sel-1],P=PROP[prop];ansage.textContent=`${e.n}, Ordnungszahl ${e.z}, ${P?P.kurz+' '+wert(e,P):FAM[e.fam][0]}`}
