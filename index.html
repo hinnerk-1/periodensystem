@@ -195,6 +195,8 @@ footer{font-size:13px;color:#8aa5b3}
  .leiste>.scrollbox{min-width:0}
  .leiste .seg button{flex:1 1 auto;padding:0 6px;min-height:40px;font-size:14px}
  .seg button span{font:inherit;letter-spacing:0;text-transform:none;color:inherit;padding:0}
+ .seg .kurz{font:italic 400 19px/1 'Times New Roman',Georgia,serif!important}.seg .kurz i{font-style:italic}.seg .kurz sub{font-size:.62em;font-style:normal;vertical-align:-.25em}
+ .seg .flach{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linejoin:round;vertical-align:middle}
  .seg .lang{display:none}.seg .kurz{display:inline}
  .skala::before{content:attr(data-name);font:600 12px var(--sans);color:var(--ink);margin-right:2px;white-space:nowrap}
 }
@@ -211,7 +213,7 @@ footer{font-size:13px;color:#8aa5b3}
  <div class="stage" id="stage" role="region" aria-label="3D-Modell des Periodensystems">
   <div class="leiste" id="leiste">
    <label class="hsel"><span>Höhe</span><select id="hsel" aria-label="Höhe der Felder zeigt"><option value="">Familien</option><option value="r">Atomradius</option><option value="en">Elektronegativität</option><option value="ie">Ionisierungsenergie</option><option value="m">Atommasse</option></select></label>
-   <div class="scrollbox"><div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true" aria-label="Familien"><span class="lang">Familien</span><span class="kurz">Familien</span></button><button data-p="r" aria-pressed="false" aria-label="Atomradius"><span class="lang">Atomradius</span><span class="kurz">Radius</span></button><button data-p="en" aria-pressed="false" aria-label="Elektronegativität"><span class="lang">Elektronegativität</span><span class="kurz">EN</span></button><button data-p="ie" aria-pressed="false" aria-label="Ionisierungsenergie"><span class="lang">Ionisierungsenergie</span><span class="kurz">IE</span></button><button data-p="m" aria-pressed="false" aria-label="Atommasse"><span class="lang">Atommasse</span><span class="kurz">Masse</span></button></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
+   <div class="scrollbox"><div class="seg" role="group" aria-label="Höhe der Felder zeigt"><span>Höhe:</span><button data-p="" aria-pressed="true" aria-label="Familien"><span class="lang">Familien</span><span class="kurz"><svg class="flach" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-4 9 4-9 4z" fill="currentColor" fill-opacity=".28"/><path d="M3 11v2.5l9 4 9-4V11"/></svg></span></button><button data-p="r" aria-pressed="false" aria-label="Atomradius"><span class="lang">Atomradius</span><span class="kurz"><i>r</i></span></button><button data-p="en" aria-pressed="false" aria-label="Elektronegativität"><span class="lang">Elektronegativität</span><span class="kurz">χ</span></button><button data-p="ie" aria-pressed="false" aria-label="Ionisierungsenergie"><span class="lang">Ionisierungsenergie</span><span class="kurz"><i>E</i><sub>i</sub></span></button><button data-p="m" aria-pressed="false" aria-label="Atommasse"><span class="lang">Atommasse</span><span class="kurz"><i>m</i><sub>a</sub></span></button></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div>
    <div class="suche"><button id="lupe" aria-label="Element suchen" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 21 21"/></svg></button><input id="such" type="search" placeholder="Na, Eisen, 26 …" aria-label="Element suchen" enterkeyhint="search"></div>
   </div>
   <div class="pruef" id="pruef" role="status" hidden><div class="ptext"><p class="pk">Prüfauftrag</p><p id="pruef-t"></p></div><div class="pknoepfe"><button class="knopf" id="pruef-zur" type="button">Zurück zum Satz</button><button class="knopf" id="pruef-zu" type="button">Markierung beenden</button></div></div>
@@ -667,7 +669,7 @@ male();
 {const un=document.querySelector('.stage .unten'),fn=document.createElement('p');fn.className='famname leer';fn.setAttribute('aria-live','polite');un.append(fn);
  const neu=()=>{const b=document.querySelector('#leg button[aria-pressed=true]');if(b){fn.classList.remove('leer');fn.style.setProperty('--c',getComputedStyle(b).getPropertyValue('--c'));fn.innerHTML='<i></i>'+b.getAttribute('aria-label')}else{fn.classList.add('leer');fn.textContent='Familie antippen'}};
  new MutationObserver(neu).observe(document.getElementById('leg'),{subtree:true,attributes:true,attributeFilter:['aria-pressed']});neu()}
-{const sk=document.getElementById('skala'),setz=()=>{const b=document.querySelector('.seg [data-p][aria-pressed=true]');sk.dataset.name=b&&b.dataset.p?b.getAttribute('aria-label'):''};
+{const sk=document.getElementById('skala'),setz=()=>{const b=document.querySelector('.seg [data-p][aria-pressed=true]');sk.dataset.name=b&&b.dataset.p?b.getAttribute('aria-label')+' '+({r:'r',en:'χ',ie:'Eᵢ',m:'mₐ'})[b.dataset.p]:''};
  document.querySelectorAll('.seg [data-p]').forEach(b=>new MutationObserver(setz).observe(b,{attributes:true,attributeFilter:['aria-pressed']}));setz()}
 </script>
 </body></html>
