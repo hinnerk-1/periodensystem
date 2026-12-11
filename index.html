@@ -62,6 +62,12 @@ dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur
 .batom{display:flex;flex-direction:column;min-height:0}
 #atomcv{flex:1;width:100%;min-height:0;touch-action:pan-y}
 .bsch{text-align:center;font:500 14px var(--mono);color:#cfe3ea;margin:6px 0 0}.bsch b{color:var(--c)}
+.bvgl{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin:0 0 6px}
+.bvgl .bvl{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#9fbccb;margin-right:2px}
+.bvgl button{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid rgba(255,255,255,.3);background:rgba(255,255,255,.07);color:#fff;font-size:14px;cursor:pointer}
+.bvgl button[aria-pressed=true]{background:#fff;color:#0b1420;border-color:#fff}.bvgl button:disabled{opacity:.35;cursor:default}
+.bstep{display:inline-flex;align-items:center;gap:4px;margin-left:4px}.bstep b{min-width:2.2em;text-align:center;font:600 18px var(--serif)}.bvgl .bstep button{width:40px;padding:0;font-size:17px}
+.bsch .bdiff{display:block;margin-top:6px;font:500 15.5px/1.4 var(--serif);color:#fff}.bsch .bdiff b{color:#fff}
 .brechts{display:flex;flex-direction:column;gap:12px;min-height:0;overflow:auto}
 .bszene{flex:none;margin:0;border-radius:20px;overflow:hidden;border:1px solid rgba(255,255,255,.14);box-shadow:0 0 40px -12px var(--c)}
 #szenecv{display:block;width:100%;aspect-ratio:4/3}
@@ -190,7 +196,7 @@ footer{font-size:13px;color:#8aa5b3}
 <dialog id="buehne" aria-labelledby="b-name"><div class="bk">
  <div class="bkopf"><div><div class="bsym" id="b-sym"></div><h2 id="b-name"></h2><span class="bfam" id="b-fam"></span></div>
   <div class="bnav"><button id="b-vor" aria-label="vorheriges Element">‹</button><button id="b-nach" aria-label="nächstes Element">›</button><button id="b-zu" aria-label="Schließen">✕</button></div></div>
- <div class="bmitte"><div class="batom"><canvas id="atomcv" aria-label="Schalenmodell des Atoms. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
+ <div class="bmitte"><div class="batom"><div class="bvgl" id="b-vgl" role="group" aria-label="Vergleichen"></div><canvas id="atomcv" aria-label="Schalenmodell des Atoms. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
   <div class="brechts"><figure class="bszene"><canvas id="szenecv" role="img" aria-labelledby="b-cap"></canvas><figcaption id="b-cap"></figcaption></figure><p class="satz" id="b-satz"></p><dl class="werte" id="b-werte"></dl></div></div>
 </div></dialog>
 <footer class="band"><div class="wrap">Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
@@ -366,15 +372,36 @@ function male(){const P=PROP[prop],vs=P?E.map(P.v).filter(v=>v!=null):[],lo=Math
  if(dlg.open)fuelle()}
 const dlg=document.getElementById('buehne'),cvA=document.getElementById('atomcv'),cvS=document.getElementById('szenecv'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);let lauf=0,t0=0;
 const HG=['','I','II','','','','','','','','','','','III','IV','V','VI','VII','VIII'];
+/* Vergleich: nur entlang der eigenen Gruppe (g), der eigenen Periode (p) oder mit dem nächsten Edelgas (e) */
+const NG=[2,10,18,36,54,86,118];let vm='',vz=0;
+const vListe=(e,m)=>m==='g'?(e.f?[]:E.filter(x=>x.g===e.g&&!x.f).sort((a,b)=>a.p-b.p)):m==='p'?E.filter(x=>x.p===e.p):[];
+const vStart=(e,m)=>{if(m==='e'){let b=0;for(const z of NG)if(!b||Math.abs(z-e.z)<Math.abs(b-e.z)||(Math.abs(z-e.z)===Math.abs(b-e.z)&&z>b))b=z;return b}
+ const L=vListe(e,m),i=L.indexOf(e);return(L[i+1]||L[i-1]||{}).z||0};
+const vPartner=()=>vm&&vz&&vz!==sel?{e:E[vz-1],s:schalen(vz),col:FAM[E[vz-1].fam][1]}:null;
+const anz=(n,a,b)=>n+' '+(n===1?a:b);
+function vText(e,s,P){const d=P.s.length-s.length,au=s.at(-1),pa=P.s.at(-1),da=pa-au,dz=P.e.z-e.z;
+ if(vm==='e'&&Math.abs(dz)<=3&&!(e.g>=3&&e.g<=12)&&!e.f)return dz<0?`Gibt ${e.s} ${anz(-dz,'Elektron','Elektronen')} ab, hat es denselben Aufbau wie ${P.e.s}.`:`Nimmt ${e.s} ${anz(dz,'Elektron','Elektronen')} auf, hat es denselben Aufbau wie ${P.e.s}.`;
+ const sch=d===0?'gleich viele Schalen':`${anz(Math.abs(d),'Schale','Schalen')} ${d>0?'mehr':'weniger'}`,ae=da===0?'gleich viele Außenelektronen':`${anz(Math.abs(da),'Außenelektron','Außenelektronen')} ${da>0?'mehr':'weniger'}`;
+ return`${P.e.s} hat ${sch} und ${ae}.`}
+function vRender(){const e=E[sel-1],kg=vListe(e,'g').length<2,ke=NG.includes(e.z);
+ const b=(m,t,dis)=>`<button type="button" data-m="${m}" aria-pressed="${vm===m}"${dis?' disabled':''}>${t}</button>`;
+ let st='';if(vm==='g'||vm==='p'){const g=vm==='g';st=`<span class="bstep"><button type="button" data-s="-1" aria-label="${g?'weiter oben in der Gruppe':'weiter links in der Periode'}">${g?'↑':'←'}</button><b>${vz?E[vz-1].s:''}</b><button type="button" data-s="1" aria-label="${g?'weiter unten in der Gruppe':'weiter rechts in der Periode'}">${g?'↓':'→'}</button></span>`}
+ $('b-vgl').innerHTML=`<span class="bvl">Vergleichen</span>${b('g','in der Gruppe',kg)}${b('p','in der Periode')}${b('e','mit Edelgas',ke)}${st}`}
+$('b-vgl').onclick=ev=>{const e=E[sel-1],m=ev.target.closest('[data-m]'),k=ev.target.closest('[data-s]');
+ if(m&&!m.disabled){vm=vm===m.dataset.m?'':m.dataset.m;vz=vm?vStart(e,vm):0;fuelle();vMal();return}
+ if(k){const L=vListe(e,vm).filter(x=>x!==e);let i=L.findIndex(x=>x.z===vz)+(+k.dataset.s);i=Math.max(0,Math.min(L.length-1,i));vz=L[i].z;fuelle();vMal()}};
+const vMal=()=>{const e=E[sel-1];atom(cvA,e,0,FAM[e.fam][1],schalen(e.z),vPartner())};
 function fuelle(){const e=E[sel-1],s=schalen(e.z),haupt=!(e.g>=3&&e.g<=12),au=s.at(-1),col=FAM[e.fam][1];
  const satz=e.z===2?'Helium: Periode 1, also eine Schale. Sie ist mit 2 Elektronen schon voll – deshalb steht es bei den Edelgasen.'
   :haupt?`Periode ${e.p} → <b>${e.p} Schalen</b>. Hauptgruppe ${HG[e.g]} → <b>${au} Außenelektron${au>1?'en':''}</b>.${e.z===1?' Wasserstoff steht über den Alkalimetallen, ist aber kein Metall.':''}`
   :`Periode ${e.p} → <b>${e.p} Schalen</b>. Als ${e.fam==='ueb'?'Übergangsmetall':FAM[e.fam][0].slice(0,-1)} füllt es eine <b>innere</b> Schale auf; außen bleiben meist 2 Elektronen.`;
  dlg.style.setProperty('--c',col);$('b-sym').textContent=e.s;$('b-name').textContent=e.n+' · '+e.z;$('b-fam').textContent=FAM[e.fam][0];
- $('b-sch').innerHTML='Schalen: '+s.map((k,i)=>i===s.length-1?`<b>${k}</b>`:k).join(' · ');$('b-cap').textContent=SZTEXT(e.s);$('b-satz').innerHTML=satz;
+ if(vm){const ok=vm==='g'?vListe(e,'g').length>1:vm==='e'?!NG.includes(e.z):true;if(!ok)vm='';if(vm&&(!vz||vz===sel||!(vm==='e'?NG.includes(vz):vListe(e,vm).some(x=>x.z===vz))))vz=vStart(e,vm)}
+ vRender();const P=vPartner(),zeile=(x,sx)=>sx.map((k,i)=>i===sx.length-1?`<b>${k}</b>`:k).join(' · ');
+ $('b-sch').innerHTML=P?`${e.s}: ${zeile(e,s)} &nbsp;|&nbsp; ${P.e.s}: ${zeile(P.e,P.s)}<span class="bdiff">${vText(e,s,P)}</span>`:'Schalen: '+zeile(e,s);$('b-cap').textContent=SZTEXT(e.s);$('b-satz').innerHTML=satz;
  $('b-werte').innerHTML=`<dt>Atommasse</dt><dd>${e.m.startsWith('[')?e.m:de(e.mv,3)} u</dd><dt>Gruppe (IUPAC)</dt><dd>${e.g}${haupt&&HG[e.g]?' · Hauptgruppe '+HG[e.g]:''}</dd><dt>Elektronegativität</dt><dd>${de(e.en)}</dd><dt>1. Ionisierungsenergie</dt><dd>${e.ie==null?'–':de(e.ie,0)+' kJ/mol'}</dd><dt>Atomradius (kovalent)</dt><dd>${e.r==null?'–':e.r+' pm'}</dd><dt>Bei 20 °C</dt><dd>${zustand(e.z)}</dd>`}
 function oeffne(z){sel=(z+117)%118+1;G&&G.waehle(sel);fuelle();if(!dlg.open)dlg.showModal();t0=performance.now();cancelAnimationFrame(lauf);
- const tick=n=>{const e=E[sel-1],t=still?2.5:(n-t0)/1000,col=FAM[e.fam][1];atom(cvA,e,t,col,schalen(e.z));szene(cvS,e,t,col);if(!still&&dlg.open)lauf=requestAnimationFrame(tick)};lauf=requestAnimationFrame(tick)}
+ const tick=n=>{const e=E[sel-1],t=still?2.5:(n-t0)/1000,col=FAM[e.fam][1];atom(cvA,e,t,col,schalen(e.z),vPartner());szene(cvS,e,t,col);if(!still&&dlg.open)lauf=requestAnimationFrame(tick)};lauf=requestAnimationFrame(tick)}
 $('b-vor').onclick=()=>oeffne(sel-1);$('b-nach').onclick=()=>oeffne(sel+1);$('b-zu').onclick=()=>dlg.close();
 dlg.addEventListener('click',ev=>{if(ev.target===dlg)dlg.close()});dlg.addEventListener('close',()=>cancelAnimationFrame(lauf));
 dlg.addEventListener('keydown',ev=>{if(ev.key==='ArrowRight')oeffne(sel+1);if(ev.key==='ArrowLeft')oeffne(sel-1)});
