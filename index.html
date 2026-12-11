@@ -492,7 +492,7 @@ function bau3D(){
  const dwink=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
  /* feste Kamera: leicht angeschrägte Draufsicht (Winkel zur Senkrechten, Drehung) */
  const ANS={fest:[26,0]};
- function winkel(){const[p,t]=ANS.fest;return fl.clientWidth<600?[rad(.01),0]:[rad(p),rad(t)]}
+ function winkel(){const[p,t]=ANS.fest;return fl.clientWidth<600?[rad(18),0]:[rad(p),rad(t)]}
  function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
   for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
  /* Abstand und Zielpunkt so wählen, dass alle Blöcke mit Rand ins Bild passen (oben/unten Platz für die Knöpfe) */
