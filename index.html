@@ -176,7 +176,7 @@ footer{font-size:13px;color:#8aa5b3}
    <div id="flaeche" tabindex="0" role="application" aria-roledescription="3D-Modell" aria-label="Periodensystem in 3D. Pfeiltasten wählen ein Element, Eingabetaste öffnet es, Plus und Minus zoomen."><canvas id="gl"></canvas></div>
    <p class="lade" id="lade">Das 3D-Modell wird geladen …</p>
    <div class="skala" id="skala" hidden><span id="smin"></span><i></i><span id="smax"></span></div>
-   <div class="ecke"><button class="ibtn" id="zurueck" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span class="lang" aria-hidden="true">Ansicht zurücksetzen</span></button><button class="ibtn" id="voll" title="Vollbild" aria-label="Vollbild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
+   <div class="ecke"><button class="ibtn" id="zplus" title="Heranzoomen" aria-label="Heranzoomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ibtn" id="zminus" title="Herauszoomen" aria-label="Herauszoomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="ibtn" id="zurueck" title="Ansicht zurücksetzen" aria-label="Ansicht zurücksetzen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.4-5.7"/><path d="M4 4v5h5"/></svg><span class="lang" aria-hidden="true">Ansicht zurücksetzen</span></button><button class="ibtn" id="voll" title="Vollbild" aria-label="Vollbild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
    <div class="ansicht" role="group" aria-label="Ansicht"><button data-a="draufsicht" aria-pressed="false">Draufsicht</button><button data-a="schraeg" aria-pressed="true">Schräg</button><button data-a="profil" aria-pressed="false">Profil</button></div>
    <p class="vh" id="ansage" aria-live="polite"></p>
   </div>
@@ -482,8 +482,8 @@ function bau3D(){
  const setze=(phi,theta,r,t)=>{sph.set(r,phi,theta);cam.position.setFromSpherical(sph).add(t);ctl.target.copy(t);cam.lookAt(t)};
  const ist=()=>{sph.setFromVector3(cam.position.clone().sub(ctl.target));return{phi:sph.phi,theta:sph.theta,r:sph.radius,t:ctl.target.clone()}};
  const dwink=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
- const ANS={draufsicht:[.01,0],schraeg:[52,-22],profil:[79,0]};
- function winkel(n){let[p,t]=ANS[n];if(n==='schraeg'&&fl.clientWidth<fl.clientHeight*.9){p=40;t=-26}return[rad(p),rad(t)]}
+ const ANS={draufsicht:[.01,0],schraeg:[40,-20],profil:[79,0]};
+ function winkel(n){let[p,t]=ANS[n];if(n==='schraeg'&&fl.clientWidth<fl.clientHeight*.9){p=30;t=-22}return[rad(p),rad(t)]}
  function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
   for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
  /* Abstand und Zielpunkt so wählen, dass alle Blöcke mit Rand ins Bild passen (oben/unten Platz für die Knöpfe) */
@@ -498,6 +498,7 @@ function bau3D(){
  function ansicht(n,d=1000){const wech=(ans==='profil')!==(n==='profil');ans=n;frei=false;if(wech){frei=true;ziele();frei=false}document.querySelectorAll('[data-a]').forEach(x=>x.setAttribute('aria-pressed',x.dataset.a===n));
   const[p,t]=winkel(n),f=passe(p,t);flug={a:ist(),b:{phi:p,theta:t,r:f.r,t:f.t},t0:performance.now(),d:still?0:d}}
  function zoom(f){const a=ist();frei=true;flug={a,b:{...a,r:Math.min(160,Math.max(3,a.r*f))},t0:performance.now(),d:still?0:260}}
+ document.getElementById('zplus').onclick=()=>zoom(.78);document.getElementById('zminus').onclick=()=>zoom(1.28);
  function zeigeEl(z){const b=BL[z-1],p=V(b.m.position.x,b.h,b.m.position.z).project(cam);if(Math.abs(p.x)<.8&&Math.abs(p.y)<.72)return;
   const a=ist(),t=a.t.clone();t.x+=(b.m.position.x-t.x)*.8;t.z+=(b.m.position.z-t.z)*.8;frei=true;flug={a,b:{...a,t},t0:performance.now(),d:still?0:450}}
  function groesse(){const w=fl.clientWidth,h=fl.clientHeight;if(!w||!h)return;R.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix();
