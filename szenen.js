@@ -274,5 +274,5 @@ const T={
   for(let i=0;i<10;i++){const u=(t*.25+hs(i))%1;C(c,200+sw(t+i)*30,280-u*200,14+u*20,`rgba(120,120,120,${.5*(1-u)})`)}if(p>.5){for(let k=0;k<3;k++){c.strokeStyle='rgba(226,74,74,.7)';c.lineWidth=2;c.beginPath();c.arc(200,52,40+k*16,.4,2.7);c.stroke()}}SCHILD(c,'Rauchmelder',320,140,262,58)},
  rover(c,t){BGS(c,'#e8a06a','#c76a3a');R(c,0,230,400,70,0,'#a2512a');const x=120+sw(t*.3)*30;R(c,x,150,160,40,8,'#e8eef4');R(c,x+20,120,40,30,4,'#c9d3dc');L(c,[[x+140,150],[x+180,190],[x+200,200]],'#8893a0',4);R(c,x+192,196,16,16,3,'#3a3f48');[x+20,x+80,x+140].forEach(w=>{C(c,w,220,16,'#2b2f36');C(c,w,220,6,'#8893a0')});SCHILD(c,'Messgerät am Roboterarm',220,50,x+200,200)}
 };
-function szene(cv,e,t,famcol){const[c,w,h]=fit(cv),d=SZ[e.s]||{a:'erz',g:'',t:'',p:''},f=T[d.a]||T.erz;c.clearRect(0,0,w,h);c.save();c.scale(w/400,h/300);try{f(c,t,d)}catch(x){console.error(e.s,x)}c.restore()}
+function szene(cv,e,t,famcol){const[c,w,h]=fit(cv),d=SZ[e.s]||{a:'erz',g:'',t:'',p:''},f=T[d.a]||T.erz;c.clearRect(0,0,w,h);c.save();const k=Math.min(w/400,h/300);c.translate((w-400*k)/2,(h-300*k)/2);c.scale(k,k);try{f(c,t,d)}catch(x){console.error(e.s,x)}c.restore()}
 const SZTEXT=s=>(SZ[s]||{}).t||'';
