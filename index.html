@@ -359,7 +359,7 @@ document.getElementById('leg').innerHTML=Object.entries(FAM).map(([k,[n,c]])=>`<
 const mix=(a,b,t)=>{const h=x=>[1,3,5].map(i=>parseInt(x.slice(i,i+2),16)),A=h(a),B=h(b);return'#'+A.map((v,i)=>Math.round(v+(B[i]-v)*t).toString(16).padStart(2,'0')).join('')};
 const farbe=t=>t<.5?mix('#5ad1c9','#ffc46b',t*2):mix('#ffc46b','#ff6f61',(t-.5)*2);
 const de=(x,d=2)=>x==null?'–':x.toLocaleString('de-DE',{maximumFractionDigits:d});
-function male(){if(window.famwahl!==fil){window.famwahl=fil;if(window.kameraNeu)setTimeout(kameraNeu)}const P=PROP[prop],vs=P?E.map(P.v).filter(v=>v!=null):[],lo=Math.min(...vs),hi=Math.max(...vs);
+function male(){if(window.hoehe!==prop){window.hoehe=prop;if(window.kameraNeu)setTimeout(kameraNeu)}const P=PROP[prop],vs=P?E.map(P.v).filter(v=>v!=null):[],lo=Math.min(...vs),hi=Math.max(...vs);
  const Z=E.map(e=>{const v=P?P.v(e):null,k=v==null?0:(v-lo)/(hi-lo);return{h:P?(v==null?.14:.24+k*2.4):.22,c:P?(v==null?'#8a99b0':farbe(k)):FAM[e.fam][1],dim:!!fil&&e.fam!==fil,mark:(marks&&!!P&&P.mark.includes(e.z))||extra.includes(e.z)}});
  if(G)G.ziele(Z);
  const sk=document.getElementById('skala');sk.hidden=!P;if(P){document.getElementById('smin').textContent=de(lo)+' '+P.u;document.getElementById('smax').textContent=de(hi)+' '+P.u}
@@ -492,7 +492,7 @@ function bau3D(){
  const dwink=(a,b)=>{let d=(b-a)%(2*Math.PI);if(d>Math.PI)d-=2*Math.PI;if(d<-Math.PI)d+=2*Math.PI;return d};
  /* feste Kamera: leicht angeschrägte Draufsicht (Winkel zur Senkrechten, Drehung) */
  const ANS={fest:[26,0]};
- function winkel(){const[p,t]=ANS.fest;if(window.famwahl)return[rad(44),rad(-14)];/* Familie gewählt: steiler und leicht eingedreht */return fl.clientWidth<600?[rad(18),0]:[rad(p),rad(t)]}
+ function winkel(){const[p,t]=ANS.fest;if(window.hoehe)return[rad(44),rad(-14)];/* Eigenschaft (Höhe) gewählt: steiler und leicht eingedreht */return fl.clientWidth<600?[rad(18),0]:[rad(p),rad(t)]}
  window.kameraNeu=()=>ansicht('fest',900);
  function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
   for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
@@ -567,7 +567,7 @@ let wartet=false;
 function oeffneSanft(z){if(dlg.open||!G||still){oeffne(z);return}if(wartet)return;wartet=true;G.sprung(z);setTimeout(()=>{wartet=false;oeffne(z)},210)}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=false;document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));male()});
 const leiste=document.getElementById('leiste'),such=document.getElementById('such');document.getElementById('lupe').onclick=()=>{if(innerWidth>700){such.focus();return}const o=leiste.classList.toggle('offen');document.getElementById('lupe').setAttribute('aria-expanded',o);if(o)such.focus()};such.onblur=()=>{if(!such.value)leiste.classList.remove('offen')};
-document.getElementById('leg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;fil=fil===b.dataset.f?'':b.dataset.f;window.famwahl=fil;document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fil));male();if(window.kameraNeu)kameraNeu()};
+document.getElementById('leg').onclick=ev=>{const b=ev.target.closest('button');if(!b)return;fil=fil===b.dataset.f?'':b.dataset.f;document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',x.dataset.f===fil));male()};
 document.getElementById('such').onkeydown=ev=>{if(ev.key!=='Enter')return;const q=ev.target.value.trim().toLowerCase();if(!q)return;const e=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(e){if(fil&&e.fam!==fil){fil='';document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',false));male()}if(G)G.waehle(e.z);oeffneSanft(e.z)}};
 /* Stolpersteine */
 const ST=[
