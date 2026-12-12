@@ -15,7 +15,7 @@ Mg|wunderkerze|Wunderkerze|Magnesium verbrennt mit grellweißem Licht – zum Be
 Al|dose|Getränkedose|Getränkedosen und Alufolie bestehen aus Aluminium: leicht und rostfrei.|
 Si|chip|Sand wird zum Chip|Sand besteht großteils aus Siliciumdioxid. Aus Silicium werden Computerchips gebaut.|
 P|streichholz|Reibfläche der Schachtel|Die Reibfläche der Streichholzschachtel enthält roten Phosphor. Beim Reiben entzündet sich das Streichholz.|
-S|vulkan|gelber Schwefel am Vulkan|An Vulkanen setzt sich gelber Schwefel ab. Er riecht verbrannt nach faulen Eiern.|
+S|vulkan|gelber Schwefel am Vulkan|An Vulkanen setzt sich gelber Schwefel ab. Beim Verbrennen entsteht stechend riechendes Schwefeldioxid.|
 Cl|pool|Schwimmbad|Chlor tötet im Schwimmbad Keime ab. Daher kommt der typische Schwimmbadgeruch.|
 Ar|fenster|Argon zwischen den Scheiben|In modernen Fenstern ist Argon zwischen den Glasscheiben. Es hält die Wärme im Haus.|
 K|banane|Banane|Bananen enthalten viel Kalium. Unser Körper braucht es für Muskeln und Nerven.|
