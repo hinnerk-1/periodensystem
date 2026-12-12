@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Periodensystem in 3D</title>
+<title>Das Periodensystem</title>
   <link rel="icon" type="image/png" sizes="64x64" href="./favicon.png">
 <meta name="claude:search" content="Interaktives 3D-Periodensystem für den Chemieunterricht: Jedes Element ist ein beleuchteter Block, dessen Höhe Atomradius, Elektronegativität, Ionisierungsenergie oder Atommasse zeigt. Das Modell steht als leicht angeschrägte Draufsicht fest und lässt sich zoomen, per Tastatur durchwandern und im Vollbild zeigen, mit Draufsicht, Schrägansicht und Profil; ein Klick öffnet das Schalenmodell des Atoms. Dazu typische Verständnisschwierigkeiten zum Aufdecken und eine Mendelejew-Vorhersage. Heller Verlauf, leuchtende Farben und weiche Animationen.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,7 +20,7 @@ a{color:inherit}button,input{font:inherit;color:inherit}
 .band{padding:clamp(28px,4vw,56px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
 header.band{color:var(--ink);padding-bottom:12px}
 .kick{font:600 12px/1 var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#a23a1a;margin:0 0 14px}
-h1{font:560 clamp(18px,5.2vw,64px)/1.05 var(--serif);letter-spacing:-.025em;margin:0 0 10px;white-space:nowrap}
+h1{font:560 clamp(16px,2.6vw,30px)/1.1 var(--serif);letter-spacing:-.025em;margin:0 0 10px;white-space:nowrap}
 h1 em{font-style:italic;font-weight:420}
 .lead{font:400 clamp(17px,1.6vw,20px)/1.5 var(--serif);max-width:40em;margin:0;color:#1d4652}
 h2{font:560 clamp(28px,3.4vw,42px)/1.08 var(--serif);letter-spacing:-.02em;margin:0 0 12px;text-wrap:balance}
@@ -50,8 +50,8 @@ h3{font:560 21px/1.25 var(--serif);margin:0 0 6px}
 .such::placeholder{color:#4b6e78}
 /* Bühne */
 .main{display:block}
-dialog#buehne{--c:#ff8f78;width:min(1180px,96vw);height:min(880px,94dvh);max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 32% 45%,color-mix(in srgb,var(--c) 20%,transparent),transparent 70%),radial-gradient(120% 100% at 50% 0,#0b2a3a,#030912 70%);overflow:hidden;box-shadow:0 40px 120px -20px #000}
-dialog#buehne{touch-action:pan-y}
+dialog#buehne{--c:#ff8f78;position:fixed;inset:0;width:min(1180px,calc(100vw - 16px));height:min(880px,calc(100dvh - 16px));max-width:none;max-height:none;margin:auto;padding:0;border:1px solid rgba(255,255,255,.14);border-radius:30px;color:#fff;background:radial-gradient(60% 55% at 32% 45%,color-mix(in srgb,var(--c) 20%,transparent),transparent 70%),radial-gradient(120% 100% at 50% 0,#0b2a3a,#030912 70%);overflow:hidden;box-shadow:0 40px 120px -20px #000}
+dialog#buehne{touch-action:pan-y}body:has(dialog#buehne[open]){overflow:hidden}.batom{justify-content:center}#atomcv{align-self:center}
 dialog#buehne::backdrop{background:rgba(2,8,16,.72);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px)}
 .bk{display:grid;grid-template-rows:auto minmax(0,1fr);height:100%;padding:22px 26px 24px;gap:8px}
 .bkopf{display:flex;justify-content:space-between;align-items:flex-start;gap:16px}
@@ -206,9 +206,7 @@ footer{font-size:13px;color:#8aa5b3}
 </style></head><body>
 
 <header class="band"><div class="wrap">
- <p class="kick">Chemie · Atombau und Periodensystem</p>
- <h1>Das Periodensystem als <em>Landschaft</em></h1>
- <p class="lead">Mit jeder Periode kommt eine Schale dazu.</p>
+ <h1>Das Periodensystem</h1>
 </div></header>
 
 <main>
@@ -246,7 +244,7 @@ footer{font-size:13px;color:#8aa5b3}
  <div class="bmitte"><div class="batom"><div class="bvgl" id="b-vgl" role="group" aria-label="Vergleichen"></div><canvas id="atomcv" aria-label="Schalenmodell des Atoms. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
   <div class="brechts"><figure class="bszene"><canvas id="szenecv" role="img" aria-labelledby="b-cap"></canvas><figcaption id="b-cap"></figcaption></figure><p class="satz" id="b-satz"></p><dl class="werte" id="b-werte"></dl></div></div>
 </div></dialog>
-<footer class="band"><div class="wrap">Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
+<footer class="band"><div class="wrap"><p class="kick" style="margin:0 0 8px">Chemie · Atombau und Periodensystem</p>Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
 
 <script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
 <script src="buehne.js?v=20261211c"></script><script src="szenen.js?v=20261212a"></script>
