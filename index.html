@@ -797,6 +797,9 @@ const ALIAS={jod:'iod',kalzium:'calcium',silizium:'silicium',cäsium:'caesium',k
 function sucheEl(raw){const q=raw.trim().toLowerCase();if(!q)return null;
  const dir=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(dir)return dir;
  const al=ALIAS[q]||(Object.entries(ALIAS).find(([k])=>k.startsWith(q))?.[1]);return al?E.find(x=>x.n.toLowerCase()===al)||null:null}
+/* Sprungadresse #N, #Fe …: Element auswählen und Ablese-Leiste zeigen (Rückweg aus der Formelwerkstatt) */
+function ausAdresse(){const m=location.hash.match(/^#([A-Z][a-z]?)$/);if(!m)return;const e=E.find(x=>x.s===m[1]);if(!e)return;if(!G){setTimeout(ausAdresse,400);return}G.waehle(e.z);G.zeigeEl(e.z);zeigeAuszug(e.z)}
+addEventListener('hashchange',ausAdresse);setTimeout(ausAdresse,600);
 such.onkeydown=ev=>{if(ev.key!=='Enter')return;const raw=ev.target.value.trim();if(!raw)return;if(window.famStopp)famStopp(true);const e=sucheEl(raw);if(e){suchMeld('');if(fil&&e.fam!==fil){fil='';document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',false));male()}if(G){G.waehle(e.z);G.zeigeEl(e.z)}zeigeAuszug(e.z)}else{suchMeld(`Kein Element für „${raw}“ gefunden.`)}};
 /* Stolpersteine */
 const ST=[
