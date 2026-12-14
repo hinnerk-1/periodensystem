@@ -123,6 +123,29 @@ html.voll-an{overflow:hidden}
 .besetzt{text-align:center;font:500 13px var(--mono);color:#cfe3ea;margin:0 0 12px}
 .besetzt b{color:var(--coral)}
 .satz{font-size:14.5px;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-left:2px solid var(--coral);background:rgba(255,143,120,.08)}
+.satz.ableit{border-left-color:var(--sun);background:rgba(255,196,107,.09);margin-top:-6px}
+.auszug{--c:#ff8f78;position:relative;z-index:2;margin:0 12px 6px;padding:10px 14px;border-radius:18px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:6px 14px;align-items:center;background:rgba(9,22,36,.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.2));box-shadow:0 18px 40px -16px rgba(0,0,0,.65);color:#fff}
+.auszug-kopf{display:flex;align-items:center;gap:10px}
+.auszug-sym{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 24%,#0d1f33);border:1.5px solid var(--c);font:700 22px/1 var(--serif);color:#fff;box-shadow:0 0 22px -6px var(--c)}
+.auszug-titel{display:grid;gap:2px}
+.auszug-titel strong{font:600 17px/1.15 var(--serif);color:#fff}
+.auszug-titel span{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c)}
+.auszug-body{display:grid;gap:5px;min-width:0}
+.auszug-chips{display:flex;flex-wrap:wrap;gap:5px;font:500 12px/1.2 var(--mono);color:#dcebf2}
+.auszug-chips span{padding:3px 8px;border-radius:999px;background:rgba(255,255,255,.09);border:1px solid rgba(255,255,255,.14)}
+.auszug-chips b{color:var(--sun);font-weight:600}
+.auszug-eig{margin:0;font-size:13.5px;line-height:1.35;color:#eef6fa}
+.auszug-eig b{color:var(--sun)}
+.auszug-akt{display:flex;gap:8px;align-items:center}
+.auszug-akt .knopf{min-height:40px;padding:6px 14px;font-size:13.5px;color:#fff;border-color:color-mix(in srgb,var(--c) 65%,rgba(255,255,255,.4));background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.06))}
+.auszug-akt .knopf.zu{width:40px;padding:0;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.basis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
+.basis-k{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
+.basis-k h4{margin:0 0 6px;font:600 15px/1.25 var(--serif);color:var(--sun)}
+.basis-k p{margin:0;font-size:14px;line-height:1.48;color:#d6e6ee}
+.basis-hinw{margin:10px 0 0;font-size:13px;color:#a8c3d0}
+@media(max-width:900px){.auszug{grid-template-columns:minmax(0,1fr);gap:10px}.auszug-akt{justify-content:flex-start}.basis-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.auszug{margin:0 8px 8px;padding:10px 12px}.auszug-sym{width:44px;height:44px;font-size:20px}.auszug-chips{font-size:11.5px}.auszug-eig{font-size:13px}.stage:has(.auszug:not([hidden])){height:auto}}
 dl.werte{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
 dl.werte dt{color:#9fbccb}dl.werte dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Stolpersteine */
@@ -231,6 +254,7 @@ footer{font-size:13px;color:#8aa5b3}
    <div class="ecke"><button class="ibtn" id="zplus" title="Heranzoomen" aria-label="Heranzoomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg></button><button class="ibtn" id="zminus" title="Herauszoomen" aria-label="Herauszoomen"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"/></svg></button><button class="ibtn" id="voll" title="Vollbild" aria-label="Vollbild" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/></svg></button></div>
    <p class="vh" id="ansage" aria-live="polite"></p>
   </div>
+  <div class="auszug" id="auszug" role="region" aria-label="Ausgewähltes Element" hidden></div>
   <div class="unten"><div class="scrollbox"><div class="leg" id="leg" role="group" aria-label="Elementfamilien hervorheben"></div><button class="pfeil" aria-label="weitere anzeigen" tabindex="-1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button></div></div>
  </div>
  <div class="wrap"><div class="trend" id="trend"></div></div>
@@ -248,7 +272,7 @@ footer{font-size:13px;color:#8aa5b3}
  <div class="bkopf"><div><div class="bsym" id="b-sym"></div><h2 id="b-name"></h2><span class="bfam" id="b-fam"></span></div>
   <div class="bnav"><button id="b-vor" aria-label="vorheriges Element">‹</button><button id="b-nach" aria-label="nächstes Element">›</button><button id="b-zu" aria-label="Schließen">✕</button></div></div>
  <div class="bmitte"><div class="batom"><p class="ebene">Ein einzelnes Atom</p><div class="bvgl" id="b-vgl" role="group" aria-label="Vergleichen"></div><canvas id="atomcv" aria-label="Schalenmodell des Atoms. Seitlich wischen blättert."></canvas><p class="bsch" id="b-sch"></p></div>
-  <div class="brechts"><figure class="bszene"><p class="ebene">Der Stoff: sehr viele Atome</p><canvas id="szenecv" role="img" aria-labelledby="b-cap"></canvas><figcaption id="b-cap"></figcaption></figure><p class="satz" id="b-satz"></p><dl class="werte" id="b-werte"></dl></div></div>
+  <div class="brechts"><figure class="bszene"><p class="ebene">Der Stoff: sehr viele Atome</p><canvas id="szenecv" role="img" aria-labelledby="b-cap"></canvas><figcaption id="b-cap"></figcaption></figure><p class="satz" id="b-satz"></p><p class="satz ableit" id="b-ableit"></p><dl class="werte" id="b-werte"></dl></div></div>
 </div></dialog>
 <footer class="band"><div class="wrap"><p class="kick" style="margin:0 0 8px">Chemie · Atombau und Periodensystem</p>Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
 
@@ -419,7 +443,7 @@ function male(){if(window.hoehe!==prop){window.hoehe=prop;if(window.kameraNeu)se
  const sk=document.getElementById('skala');sk.hidden=!P;if(P){document.getElementById('smin').innerHTML=de(lo)+' '+P.u+'<small>'+P.e0+'</small>';document.getElementById('smax').innerHTML=de(hi)+' '+P.u+'<small>'+P.e1+'</small>';document.getElementById('sfehl').hidden=vs.length===E.length}
  const T=document.getElementById('trend'),mkFokus=document.activeElement?.id==='mk';
  T.innerHTML=P?`<h3>${P.n}</h3><div class="pfeile">${P.pf.map(x=>`<span>${x}</span>`).join('')}</div><p>${P.t}</p><p><b>Ausnahmen:</b> ${P.a}</p><button class="knopf" id="mk" aria-pressed="${marks}">${marks?'Markierung ausblenden':'Ausnahmen auf der Karte zeigen'}</button>`
- :`<h3>Wie das System aufgebaut ist</h3><div class="pfeile"><span>Zeile = Periode = Zahl der Schalen</span><span>Spalte = Gruppe = ähnliches Verhalten</span></div><p>Die Elemente stehen nach der <b>Ordnungszahl</b>, also der Zahl der Protonen im Kern. Eine neue Zeile beginnt, wenn eine neue Schale besetzt wird. Über den Spalten stehen die Gruppennummer (IUPAC, 1–18) und bei den Hauptgruppen die römische Zählung. Untereinander stehen Elemente mit gleich vielen Außenelektronen: Sie reagieren ähnlich, deshalb bilden sie Familien. Wähle oben eine Eigenschaft, um zu sehen, wie sie sich über die Karte verändert.</p>`;
+ :`<h3>Wie das System aufgebaut ist – und wie man daraus Eigenschaften abliest</h3><div class="pfeile"><span>Ordnungszahl = Protonen (+) = Elektronen (−)</span><span>Zeile (Periode 1–7) = Zahl der Schalen</span><span>Spalte (Hauptgruppe I–VIII) = Außenelektronen</span></div><div class="basis-grid"><div class="basis-k"><h4>1. Protonen, Elektronen &amp; Kern</h4><p>Im <b>Atomkern</b> sitzen positiv geladene <b>Protonen (+)</b> – zusammen mit ungeladenen <b>Neutronen</b>, die für die Masse sorgen. In der <b>Hülle</b> bewegen sich genauso viele negativ geladene <b>Elektronen (−)</b> auf Schalen. Nach außen ist jedes Atom elektrisch neutral.</p></div><div class="basis-k"><h4>2. Wie entsteht die Ordnungszahl?</h4><p>Die <b>Ordnungszahl</b> zählt schlicht die Protonen im Kern: Wasserstoff hat 1 Proton (Nr. 1), Kohlenstoff 6 (Nr. 6), Eisen 26 (Nr. 26). Genau nach dieser Zahl – nicht nach der Masse – sind alle Elemente der Reihe nach geordnet.</p></div><div class="basis-k"><h4>3. Vom Aufbau zur Eigenschaft</h4><p><b>Wenige Außenelektronen + viele Schalen</b> (unten links) → schwach gebunden, gibt leicht Elektronen ab (reaktive Metalle). <b>Viele Außenelektronen + wenige Schalen</b> (oben rechts) → starke Kernanziehung (reaktive Nichtmetalle). <b>Volle Außenschale</b> (rechts) → sehr stabile Edelgase.</p></div></div><p class="basis-hinw">Tippe oben ein Element an: Es hebt sich aus dem 3D-System heraus, markiert seine Periode und Gruppe und zeigt direkt den Schritt vom Atombau zur Eigenschaft. <b>Grenze:</b> Aus einem einzelnen Atom folgen Trends (Größe, Kernanziehung, Ionenbildung) – Stoffeigenschaften wie Schmelzpunkt oder Farbe entstehen erst im Verband vieler Atome.</p>`;
  const mk=document.getElementById('mk');if(mk){mk.onclick=()=>{marks=!marks;male()};if(mkFokus)mk.focus()}
  if(dlg.open)fuelle()}
 const dlg=document.getElementById('buehne'),cvA=document.getElementById('atomcv'),cvS=document.getElementById('szenecv'),still=matchMedia('(prefers-reduced-motion: reduce)').matches,$=id=>document.getElementById(id);let lauf=0,t0=0;
@@ -448,16 +472,41 @@ $('b-vgl').onclick=ev=>{const e=E[sel-1],m=ev.target.closest('[data-m]'),k=ev.ta
 const vMal=()=>{const e=E[sel-1];atom(cvA,e,0,FAM[e.fam][1],schalen(e.z),vPartner())};
 new ResizeObserver(()=>{if(dlg.open){vMal();if(still){const e=E[sel-1];szene(cvS,e,2.5,FAM[e.fam][1])}}}).observe(cvA);
 dlg.addEventListener('animationend',()=>{if(dlg.open)vMal()});
+function eigenschaftSatz(e,s){const au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f;
+ if(e.fam==='edel')return`Volle Außenschale (${au} Elektronen) → sehr fest gebunden (hohe Ionisierungsenergie) → reagiert kaum mit anderen Stoffen.`;
+ if(e.z===1)return`1 Schale mit 1 Außenelektron, aber sehr nah am Kern → kein Metall: teilt sein Elektron meist in 1 Elektronenpaarbindung (z. B. H₂, H₂O).`;
+ if(e.fam==='alk')return`Nur 1 Außenelektron auf der ${e.p}. Schale → schwach gebunden (niedrige Ionisierungsenergie) → gibt es leicht ab (${e.s}⁺-Ion), sehr reaktives Metall.${e.p>=4?' Durch die vielen Schalen noch größer und reaktiver.':''}`;
+ if(e.fam==='erd')return`2 Außenelektronen auf der ${e.p}. Schale → werden leicht abgegeben → bildet ${e.s}²⁺-Ionen, reaktives Metall (etwas fester gebunden als Hauptgruppe I).`;
+ if(e.fam==='hlg')return`7 Außenelektronen – nur 1 fehlt zur vollen Schale → starke Kernanziehung (hohe Elektronegativität) → nimmt leicht 1 Elektron auf (${e.s}⁻-Ion) oder bildet 1 Elektronenpaarbindung; sehr reaktives Nichtmetall.`;
+ if(haupt&&e.g===16)return`6 Außenelektronen (2 ungepaart) → hohe Kernanziehung → nimmt 2 Elektronen auf (${e.s}²⁻-Ion) oder bildet 2 Elektronenpaarbindungen (z. B. H₂O, H₂S).`;
+ if(haupt&&e.g===15)return`5 Außenelektronen (3 ungepaart) → zieht Elektronen stark an → bildet typischerweise 3 Elektronenpaarbindungen (z. B. NH₃).`;
+ if(e.z===6)return`4 Außenelektronen (4 ungepaart) auf nur 2 Schalen → bildet 4 Elektronenpaarbindungen und ganze Ketten oder Ringe.`;
+ if(e.fam==='hal')return`${au} Außenelektronen genau an der Grenze zwischen Metallen und Nichtmetallen → mittlere Kernanziehung, Eigenschaften dazwischen (oft Halbleiter).`;
+ if(e.fam==='met'&&haupt)return`${au} Außenelektronen auf ${e.p} Schalen → gibt Elektronen eher ab als sie anzuziehen → Metall${e.z===13?' (bildet Al³⁺-Ionen)':''}.`;
+ return`Füllt eine innere Schale auf (außen meist ${au} Elektronen) → typisches Metall; genaue Ionenladungen und Reaktivität lassen sich nicht allein aus der Spalte ablesen.`}
+const auszug=$('auszug');let auszugZ=0;
+function zeigeAuszug(z){const e=E[z-1],s=schalen(z),au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f,col=FAM[e.fam][1];auszugZ=z;
+ auszug.style.setProperty('--c',col);
+ const grpTxt=haupt?`Hauptgruppe ${HG[e.g]} → <b>${anz(au,'Außenelektron','Außenelektronen')}</b>`:`Gruppe ${e.g} (Nebengruppe) → <b>${anz(au,'Außenelektron','Außenelektronen')}</b>`;
+ auszug.innerHTML=`<div class="auszug-kopf"><div class="auszug-sym">${e.s}</div><div class="auszug-titel"><strong>${e.n} · Nr. ${e.z}</strong><span>${FAM[e.fam][0]}</span></div></div>`+
+  `<div class="auszug-body"><div class="auszug-chips"><span>Ordnungszahl ${e.z} → <b>${e.z} Protonen (+) &amp; ${e.z} Elektronen (−)</b></span><span>Periode ${e.p} → <b>${anz(e.p,'Schale','Schalen')}</b> (${s.join(' · ')})</span><span>${grpTxt}</span></div>`+
+  `<p class="auszug-eig"><b>Daraus folgt:</b> ${eigenschaftSatz(e,s)}</p></div>`+
+  `<div class="auszug-akt"><button type="button" class="knopf" id="auszug-auf">Schalenmodell &amp; Alltag ↗</button><button type="button" class="knopf zu" id="auszug-zu" aria-label="Herausheben beenden">✕</button></div>`;
+ auszug.hidden=false;
+ $('auszug-auf').onclick=()=>oeffne(z);
+ $('auszug-zu').onclick=()=>schliesseAuszug()}
+function schliesseAuszug(){auszugZ=0;auszug.hidden=true;if(G)G.abwaehlen()}
 function fuelle(){const e=E[sel-1],s=schalen(e.z),haupt=!(e.g>=3&&e.g<=12),au=s.at(-1),col=FAM[e.fam][1];
  const satz=e.z===2?'Helium: Periode 1, also eine Schale. Sie ist mit 2 Elektronen schon voll – deshalb steht es bei den Edelgasen.'
   :e.z===46?'Periode 5, aber eine Besonderheit: Alle 18 Außenelektronen rutschen in die <b>4. Schale</b> – die 5. Schale bleibt im Grundzustand leer.'
-  :haupt?`Periode ${e.p} → <b>${anz(e.p,'Schale','Schalen')}</b>. Hauptgruppe ${HG[e.g]} → <b>${anz(au,'Außenelektron','Außenelektronen')}</b>.${e.z===1?' Wasserstoff steht über den Alkalimetallen, ist aber kein Metall.':''}`
-  :`Periode ${e.p} → <b>${anz(e.p,'Schale','Schalen')}</b>. Als ${e.fam==='ueb'?'Übergangsmetall':FAM[e.fam][0].slice(0,-1)} füllt es eine <b>innere</b> Schale auf; außen bleiben meist 2 Elektronen.`;
+  :haupt?`Ordnungszahl ${e.z} → <b>${e.z} Protonen (+)</b> im Kern und <b>${e.z} Elektronen (−)</b> in der Hülle. Periode ${e.p} → <b>${anz(e.p,'Schale','Schalen')}</b>. Hauptgruppe ${HG[e.g]} → <b>${anz(au,'Außenelektron','Außenelektronen')}</b>.${e.z===1?' Wasserstoff steht über den Alkalimetallen, ist aber kein Metall.':''}`
+  :`Ordnungszahl ${e.z} → <b>${e.z} Protonen (+)</b> im Kern und <b>${e.z} Elektronen (−)</b> in der Hülle. Periode ${e.p} → <b>${anz(e.p,'Schale','Schalen')}</b>. Als ${e.fam==='ueb'?'Übergangsmetall':FAM[e.fam][0].slice(0,-1)} füllt es eine <b>innere</b> Schale auf; außen bleiben meist ${au} Elektronen.`;
  dlg.style.setProperty('--c',col);$('b-sym').textContent=e.s;$('b-name').textContent=e.n+' · '+e.z;$('b-fam').textContent=FAM[e.fam][0];
  if(vm){const ok=vm==='g'?vListe(e,'g').length>1:vm==='e'?!NG.includes(e.z):true;if(!ok)vm='';if(vm&&(!vz||vz===sel||!(vm==='e'?NG.includes(vz):vListe(e,vm).some(x=>x.z===vz))))vz=vStart(e,vm)}
  vRender();const P=vPartner(),zeile=(x,sx)=>sx.map((k,i)=>i===sx.length-1?`<b>${k}</b>`:k).join(' · ');
- $('b-sch').innerHTML=P?`${e.s}: ${zeile(e,s)} &nbsp;|&nbsp; ${P.e.s}: ${zeile(P.e,P.s)}<span class="bdiff">${vText(e,s,P)}</span>`:'Schalen: '+zeile(e,s);$('b-cap').textContent=SZTEXT(e.s);$('b-satz').innerHTML=satz;
- $('b-werte').innerHTML=`<dt>Atommasse</dt><dd>${e.m.startsWith('[')?e.m:de(e.mv,3)} u</dd><dt>Gruppe (IUPAC)</dt><dd>${e.g}${haupt&&HG[e.g]?' · Hauptgruppe '+HG[e.g]:''}</dd><dt>Elektronegativität · in Bindungen</dt><dd>${de(e.en)}</dd><dt>1. Ionisierungsenergie · freies Atom</dt><dd>${e.ie==null?'–':de(e.ie,0)+' kJ/mol'}</dd><dt>Atomradius (kovalent)</dt><dd>${e.r==null?'–':e.r+' pm'}</dd><dt>Stoff bei 20 °C · viele Atome</dt><dd>${zustand(e.z)}</dd>`}
+ $('b-sch').innerHTML=P?`${e.s}: ${zeile(e,s)} &nbsp;|&nbsp; ${P.e.s}: ${zeile(P.e,P.s)}<span class="bdiff">${vText(e,s,P)}</span>`:`Kern: ${e.z}+ (${anz(e.z,'Proton','Protonen')}) · Hülle: ${zeile(e,s)}`;$('b-cap').textContent=SZTEXT(e.s);$('b-satz').innerHTML=satz;$('b-ableit').innerHTML=`<b>Eigenschaften ablesen:</b> ${eigenschaftSatz(e,s)}`;
+ $('b-werte').innerHTML=`<dt>Atommasse</dt><dd>${e.m.startsWith('[')?e.m:de(e.mv,3)} u</dd><dt>Gruppe (IUPAC)</dt><dd>${e.g}${haupt&&HG[e.g]?' · Hauptgruppe '+HG[e.g]:''}</dd><dt>Elektronegativität · in Bindungen</dt><dd>${de(e.en)}</dd><dt>1. Ionisierungsenergie · freies Atom</dt><dd>${e.ie==null?'–':de(e.ie,0)+' kJ/mol'}</dd><dt>Atomradius (kovalent)</dt><dd>${e.r==null?'–':e.r+' pm'}</dd><dt>Stoff bei 20 °C · viele Atome</dt><dd>${zustand(e.z)}</dd>`;
+ if(auszugZ)zeigeAuszug(e.z)}
 function oeffne(z){sel=(z+117)%118+1;G&&G.waehle(sel);fuelle();if(!dlg.open)dlg.showModal();vMal();t0=performance.now();cancelAnimationFrame(lauf);
  const tick=n=>{const e=E[sel-1],t=still?2.5:(n-t0)/1000,col=FAM[e.fam][1];szene(cvS,e,t,col);if(!still&&dlg.open)lauf=requestAnimationFrame(tick)};lauf=requestAnimationFrame(tick)}
 $('b-vor').onclick=()=>oeffne(sel-1);$('b-nach').onclick=()=>oeffne(sel+1);$('b-zu').onclick=()=>dlg.close();
@@ -494,7 +543,7 @@ function bau3D(){
   for(let i=0;i<p.count;i++){v.fromBufferAttribute(p,i);q.set(v.x-Math.sign(v.x)*hs,v.y-Math.sign(v.y)*hs,v.z-Math.sign(v.z)*hs).normalize();oben[i]=v.y>0?1:0;
    p.setXYZ(i,b.x*Math.sign(v.x)+q.x*r,b.y*Math.sign(v.y)+q.y*r+h/2,b.z*Math.sign(v.z)+q.z*r);n.setXYZ(i,q.x,q.y,q.z)}
   return{g,oben}}
- const BW=.9,R0=.07,H0=.14,ZEL=160,SP=12,ATL=2048,PB=18.75,PT=10.95,PH=.32;
+ const BW=.9,R0=.07,H0=.14,ZEL=160,SP=12,ATL=2048,PB=19.65,PT=10.95,PH=.32;
  const px=c=>c-9.5,pz=r=>vr(r)-1-4.2;
  function klotz(i){const{g,oben}=rbox(BW,H0,BW,R0),p=g.attributes.position,uv=g.attributes.uv,cx=(i%SP)*ZEL,cy=Math.floor(i/SP)*ZEL,F=36,N=150;
   for(let k=2*F;k<3*F;k++){const u=(p.getX(k)+BW/2)/BW,w=(p.getZ(k)+BW/2)/BW;uv.setXY(k,(cx+u*ZEL)/ATL,1-(cy+w*ZEL)/ATL)}
@@ -517,16 +566,20 @@ function bau3D(){
   const m=new T3.Mesh(new T3.PlaneGeometry(BW,BW).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(px(3),.004,pz(row));S.add(m);return{c,tx,t}});
  const GS=(()=>{const c=document.createElement('canvas');c.width=2304;c.height=84;const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;tx.anisotropy=4;
   const m=new T3.Mesh(new T3.PlaneGeometry(18,.65).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(0,.004,-5.05);S.add(m);return{c,tx}})();
+ const PS=(()=>{const c=document.createElement('canvas');c.width=96;c.height=896;const tx=new T3.CanvasTexture(c);tx.encoding=T3.sRGBEncoding;tx.anisotropy=4;
+  const m=new T3.Mesh(new T3.PlaneGeometry(.7,7).rotateX(-Math.PI/2),new T3.MeshBasicMaterial({map:tx,transparent:true,depthWrite:false}));m.position.set(-9.42,.004,-1.2);S.add(m);return{c,tx}})();
  function gruppenleiste(){const x=GS.c.getContext('2d');x.clearRect(0,0,2304,84);x.textAlign='center';x.textBaseline='middle';
   for(let g=1;g<=18;g++){x.fillStyle='#e6eef4';x.font='700 44px "JetBrains Mono",ui-monospace,monospace';x.fillText(String(g),(g-.5)*128,28);
-   if(HG[g]){x.fillStyle='#ffc46b';x.font='600 32px "JetBrains Mono",ui-monospace,monospace';x.fillText(HG[g],(g-.5)*128,66)}}GS.tx.needsUpdate=true}
+   if(HG[g]){x.fillStyle='#ffc46b';x.font='600 32px "JetBrains Mono",ui-monospace,monospace';x.fillText(HG[g],(g-.5)*128,66)}}GS.tx.needsUpdate=true;
+  const y=PS.c.getContext('2d');y.clearRect(0,0,96,896);y.textAlign='center';y.textBaseline='middle';
+  for(let p=1;p<=7;p++){y.fillStyle='#ffc46b';y.font='700 44px "JetBrains Mono",ui-monospace,monospace';y.fillText(String(p),48,(p-.5)*128)}PS.tx.needsUpdate=true}
  function plaetze(){gruppenleiste();for(const{c,tx,t}of PL){const x=c.getContext('2d');x.clearRect(0,0,160,160);x.strokeStyle='rgba(223,234,240,.75)';x.lineWidth=3;x.setLineDash([9,7]);rr(x,8,8,144,144,14);x.stroke();
   x.fillStyle='#e6eef4';x.font='500 25px "JetBrains Mono",ui-monospace,monospace';x.textAlign='center';x.fillText(t,80,89);tx.needsUpdate=true}dirty=true}
  const rcv=document.createElement('canvas');rcv.width=rcv.height=256;{const c=rcv.getContext('2d');c.strokeStyle='#fff';c.shadowColor='#fff';c.shadowBlur=20;c.lineWidth=8;rr(c,30,30,196,196,34);c.stroke();c.stroke()}
  const rtex=new T3.CanvasTexture(rcv);rtex.encoding=T3.sRGBEncoding;
  const ringW=new T3.MeshBasicMaterial({map:rtex,transparent:true,depthWrite:false,toneMapped:false}),ringS=ringW.clone();ringS.color=lin('#ffc46b');
  const ringGeo=new T3.PlaneGeometry(1.24,1.24).rotateX(-Math.PI/2);
- {const{g}=rbox(PB,PH,PT,.15),m=new T3.Mesh(g,new T3.MeshStandardMaterial({color:lin('#1d2c4e'),roughness:.38,metalness:.1}));m.position.y=-PH;m.receiveShadow=true;S.add(m)}
+ {const{g}=rbox(PB,PH,PT,.15),m=new T3.Mesh(g,new T3.MeshStandardMaterial({color:lin('#1d2c4e'),roughness:.38,metalness:.1}));m.position.set(-.25,-PH,0);m.receiveShadow=true;S.add(m)}
  const faerbe=b=>{for(const m of[b.mS,b.mT]){m.color.copy(b.col);m.emissive.copy(b.col);m.emissiveIntensity=b.em}};
  function hoehe(b,H){const a=b.g.attributes.position.array,ba=b.basis,o=b.oben,d=H-H0;for(let i=0,j=1;i<o.length;i++,j+=3)a[j]=ba[j]+(o[i]?d:0);b.g.attributes.position.needsUpdate=true;b.g.computeBoundingSphere();b.ring.position.y=H+.012;b.h=H}
  const BL=E.map((e,i)=>{const k=klotz(i),mS=new T3.MeshStandardMaterial({roughness:.5,metalness:0}),mT=new T3.MeshStandardMaterial({roughness:.42,metalness:0,map:tex,emissiveMap:tex});
@@ -536,8 +589,13 @@ function bau3D(){
   hoehe(b,.22);faerbe(b);return b});
  const MESH=BL.map(b=>b.m);
  let dirty=true,sicht=true,bereit=false,ans='fest',frei=false,flug=null,selSicht=false,hov=0,sprung=0;
- /* Zustand der Blöcke: gewählt (hebt sich, leuchtet, weißer Rahmen), Sprung beim Öffnen, Hover, Ausnahme-Markierung, gedimmt */
- function zustand(){const s=selSicht?sel:0;for(const b of BL){const z=b.e.z,w=z===s;b.liftZ=z===sprung?.85:w?.26:0;b.emZ=w?.42:z===hov?.2:b.mark?.28:b.dim?0:.05;b.ring.visible=w||b.mark;b.ring.material=w?ringW:ringS}dirty=true}
+ /* Zustand der Blöcke: gewählt (fährt sichtbar aus dem System heraus, Periode & Gruppe leuchten mit), Hover, Ausnahme-Markierung, gedimmt */
+ function zustand(){const s=selSicht?sel:0,se=s?E[s-1]:null;
+  for(const b of BL){const z=b.e.z,w=z===s,inLinie=!!se&&!w&&(b.e.row===se.row||(!se.f&&!b.e.f&&b.e.g===se.g));
+   b.liftZ=z===sprung?1.35:w?1.15:inLinie?.08:0;
+   b.emZ=w?.46:z===hov?.22:b.mark?.28:inLinie?.16:b.dim?0:se?.02:.05;
+   b.ring.visible=w||b.mark;b.ring.material=w?ringW:ringS}
+  dirty=true}
  const DIMC=lin('#26355a');
  let ZL=null;
  function ziele(Z){ZL=Z||ZL;if(!ZL)return;const now=performance.now(),pf=false;let dh=false;
@@ -562,7 +620,7 @@ function bau3D(){
  function winkel(){const[p,t]=ANS.fest;if(window.hoehe)return[rad(44),rad(-14)];/* Eigenschaft (Höhe) gewählt: steiler und leicht eingedreht */return fl.clientWidth<600?[rad(18),0]:[rad(p),rad(t)]}
  window.kameraNeu=()=>ansicht('fest',900);
  function punkte(){const P=[];for(const b of BL){const x=b.m.position.x,z=b.m.position.z,h=b.h1+.05;for(const dx of[-.45,.45])for(const dz of[-.45,.45])P.push(V(x+dx,h,z+dz))}
-  for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2,0,sz*PT/2),V(sx*PB/2,-PH,sz*PT/2));return P}
+  for(const sx of[-1,1])for(const sz of[-1,1])P.push(V(sx*PB/2-.25,0,sz*PT/2),V(sx*PB/2-.25,-PH,sz*PT/2));return P}
  /* Abstand und Zielpunkt so wählen, dass alle Blöcke mit Rand ins Bild passen (oben/unten Platz für die Knöpfe) */
  function passe(phi,theta){const W=fl.clientWidth||800,H=fl.clientHeight||500,PAD=W<600?6:62,tv=Math.tan(rad(cam.fov/2)),ty=tv*Math.max(.35,(H-2*PAD)/H)*.95,tx=tv*(W/H)*Math.max(.5,(W-(W<600?8:28))/W)*(W<600?.99:.95);
   const ri=V(),up=V(),ba=V();new T3.Matrix4().lookAt(V(0,0,0).setFromSphericalCoords(1,phi,theta),V(0,0,0),V(0,1,0)).extractBasis(ri,up,ba);
@@ -603,7 +661,7 @@ function bau3D(){
  function treffer(ev){const r=cv.getBoundingClientRect();ndc.set((ev.clientX-r.left)/r.width*2-1,-(ev.clientY-r.top)/r.height*2+1);ray.setFromCamera(ndc,cam);const h=ray.intersectObjects(MESH,false)[0];return h?h.object.userData.z:0}
  const zg=new Set();let druck=null,aktiv=false;
  cv.addEventListener('pointerdown',ev=>{zg.add(ev.pointerId);aktiv=true;fl.focus({preventScroll:true});druck=zg.size===1&&ev.button===0?{x:ev.clientX,y:ev.clientY,t:performance.now()}:null});
- cv.addEventListener('pointerup',ev=>{zg.delete(ev.pointerId);if(druck&&!zg.size&&Math.hypot(ev.clientX-druck.x,ev.clientY-druck.y)<8&&performance.now()-druck.t<700){const z=treffer(ev);if(z){waehle(z);oeffneSanft(z)}}if(!zg.size)druck=null});
+ cv.addEventListener('pointerup',ev=>{zg.delete(ev.pointerId);if(druck&&!zg.size&&Math.hypot(ev.clientX-druck.x,ev.clientY-druck.y)<8&&performance.now()-druck.t<700){const z=treffer(ev);if(z){if(selSicht&&sel===z&&auszugZ===z){oeffneSanft(z)}else{waehle(z);zeigeAuszug(z)}}else if(auszugZ){schliesseAuszug()}}if(!zg.size)druck=null});
  cv.addEventListener('pointercancel',ev=>{zg.delete(ev.pointerId);druck=null});
  let hq=0;cv.addEventListener('pointermove',ev=>{if(ev.pointerType!=='mouse'||ev.buttons||hq)return;hq=requestAnimationFrame(()=>{hq=0;const z=treffer(ev);if(z!==hov){hov=z;cv.classList.toggle('hand',!!z);zustand()}})});
  cv.addEventListener('pointerleave',()=>{if(hov){hov=0;cv.classList.remove('hand');zustand()}});
@@ -614,8 +672,9 @@ function bau3D(){
  function waehle(z){sel=z;selSicht=true;zustand();ansagen()}
  fl.addEventListener('focus',()=>{aktiv=true;if(fl.matches(':focus-visible')&&!selSicht){selSicht=true;zustand()}ansagen()});
  fl.addEventListener('keydown',ev=>{const k=ev.key,D={ArrowRight:[1,0],ArrowLeft:[-1,0],ArrowDown:[0,1],ArrowUp:[0,-1]}[k];
-  if(D){ev.preventDefault();waehle(selSicht?nachbar(sel,D[0],D[1]):sel);zeigeEl(sel);return}
+  if(D){ev.preventDefault();waehle(selSicht?nachbar(sel,D[0],D[1]):sel);zeigeEl(sel);zeigeAuszug(sel);return}
   if(k==='Enter'||k===' '){ev.preventDefault();waehle(sel);oeffneSanft(sel);return}
+  if(k==='Escape'&&auszugZ&&!dlg.open){ev.preventDefault();schliesseAuszug();return}
   if(k==='+'||k==='='){ev.preventDefault();zoom(.8)}else if(k==='-'||k==='_'){ev.preventDefault();zoom(1.25)}});
  /* Knopf: Vollbild */
  const vb=$('voll'),IC={an:'<path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5"/>',aus:'<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"/>'};
@@ -629,7 +688,7 @@ function bau3D(){
  document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&stage.classList.contains('voll')&&!dlg.open)pseudo(false)});
  if(document.fonts)Promise.all(['600 60px Inter','500 19px Inter','600 24px "JetBrains Mono"'].map(x=>document.fonts.load(x))).then(()=>{atlas();plaetze()}).catch(()=>{});
  plaetze();
- return{ziele,ansicht,waehle,ans:()=>ans,sprung(z){sprung=z;zustand();setTimeout(()=>{sprung=0;zustand()},240)}}}
+ return{ziele,ansicht,waehle,abwaehlen(){selSicht=false;zustand()},zeigeEl,ans:()=>ans,sprung(z){sprung=z;zustand();setTimeout(()=>{sprung=0;zustand()},240)}}}
 let wartet=false;
 function oeffneSanft(z){if(dlg.open||!G||still){oeffne(z);return}if(wartet)return;wartet=true;G.sprung(z);setTimeout(()=>{wartet=false;oeffne(z)},210)}
 document.querySelectorAll('[data-p]').forEach(b=>b.onclick=()=>{prop=b.dataset.p;marks=!!(PROP[prop]&&PROP[prop].auto);document.querySelectorAll('[data-p]').forEach(x=>x.setAttribute('aria-pressed',x===b));male()});
@@ -644,7 +703,7 @@ const ALIAS={jod:'iod',kalzium:'calcium',silizium:'silicium',cäsium:'caesium',k
 function sucheEl(raw){const q=raw.trim().toLowerCase();if(!q)return null;
  const dir=E.find(x=>String(x.z)===q||x.s.toLowerCase()===q)||E.find(x=>x.n.toLowerCase().startsWith(q));if(dir)return dir;
  const al=ALIAS[q]||(Object.entries(ALIAS).find(([k])=>k.startsWith(q))?.[1]);return al?E.find(x=>x.n.toLowerCase()===al)||null:null}
-such.onkeydown=ev=>{if(ev.key!=='Enter')return;const raw=ev.target.value.trim();if(!raw)return;if(window.famStopp)famStopp(true);const e=sucheEl(raw);if(e){suchMeld('');if(fil&&e.fam!==fil){fil='';document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',false));male()}if(G)G.waehle(e.z);oeffneSanft(e.z)}else{suchMeld(`Kein Element für „${raw}“ gefunden.`)}};
+such.onkeydown=ev=>{if(ev.key!=='Enter')return;const raw=ev.target.value.trim();if(!raw)return;if(window.famStopp)famStopp(true);const e=sucheEl(raw);if(e){suchMeld('');if(fil&&e.fam!==fil){fil='';document.querySelectorAll('#leg button').forEach(x=>x.setAttribute('aria-pressed',false));male()}if(G){G.waehle(e.z);G.zeigeEl(e.z)}zeigeAuszug(e.z)}else{suchMeld(`Kein Element für „${raw}“ gefunden.`)}};
 /* Stolpersteine */
 const ST=[
  ['Eine niedrige Ionisierungsenergie heißt: Das Elektron ist schwer zu entfernen.','<b>Falsch herum.</b> Niedrige Ionisierungsenergie bedeutet, dass wenig Energie genügt. Natrium gibt sein Außenelektron deshalb leicht ab.'],
