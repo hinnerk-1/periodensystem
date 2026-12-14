@@ -537,7 +537,7 @@ function verhaltenKurz(e,s){const au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f;
  if(e.fam==='hal')return['Zwischen Metall und Nichtmetall','Mittlere Kernanziehung (oft Halbleiter)'];
  if(e.fam==='met'&&haupt)return[`Gibt Elektronen ab (Metall)${e.z===13?' → Al³⁺':''}`,`${au} Außenelektronen auf ${e.p} Schalen`];
  return['Typisches Metall (innere Schale füllt sich)','Ladung nicht allein an der Spalte ablesbar']}
-const fwUrl=f=>((location.hostname==='127.0.0.1'||location.hostname==='localhost')?'../../formelwerkstatt/fachcheck-umbau/#':'https://hinnerk-1.github.io/formelwerkstatt/#')+encodeURIComponent(f);
+const fwUrl=f=>'https://hinnerk-1.github.io/formelwerkstatt/#'+encodeURIComponent(f);
 const auszug=$('auszug');let auszugZ=0;
 function zeigeAuszug(z){const e=E[z-1],s=schalen(z),au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f,col=FAM[e.fam][1];auszugZ=z;
  auszug.style.setProperty('--c',col);
