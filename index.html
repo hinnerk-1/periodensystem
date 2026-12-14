@@ -285,7 +285,7 @@ footer{font-size:13px;color:#8aa5b3}
 </div></dialog>
 <footer class="band"><div class="wrap"><p class="kick" style="margin:0 0 8px">Chemie · Atombau und Periodensystem</p>Werte: Kovalenzradien nach Cordero u. a. (2008), Elektronegativität nach Pauling, 1. Ionisierungsenergie in kJ/mol (gerundet).</div></footer>
 
-<script src="https://cdn.jsdelivr.net/npm/three@0.147.0/build/three.min.js"></script><script src="https://cdn.jsdelivr.net/npm/three@0.147.0/examples/js/controls/OrbitControls.js"></script>
+<script src="vendor/three.min.js"></script><script src="vendor/OrbitControls.js"></script>
 <script src="buehne.js?v=20261211c"></script><script src="szenen.js?v=20261212a"></script>
 <script>
 {
@@ -597,7 +597,7 @@ function nachbar(z,dx,dy){const a=E[z-1],pts=E.map(e=>[e.z,e.col,vr(e.row)]);if(
  return best}
 let G=null;
 try{G=bau3D()}catch(err){console.warn(err);G=null}
-if(!G){lade.textContent=!window.THREE||!THREE.OrbitControls?'Die 3D-Bibliothek konnte nicht geladen werden – eventuell blockiert das Schulnetz cdn.jsdelivr.net.':'Das 3D-Modell braucht WebGL. Dieser Browser oder dieses Gerät stellt es nicht bereit.';document.querySelectorAll('.ecke').forEach(x=>x.hidden=true)}
+if(!G){lade.textContent=!window.THREE||!THREE.OrbitControls?'Die 3D-Bibliothek konnte nicht geladen werden – bitte Seite neu laden.':'Das 3D-Modell braucht WebGL. Dieser Browser oder dieses Gerät stellt es nicht bereit.';document.querySelectorAll('.ecke').forEach(x=>x.hidden=true)}
 function bau3D(){
  if(!window.THREE||!THREE.OrbitControls)throw new Error('three.js nicht geladen');
  const T3=THREE,V=(x,y,z)=>new T3.Vector3(x,y,z),lin=h=>new T3.Color(h).convertSRGBToLinear(),rad=T3.MathUtils.degToRad;
