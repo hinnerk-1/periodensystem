@@ -124,35 +124,37 @@ html.voll-an{overflow:hidden}
 .besetzt b{color:var(--coral)}
 .satz{font-size:14.5px;line-height:1.5;margin:0 0 14px;padding:10px 12px;border-left:2px solid var(--coral);background:rgba(255,143,120,.08)}
 .satz.ableit{border-left-color:var(--sun);background:rgba(255,196,107,.09);margin-top:-6px}
-.auszug{--c:#ff8f78;position:relative;z-index:2;margin:0 12px 6px;padding:10px 14px;border-radius:18px;display:grid;grid-template-columns:208px minmax(0,1fr) auto;gap:8px 16px;align-items:center;min-height:112px;background:rgba(9,22,36,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.2));box-shadow:0 18px 40px -16px rgba(0,0,0,.65);color:#fff}
+.auszug{--c:#ff8f78;position:relative;z-index:2;margin:0 12px 6px;padding:12px 16px;border-radius:18px;display:grid;gap:10px;background:rgba(9,22,36,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid color-mix(in srgb,var(--c) 55%,rgba(255,255,255,.2));box-shadow:0 18px 40px -16px rgba(0,0,0,.65);color:#fff}
+.auszug-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
 .auszug-kopf{display:flex;align-items:center;gap:12px;min-width:0}
-.auszug-sym{flex:none;width:52px;height:52px;border-radius:14px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 24%,#0d1f33);border:1.5px solid var(--c);font:700 24px/1 var(--serif);color:#fff;box-shadow:0 0 22px -6px var(--c)}
-.auszug-titel{display:grid;gap:2px;min-width:0}
-.auszug-titel strong{font:600 17px/1.15 var(--serif);color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auszug-titel span{font:600 10.5px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:var(--c);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auszug-body{display:grid;gap:6px;min-width:0}
-.auszug-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-.auszug-zelle{padding:5px 10px;border-radius:10px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:1px;min-width:0}
-.auszug-zelle small{font:600 10px/1.2 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fbccb;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auszug-zelle strong{font:600 13px/1.25 var(--mono);color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.auszug-eig{margin:0;font-size:13px;line-height:1.38;color:#eef6fa}
-.auszug-eig b{color:var(--sun)}
-.auszug-verb{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-height:30px;font-size:12.5px;color:#b8d0dc}
-.auszug-verb .vlabel{flex:none;font:600 10px/1 var(--mono);letter-spacing:.06em;text-transform:uppercase;color:#9fbccb;margin-right:2px}
-.vchip{display:inline-flex;align-items:center;gap:5px;min-height:28px;padding:0 9px;border-radius:999px;border:1px solid rgba(255,196,107,.45);background:rgba(255,196,107,.12);color:#fff;text-decoration:none;font:600 12px/1 var(--mono);white-space:nowrap;transition:background .15s,border-color .15s}
-.vchip:hover,.vchip:focus-visible,.vchip.aktiv{background:rgba(255,196,107,.28);border-color:var(--sun)}
-.vchip small{font:500 11px/1 var(--sans);color:#dcebf2}
+.auszug-sym{flex:none;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:color-mix(in srgb,var(--c) 24%,#0d1f33);border:1.5px solid var(--c);font:700 22px/1 var(--serif);color:#fff;box-shadow:0 0 18px -6px var(--c)}
+.auszug-titel{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px;min-width:0}
+.auszug-titel strong{font:600 20px/1.15 var(--serif);color:#fff}
+.auszug-titel .nr{font:600 14px/1 var(--mono);color:#cfe3ea}
+.auszug-titel .fam{font:600 12px/1 var(--mono);letter-spacing:.05em;text-transform:uppercase;color:var(--c)}
+.auszug-akt{display:flex;gap:8px;align-items:center;flex:none}
+.auszug-akt .knopf{min-height:40px;padding:0 14px;font-size:14px;color:#fff;white-space:nowrap;border-color:color-mix(in srgb,var(--c) 65%,rgba(255,255,255,.4));background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.06))}
+.auszug-akt .knopf.zu{width:40px;padding:0;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
+.auszug-raster{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.auszug-zelle{padding:9px 12px;border-radius:12px;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.12);display:grid;gap:3px;align-content:start;min-width:0}
+.auszug-zelle.ziel{background:color-mix(in srgb,var(--c) 12%,rgba(255,255,255,.05));border-color:color-mix(in srgb,var(--c) 45%,rgba(255,255,255,.15))}
+.auszug-zelle small{font:600 11.5px/1.2 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a9c5d4}
+.auszug-zelle strong{font:600 16px/1.25 var(--sans);color:var(--sun)}
+.auszug-zelle span{font:400 14px/1.35 var(--sans);color:#e4eff4}
+.auszug-zelle span b{color:#fff;font-weight:600}
+.auszug-verb{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-height:32px;font-size:14px;color:#d0e2eb}
+.auszug-verb .vlabel{flex:none;font:600 12px/1 var(--mono);letter-spacing:.04em;text-transform:uppercase;color:#a9c5d4}
+.vchip{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:999px;border:1px solid rgba(255,196,107,.48);background:rgba(255,196,107,.13);color:#fff;text-decoration:none;font:600 14px/1 var(--mono);white-space:nowrap;transition:background .15s,border-color .15s}
+.vchip:hover,.vchip:focus-visible,.vchip.aktiv{background:rgba(255,196,107,.3);border-color:var(--sun)}
+.vchip small{font:400 13px/1 var(--sans);color:#e6f1f6}
 @media(min-width:961px){.auszug-verb{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}.auszug-verb::-webkit-scrollbar{display:none}}
-.auszug-akt{display:flex;gap:8px;align-items:center;justify-self:end}
-.auszug-akt .knopf{min-height:44px;padding:0 14px;font-size:13.5px;color:#fff;white-space:nowrap;border-color:color-mix(in srgb,var(--c) 65%,rgba(255,255,255,.4));background:color-mix(in srgb,var(--c) 22%,rgba(255,255,255,.06))}
-.auszug-akt .knopf.zu{width:44px;padding:0;border-color:rgba(255,255,255,.25);background:rgba(255,255,255,.06)}
 .basis-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
 .basis-k{padding:14px 16px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12)}
 .basis-k h4{margin:0 0 6px;font:600 15px/1.25 var(--serif);color:var(--sun)}
 .basis-k p{margin:0;font-size:14px;line-height:1.48;color:#d6e6ee}
 .basis-hinw{margin:10px 0 0;font-size:13px;color:#a8c3d0}
-@media(max-width:960px){.auszug{grid-template-columns:minmax(0,1fr);min-height:0;gap:10px}.auszug-akt{justify-self:start}.basis-grid{grid-template-columns:1fr}}
-@media(max-width:600px){.auszug{margin:0 8px 8px;padding:10px 12px}.auszug-sym{width:44px;height:44px;font-size:20px}.auszug-raster{grid-template-columns:1fr;gap:6px}.auszug-eig{font-size:13px}.stage:has(.auszug:not([hidden])){height:auto}}
+@media(max-width:960px){.auszug-raster{grid-template-columns:1fr;gap:8px}.basis-grid{grid-template-columns:1fr}}
+@media(max-width:600px){.auszug{margin:0 8px 8px;padding:10px 12px;gap:8px}.auszug-bar{flex-wrap:wrap}.auszug-akt{width:100%;justify-content:space-between}.auszug-sym{width:40px;height:40px;font-size:19px}.auszug-titel strong{font-size:18px}.auszug-zelle strong{font-size:15px}.auszug-zelle span{font-size:13.5px}.stage:has(.auszug:not([hidden])){height:auto}}
 dl.werte{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0;font-size:14px}
 dl.werte dt{color:#9fbccb}dl.werte dd{margin:0;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
 /* Stolpersteine */
@@ -523,27 +525,40 @@ const VERB={
  Ba:[['BaO','BaO','Bariumoxid',[56,8]],['BaSO4','BaSO₄','Bariumsulfat',[56,16,8]]],
  Pb:[['PbO','PbO','Bleioxid',[82,8]],['PbCl2','PbCl₂','Bleichlorid',[82,17]]]
 };
+function verhaltenKurz(e,s){const au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f;
+ if(e.fam==='edel')return['Reagiert kaum (Edelgas)',`Volle Außenschale (${au} e⁻) – besonders stabil`];
+ if(e.z===1)return['Teilt sein Elektron (Nichtmetall)','1 Elektronenpaarbindung, z. B. H₂ oder H₂O'];
+ if(e.fam==='alk')return[`Gibt 1 Elektron leicht ab → ${e.s}⁺`,'Schwach gebunden – sehr reaktives Metall'];
+ if(e.fam==='erd')return[`Gibt 2 Elektronen ab → ${e.s}²⁺`,'Reaktives Metall (etwas fester als HG I)'];
+ if(e.fam==='hlg')return[`Nimmt 1 e⁻ auf (${e.s}⁻) / 1 Bindung`,'Starke Kernanziehung – sehr reaktives Nichtmetall'];
+ if(haupt&&e.g===16)return[`Nimmt 2 e⁻ auf (${e.s}²⁻) / 2 Bindungen`,'2 ungepaarte Elektronen – starke Anziehung'];
+ if(haupt&&e.g===15)return['Bildet 3 Elektronenpaarbindungen','3 ungepaarte Elektronen + 1 freies Paar'];
+ if(e.z===6)return['Bildet 4 Elektronenpaarbindungen','4 ungepaarte Elektronen – Ketten & Ringe'];
+ if(e.fam==='hal')return['Zwischen Metall und Nichtmetall','Mittlere Kernanziehung (oft Halbleiter)'];
+ if(e.fam==='met'&&haupt)return[`Gibt Elektronen ab (Metall)${e.z===13?' → Al³⁺':''}`,`${au} Außenelektronen auf ${e.p} Schalen`];
+ return['Typisches Metall (innere Schale füllt sich)','Ladung nicht allein an der Spalte ablesbar']}
 const fwUrl=f=>((location.hostname==='127.0.0.1'||location.hostname==='localhost')?'../../formelwerkstatt/fachcheck-umbau/#':'https://hinnerk-1.github.io/formelwerkstatt/#')+encodeURIComponent(f);
 const auszug=$('auszug');let auszugZ=0;
 function zeigeAuszug(z){const e=E[z-1],s=schalen(z),au=s.at(-1),haupt=!(e.g>=3&&e.g<=12)&&!e.f,col=FAM[e.fam][1];auszugZ=z;
  auszug.style.setProperty('--c',col);
- const schTxt=s.length>=5?s.join('·'):s.join(' · ');
- const grpLbl=haupt?`Hauptgruppe ${HG[e.g]}`:`Gruppe ${e.g}`;
+ const schTxt=s.map((k,i)=>i===s.length-1?`<b>${k}</b>`:k).join(s.length>=5?'·':' · ');
+ const ortTxt=haupt?`Zeile ${e.p} · Hauptgruppe ${HG[e.g]}`:`Zeile ${e.p} · Gruppe ${e.g}`;
+ const [vTitel,vDetail]=verhaltenKurz(e,s);
  const vs=VERB[e.s]||[];
  const verbHtml=vs.length
-  ?`<span class="vlabel">Formeln:</span>`+vs.slice(0,3).map(([f,fh,nm,ps],i)=>`<a class="vchip${i===0?' aktiv':''}" href="${fwUrl(f)}" target="_blank" rel="noopener" data-ps="${ps.filter(q=>q!==z).join(',')}" title="${nm} in der Formelwerkstatt öffnen">${fh} <small>${nm}</small> ↗</a>`).join('')
-  :`<span class="vlabel">Formeln:</span><span>${e.fam==='edel'?'keine stabilen Verbindungen (volle Außenschale)':'reines Metall / Übergangselement – nicht im einfachen Formelmodell'}</span>`;
- auszug.innerHTML=`<div class="auszug-kopf"><div class="auszug-sym">${e.s}</div><div class="auszug-titel"><strong>${e.n} · ${e.z}</strong><span>${FAM[e.fam][0]}</span></div></div>`+
-  `<div class="auszug-body">`+
-   `<div class="auszug-raster">`+
-    `<div class="auszug-zelle"><small>Ordnungszahl ${e.z}</small><strong>${e.z} p⁺ · ${e.z} e⁻</strong></div>`+
-    `<div class="auszug-zelle"><small>Periode ${e.p} (${anz(e.p,'Schale','Schalen')})</small><strong>${schTxt}</strong></div>`+
-    `<div class="auszug-zelle"><small>${grpLbl}</small><strong>${anz(au,'Außenelektron','Außenelektronen')}</strong></div>`+
-   `</div>`+
-   `<p class="auszug-eig"><b>Daraus folgt:</b> ${eigenschaftSatz(e,s)}</p>`+
-   `<div class="auszug-verb" id="auszug-verb">${verbHtml}</div>`+
+  ?`<span class="vlabel">Formelwerkstatt:</span>`+vs.slice(0,3).map(([f,fh,nm,ps],i)=>`<a class="vchip${i===0?' aktiv':''}" href="${fwUrl(f)}" target="_blank" rel="noopener" data-ps="${ps.filter(q=>q!==z).join(',')}" title="${nm} in der Formelwerkstatt öffnen">${fh} <small>${nm}</small> ↗</a>`).join('')
+  :`<span class="vlabel">Verbindungen:</span><span>${e.fam==='edel'?'Volle Außenschale → braucht keinen Bindungspartner.':'Übergangs-/Sondermetall – nicht im einfachen Formelmodell.'}</span>`;
+ auszug.innerHTML=
+  `<div class="auszug-bar">`+
+   `<div class="auszug-kopf"><div class="auszug-sym">${e.s}</div><div class="auszug-titel"><strong>${e.n}</strong><span class="nr">Ordnungszahl ${e.z}</span><span class="fam">${FAM[e.fam][0]}</span></div></div>`+
+   `<div class="auszug-akt"><button type="button" class="knopf" id="auszug-auf">Schalenmodell &amp; Alltag ↗</button><button type="button" class="knopf zu" id="auszug-zu" aria-label="Herausheben beenden">✕</button></div>`+
   `</div>`+
-  `<div class="auszug-akt"><button type="button" class="knopf" id="auszug-auf">Schalenmodell ↗</button><button type="button" class="knopf zu" id="auszug-zu" aria-label="Herausheben beenden">✕</button></div>`;
+  `<div class="auszug-raster">`+
+   `<div class="auszug-zelle"><small>1 · Platz im System</small><strong>${ortTxt}</strong><span><b>${e.z} Protonen (+)</b> · <b>${e.z} Elektronen (−)</b></span></div>`+
+   `<div class="auszug-zelle"><small>2 · Atombau ablesen</small><strong>${anz(e.p,'Schale','Schalen')} · ${anz(au,'Außenelektron','Außenelektronen')}</strong><span>Schalen: ${schTxt}</span></div>`+
+   `<div class="auszug-zelle ziel"><small>3 · Verhalten ableiten</small><strong>${vTitel}</strong><span>${vDetail}</span></div>`+
+  `</div>`+
+  `<div class="auszug-verb" id="auszug-verb">${verbHtml}</div>`;
  auszug.hidden=false;
  $('auszug-auf').onclick=()=>oeffne(z);
  $('auszug-zu').onclick=()=>schliesseAuszug();
@@ -654,20 +669,20 @@ function bau3D(){
  let dirty=true,sicht=true,bereit=false,ans='fest',frei=false,flug=null,selSicht=false,hov=0,sprung=0,partnerZ=[];
  function baueBoegen(){while(bogenGrp.children.length){const c=bogenGrp.children.pop();c.geometry.dispose()}
   if(!selSicht||!partnerZ.length)return;const a=BL[sel-1];if(!a)return;
-  const p0=V(a.m.position.x,a.h+1.78,a.m.position.z-.18);
+  const p0=V(a.m.position.x,a.h+.86,a.m.position.z-.14);
   for(const pz0 of partnerZ){const b=BL[pz0-1];if(!b||b===a)continue;
-   const p2=V(b.m.position.x,b.h+.62,b.m.position.z-.18),dist=p0.distanceTo(p2),mid=p0.clone().add(p2).multiplyScalar(.5);
-   mid.y=Math.max(p0.y,p2.y)+Math.min(2.8,dist*.25+.7);
+   const p2=V(b.m.position.x,b.h+.42,b.m.position.z-.14),dist=p0.distanceTo(p2),mid=p0.clone().add(p2).multiplyScalar(.5);
+   mid.y=Math.max(p0.y,p2.y)+Math.min(2.2,dist*.2+.55);
    const curve=new T3.QuadraticBezierCurve3(p0,mid,p2);
-   bogenGrp.add(new T3.Mesh(new T3.TubeGeometry(curve,28,.055,8,false),bogenMat))}
+   bogenGrp.add(new T3.Mesh(new T3.TubeGeometry(curve,28,.05,8,false),bogenMat))}
   dirty=true}
- /* Zustand der Blöcke: gewählt (fährt hoch heraus + größer + Sockel, Umfeld gedimmt, Periode & Gruppe + Partner leuchten) */
+ /* Zustand der Blöcke: gewählt (hebt sich moderat 0,75 heraus, Umfeld gedimmt, Periode & Gruppe + Partner leuchten) */
  function zustand(){const s=selSicht?sel:0,se=s?E[s-1]:null;
   gruppenleiste(se&&!se.f?se.g:0,se&&se.row<=7?se.row:0);
   for(const b of BL){const z=b.e.z,w=z===s,isP=!!se&&partnerZ.includes(z),inLinie=!!se&&!w&&!isP&&(b.e.row===se.row||(!se.f&&!b.e.f&&b.e.g===se.g));
-   b.liftZ=z===sprung?1.95:w?1.75:isP?.55:inLinie?.12:0;
-   b.scZ=w?1.25:isP?1.1:1;
-   b.emZ=w?.54:isP?.38:z===hov?.22:b.mark?.28:inLinie?.14:b.dim?0:se?0:.05;
+   b.liftZ=z===sprung?1.05:w?.75:isP?.32:inLinie?.08:0;
+   b.scZ=w?1.08:isP?1.04:1;
+   b.emZ=w?.5:isP?.36:z===hov?.22:b.mark?.28:inLinie?.14:b.dim?0:se?0:.05;
    b.cZiel.copy(b.c1);if(se&&!w&&!isP&&!inLinie&&!b.mark)b.cZiel.lerp(DIMC,.68);
    b.ring.visible=w||isP||b.mark;b.ring.material=w?ringW:ringS}
   if(se){const sb=BL[s-1];sockelMat.color.copy(sb.c1);sockel.visible=true}else sockel.visible=false;
