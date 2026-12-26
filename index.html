@@ -697,13 +697,18 @@ function bau3D(){
    if(hn||!c.equals(b.c1)){dh=dh||hn;b.h0=b.h;b.c0.copy(b.col);b.h1=z.h;b.c1.copy(c);b.dur=still?1:hn?800:350;b.t0=now+(still||!hn?0:b.e.col*22+(pz(b.e.row)+4.2)*28+120)}});
   zustand();if(dh&&bereit&&!frei)ansicht(ans,1100)}
  /* Kamera: Ansichten, Einpassen, weiche Fahrten */
- const ctl=new T3.OrbitControls(cam,cv);Object.assign(ctl,{enableDamping:true,dampingFactor:.09,rotateSpeed:.75,zoomSpeed:.9,panSpeed:.9,screenSpacePanning:true,minDistance:3,maxDistance:160,maxPolarAngle:rad(86),enableRotate:false,enablePan:false});
- ctl.mouseButtons={LEFT:T3.MOUSE.PAN,MIDDLE:T3.MOUSE.DOLLY,RIGHT:T3.MOUSE.PAN};ctl.touches={ONE:T3.TOUCH.PAN,TWO:T3.TOUCH.DOLLY_PAN};
+ const ctl=new T3.OrbitControls(cam,cv);Object.assign(ctl,{enableDamping:true,dampingFactor:.09,rotateSpeed:.75,zoomSpeed:.9,panSpeed:.9,screenSpacePanning:true,minDistance:3,maxDistance:160,maxPolarAngle:rad(86),enableRotate:true,enablePan:false});
+ /* Ziehen dreht die ganze Karte frei; hineingezoomt verschiebt es sie, dann dreht die rechte Maustaste */
+ ctl.mouseButtons={LEFT:T3.MOUSE.ROTATE,MIDDLE:T3.MOUSE.DOLLY,RIGHT:T3.MOUSE.ROTATE};ctl.touches={ONE:T3.TOUCH.ROTATE,TWO:T3.TOUCH.DOLLY_PAN};
+ let gedreht=false,rVoll=0;/* rVoll: Abstand, bei dem die gedrehte Karte ganz im Bild ist; 0 = hineingezoomt */
  const passR=()=>{const[p,t]=winkel();return passe(p,t).r};
- ctl.addEventListener('change',()=>{const[p0,t0]=winkel(),F=passe(p0,t0),R0=F.r;if(ctl.maxDistance!==R0)ctl.maxDistance=R0;const r=ist().r;ctl.enablePan=r<R0*.97;
+ ctl.addEventListener('change',()=>{dirty=true;const a0=ist(),[p0,t0]=gedreht?[a0.phi,a0.theta]:winkel(),F=passe(p0,t0),R0=F.r;ctl.maxDistance=flug?160:R0;
+  if(gedreht&&!flug&&rVoll){if(Math.abs(a0.r-rVoll)>.001)rVoll=0;else{rVoll=R0;setze(a0.phi,a0.theta,R0,F.t)}}
+  const r=ist().r;ctl.enablePan=r<R0*.97;ctl.mouseButtons.LEFT=ctl.enablePan?T3.MOUSE.PAN:T3.MOUSE.ROTATE;ctl.touches.ONE=ctl.enablePan?T3.TOUCH.PAN:T3.TOUCH.ROTATE;
+  if(flug)return;/* Fahrten laufen zwischen gültigen Lagen */
   /* Verschieben begrenzen: Spielraum wächst mit dem Zoom, ganz herausgezoomt sitzt die Karte mittig */
   const k=Math.max(0,1-r/R0),c=F.t,T=ctl.target,alt=T.clone();T.x=Math.min(c.x+PB/2*k,Math.max(c.x-PB/2*k,T.x));T.z=Math.min(c.z+PT/2*k,Math.max(c.z-PT/2*k,T.z));T.y=c.y;cam.position.add(T.clone().sub(alt))});
- ctl.addEventListener('start',()=>{flug=null;frei=true});
+ ctl.addEventListener('start',()=>{flug=null;frei=true;gedreht=true;rVoll=ctl.enablePan?0:ist().r});
  const sph=new T3.Spherical();
  const setze=(phi,theta,r,t)=>{sph.set(r,phi,theta);cam.position.setFromSpherical(sph).add(t);ctl.target.copy(t);cam.lookAt(t)};
  const ist=()=>{sph.setFromVector3(cam.position.clone().sub(ctl.target));return{phi:sph.phi,theta:sph.theta,r:sph.radius,t:ctl.target.clone()}};
@@ -723,9 +728,9 @@ function bau3D(){
    for(const p of P){d.subVectors(p,t);const z=D-d.dot(ba),nx=d.dot(ri)/(z*tx),ny=d.dot(up)/(z*ty);x0=Math.min(x0,nx);x1=Math.max(x1,nx);y0=Math.min(y0,ny);y1=Math.max(y1,ny)}
    t.addScaledVector(ri,(x0+x1)/2*D*tx).addScaledVector(up,(y0+y1)/2*D*ty)}
   abst();return{t,r:D}}
- function ansicht(n='fest',d=1000){ans='fest';frei=false;
+ function ansicht(n='fest',d=1000){ans='fest';frei=false;gedreht=false;
   const[p,t]=winkel(n),f=passe(p,t);flug={a:ist(),b:{phi:p,theta:t,r:f.r,t:f.t},t0:performance.now(),d:still?0:d}}
- function zoom(f){const a=ist(),R0=passR(),r=Math.max(3,a.r*f);if(r>=R0*.97){ansicht('fest',still?0:260);return}frei=true;ctl.enablePan=true;flug={a,b:{...a,r},t0:performance.now(),d:still?0:260}}
+ function zoom(f){rVoll=0;const a=ist(),R0=gedreht?passe(a.phi,a.theta).r:passR(),r=Math.max(3,a.r*f);if(r>=R0*.97){ansicht('fest',still?0:260);return}frei=true;ctl.enablePan=true;flug={a,b:{...a,r},t0:performance.now(),d:still?0:260}}
  document.getElementById('zplus').onclick=()=>zoom(.78);document.getElementById('zminus').onclick=()=>zoom(1.28);
  function zeigeEl(z){const b=BL[z-1],p=V(b.m.position.x,b.h,b.m.position.z).project(cam);if(Math.abs(p.x)<.8&&Math.abs(p.y)<.72)return;
   const a=ist(),t=a.t.clone();t.x+=(b.m.position.x-t.x)*.8;t.z+=(b.m.position.z-t.z)*.8;frei=true;flug={a,b:{...a,t},t0:performance.now(),d:still?0:450}}
